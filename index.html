@@ -7,7 +7,7 @@
 <meta name="description" content="Enter your birth date, time, and place for a free birth chart reading — your Sun, Moon, and Rising signs and what each placement means.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<!-- ZENDIAC analytics (GA4) -->
+<!-- ZENDIAC analytics (GA4 + Google Ads) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BLHWQ2N062"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -28,6 +28,7 @@ gtag('js', new Date());
     }
   }
   gtag('config', 'G-BLHWQ2N062', cfg);
+  gtag('config', 'AW-18227557775', cfg);
 })();
 // zTrack(name, params): send one GA4 event; never throws, so tracking can't break the reading
 function zTrack(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
