@@ -16,7 +16,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/amethyst-drop-earrings-teardrop-purple-stones-deep-violet-light-weight-0-18-oz-ame-hj-20260512",
         "img": "/assets/crystals/amethyst-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/20a5a62dcd7e4e416195e5ed3ff22889.png",
-        "shortTitle": "Amethyst Drop Earrings"
+        "shortTitle": "Amethyst Earrings"
       },
       {
         "title": "Amethyst Bracelet · Round Purple Beads",
@@ -33,7 +33,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Quiet violet poise for evening calm.",
     "shortNote": "Prized by Pliny for sober violet clarity.",
-    "shortCopy": "Quiet violet quartz, prized since Pliny for evening composure."
+    "shortCopy": "Quiet violet quartz for evening composure."
   },
   "Aquamarine": {
     "slug": "aquamarine",
@@ -80,7 +80,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Sea-glass clarity for lucid expression.",
     "shortNote": "Anselmus de Boodt's sea-colored beryl.",
-    "shortCopy": "Sea-glass beryl admired by Anselmus de Boodt for lucid clarity."
+    "shortCopy": "Sea-glass beryl with lucid modern clarity."
   },
   "Blue Apatite": {
     "slug": "blue-apatite",
@@ -98,7 +98,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/blue-apatite-necklace-rectangular-blue-pendant-icy-blue-clarity-approx-dimensions-0-55-0-30-approx-weight-0-07-oz-bl-hj-20260512",
         "img": "/assets/crystals/blue-apatite-2-necklace.webp",
         "cdnImg": "https://img.staticdj.com/a1dbdbd95cd2f36c2e3aa197ce08d93d.png",
-        "shortTitle": "Blue Apatite Bar Necklace"
+        "shortTitle": "Blue Apatite Necklace"
       },
       {
         "title": "Blue Apatite Necklace · Oval Blue Pendant",
@@ -110,7 +110,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/blue-apatite-necklace-oval-blue-pendant-bright-blue-light-chain-length-15-75-1-97-extender-total-17-72-main-stone-dimensions-0-31-0-39-approx-weight-0-13-oz-bl-hj-20260512",
         "img": "/assets/crystals/blue-apatite-1-necklace.webp",
         "cdnImg": "https://img.staticdj.com/8a9af61515ef7b773f2b6c65081e56fe.png",
-        "shortTitle": "Blue Apatite Oval Necklace"
+        "shortTitle": "Blue Apatite Necklace"
       },
       {
         "title": "Blue Apatite Ring · Oval Blue Stone",
@@ -139,7 +139,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Crisp blue focus for clear speech.",
     "shortNote": "Noted by Werner for exact crystalline order.",
-    "shortCopy": "Crisp ocean-blue crystal noted by Werner for clean geometric order."
+    "shortCopy": "Crisp ocean-blue crystal with clean geometry."
   },
   "Blue Mica": {
     "slug": "blue-mica",
@@ -174,7 +174,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Silver-blue shimmer for steady composure.",
     "shortNote": "Werner's archive of layered mineral light.",
-    "shortCopy": "Layered silver-blue mineral from Werner's archive, calm and luminous."
+    "shortCopy": "Layered silver-blue mineral for calm focus."
   },
   "Golden Citrine": {
     "slug": "golden-citrine",
@@ -192,7 +192,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/yellow-topaz-crystal-necklace-square-yellow-pendant-warm-golden-light-tg-hj-20260512",
         "img": "/assets/crystals/golden-citrine-2-necklace.webp",
         "cdnImg": "https://img.staticdj.com/0648de20a2876504986878d86608cd8a.png",
-        "shortTitle": "Citrine Crystal Necklace"
+        "shortTitle": "Citrine Necklace"
       },
       {
         "title": "Citrine Crystal Stud Earrings · Small Round Stones",
@@ -204,7 +204,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/yellow-topaz-crystal-stud-earrings-small-round-stones-champagne-light-main-stone-dimensions-0-20-0-20-silver-needle-dimensions-0-03-0-43-tg-hj-20260512",
         "img": "/assets/crystals/golden-citrine-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/45c30a2cb4201ffe1cf90b0c773052e1.png",
-        "shortTitle": "Citrine Crystal Stud Earrings"
+        "shortTitle": "Citrine Earrings"
       },
       {
         "title": "Citrine Crystal Bracelet · Round Mixed Beads",
@@ -216,12 +216,12 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/yellow-topaz-crystal-bracelet-round-mixed-beads-golden-tiger-tone-tg-hj-20260512",
         "img": "/assets/crystals/golden-citrine-3-bracelet.webp",
         "cdnImg": "https://img.staticdj.com/258034ee291da2ea6ff3151ec93dfc61.png",
-        "shortTitle": "Citrine Crystal Bracelet"
+        "shortTitle": "Citrine Bracelet"
       }
     ],
     "shortReason": "Honey-amber warmth for radiant presence.",
     "shortNote": "Agricola's earth-born golden quartz.",
-    "shortCopy": "Warm honey-amber quartz celebrated by Agricola for sunlit radiance."
+    "shortCopy": "Warm honey-amber quartz with sunlit radiance."
   },
   "Clear Quartz": {
     "slug": "clear-quartz",
@@ -251,7 +251,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/clear-quartz-drop-earrings-round-crystal-drop-misty-clarity-dimensions-0-98-0-55-0-98-weight-0-42-oz-cq-hj-20260512",
         "img": "/assets/crystals/clear-quartz-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/ac709b2ae5be2c063421170fcba5e2c1.png",
-        "shortTitle": "Clear Quartz Drop Earrings"
+        "shortTitle": "Clear Quartz Earrings"
       },
       {
         "title": "Clear Quartz Bracelet · Round Clear Beads",
@@ -268,7 +268,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Pure crystal clarity and quiet focus.",
     "shortNote": "John Dee's instrument of quiet inquiry.",
-    "shortCopy": "Pure transparent crystal, John Dee's instrument of quiet focus."
+    "shortCopy": "Pure transparent crystal for quiet focus."
   },
   "Gold Sheen Obsidian": {
     "slug": "gold-sheen-obsidian",
@@ -286,7 +286,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/gold-sheen-obsidian-stud-earrings-round-drop-stones-golden-sheen-weight-0-18-oz-gso-hj-20260512",
         "img": "/assets/crystals/gold-sheen-obsidian-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/7423c201f40e148347374f52b925a29b.png",
-        "shortTitle": "Gold Sheen Obsidian Stud Earrings"
+        "shortTitle": "Gold Sheen Obsidian Earrings"
       },
       {
         "title": "Gold Sheen Obsidian Bracelet · Round Black Beads",
@@ -303,7 +303,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Volcanic poise lit subtly from within.",
     "shortNote": "Echoes John Dee's obsidian mirror.",
-    "shortCopy": "Dark volcanic glass lit subtly from within, echoing John Dee's mirror."
+    "shortCopy": "Volcanic black glass lit softly within."
   },
   "Golden Sheen Obsidian": {
     "slug": "golden-sheen-obsidian",
@@ -338,7 +338,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Black-and-gold luster for steady resolve.",
     "shortNote": "Prized by Pliny for hidden volcanic luster.",
-    "shortCopy": "Black-and-gold volcanic stone prized by Pliny for understated luster."
+    "shortCopy": "Black-and-gold stone with understated luster."
   },
   "Golden Rutilated Quartz": {
     "slug": "golden-rutilated-quartz",
@@ -356,7 +356,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/golden-rutilated-quartz-pendant-freeform-stone-golden-threads-dimensions-0-98-weight-0-14-oz-grq-hj-20260512",
         "img": "/assets/crystals/golden-rutilated-quartz-1-necklace.webp",
         "cdnImg": "https://img.staticdj.com/866b914ac72dd633896857d8ddded774.png",
-        "shortTitle": "Golden Rutilated Pendant"
+        "shortTitle": "Rutilated Quartz Necklace"
       },
       {
         "title": "Golden Rutilated Quartz Stud Earrings · Round Drop Stones",
@@ -368,7 +368,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/golden-rutilated-quartz-stud-earrings-round-drop-stones-golden-threads-dimensions-0-43-weight-0-18-oz-grq-hj-20260512",
         "img": "/assets/crystals/golden-rutilated-quartz-3-earrings.webp",
         "cdnImg": "https://img.staticdj.com/2f1d5e4e27ed6411572d1f6fee5e7dcd.png",
-        "shortTitle": "Golden Rutilated Quartz Stud Earrings"
+        "shortTitle": "Rutilated Quartz Earrings"
       },
       {
         "title": "Golden Rutilated Quartz Ring · Oval Center Stone",
@@ -380,7 +380,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/golden-rutilated-quartz-ring-oval-center-stone-warm-golden-light-main-stone-dimensions-0-24-0-31-weight-0-18-oz-adjustable-band-grq-hj-20260512",
         "img": "/assets/crystals/golden-rutilated-quartz-2-ring.webp",
         "cdnImg": "https://img.staticdj.com/7d0e845b71783f6d26696e88f3e38555.png",
-        "shortTitle": "Golden Rutilated Quartz Ring"
+        "shortTitle": "Rutilated Quartz Ring"
       },
       {
         "title": "Golden Rutilated Quartz Bracelet · Round Beads",
@@ -392,12 +392,12 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/golden-rutilated-quartz-bracelet-round-beads-golden-thread-glow-grq-hj-20260512",
         "img": "/assets/crystals/golden-rutilated-quartz-4-bracelet.webp",
         "cdnImg": "https://img.staticdj.com/167c2fdd22a0e47954fe689668285d3e.png",
-        "shortTitle": "Golden Rutilated Quartz Bracelet"
+        "shortTitle": "Rutilated Quartz Bracelet"
       }
     ],
     "shortReason": "Fine golden threads for decisive focus.",
     "shortNote": "Klaproth's study of metallic quartz threads.",
-    "shortCopy": "Fine golden mineral threads studied by Klaproth for crisp structure."
+    "shortCopy": "Fine golden quartz threads, crisp structure."
   },
   "Green Phantom Quartz": {
     "slug": "green-phantom-quartz",
@@ -415,7 +415,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/green-phantom-quartz-pendant-tall-clear-stone-inner-green-scene-weight-0-14-0-18-oz-gpq-hj-20260512",
         "img": "/assets/crystals/green-phantom-quartz-2-pendant.webp",
         "cdnImg": "https://img.staticdj.com/08ff94ed5b29f49a5ca4c37b0b1c233f.png",
-        "shortTitle": "Green Phantom Quartz Pendant"
+        "shortTitle": "Green Phantom Pendant"
       },
       {
         "title": "Green Phantom Quartz Bracelet · Round Clear Beads",
@@ -427,7 +427,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/green-phantom-quartz-bracelet-round-clear-beads-green-phantom-texture-gpq-hj-20260512",
         "img": "/assets/crystals/green-phantom-quartz-4-pendant.webp",
         "cdnImg": "https://img.staticdj.com/e17303839ca1d3f47035e0fad4740bb6.png",
-        "shortTitle": "Green Phantom Quartz Bracelet"
+        "shortTitle": "Green Phantom Bracelet"
       },
       {
         "title": "Green Phantom Quartz Stud Earrings · Round Green Stone",
@@ -439,7 +439,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/green-phantom-quartz-stud-earrings-round-green-stone-inner-green-scene-approx-dimensions-0-39-weight-0-14-0-21-oz-gpq-hj-20260512",
         "img": "/assets/crystals/green-phantom-quartz-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/8abeb2f9ba96828c4a89a9ba0acfacfc.png",
-        "shortTitle": "Green Phantom Quartz Stud Earrings"
+        "shortTitle": "Green Phantom Earrings"
       },
       {
         "title": "Green Phantom Quartz Ring · Oval Green Stone",
@@ -451,12 +451,12 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/green-phantom-quartz-ring-oval-green-stone-inner-green-scene-dimensions-0-55-0-71-gpq-hj-20260512",
         "img": "/assets/crystals/green-phantom-quartz-3-ring.webp",
         "cdnImg": "https://img.staticdj.com/e42da79fcfb05c8c11d4169432abdcbc.png",
-        "shortTitle": "Green Phantom Quartz Ring"
+        "shortTitle": "Green Phantom Ring"
       }
     ],
     "shortReason": "Layered green depth for patient craft.",
     "shortNote": "Nicolas Steno's record of crystal growth.",
-    "shortCopy": "Layered green crystal documented by Steno for patient natural growth."
+    "shortCopy": "Layered green crystal of patient growth."
   },
   "Kunzite": {
     "slug": "kunzite",
@@ -503,7 +503,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Soft lilac light for gentle elegance.",
     "shortNote": "George Frederick Kunz's twilight lilac stone.",
-    "shortCopy": "Soft twilight-lilac spodumene named for gemologist George Frederick Kunz."
+    "shortCopy": "Soft twilight-lilac stone with gentle light."
   },
   "Labradorite": {
     "slug": "labradorite",
@@ -521,7 +521,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/labradorite-necklace-rectangular-pendant-blue-grey-flash-lab-hj-20260512",
         "img": "/assets/crystals/labradorite-1-necklace.webp",
         "cdnImg": "https://img.staticdj.com/532ff47d022ee8ca81341a77b9d15dcd.png",
-        "shortTitle": "Labradorite Bar Necklace"
+        "shortTitle": "Labradorite Necklace"
       },
       {
         "title": "Labradorite Necklace · Marquise Pendant",
@@ -533,7 +533,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/labradorite-necklace-marquise-pendant-soft-blue-glow-pendant-length-0-94-pendant-weight-0-05-oz-chain-length-15-75-lab-hj-20260512",
         "img": "/assets/crystals/labradorite-2-necklace.webp",
         "cdnImg": "https://img.staticdj.com/03ad1d676899a7c0cc5be32e1ef1e8f1.png",
-        "shortTitle": "Labradorite Marquise Necklace"
+        "shortTitle": "Labradorite Necklace"
       },
       {
         "title": "Labradorite Stud Earrings · Oval Blue Stone",
@@ -545,7 +545,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/labradorite-stud-earrings-oval-blue-stone-blue-flash-dimensions-0-39-0-47-0-47-0-63-weight-0-16-oz-lab-hj-20260512",
         "img": "/assets/crystals/labradorite-3-earrings.webp",
         "cdnImg": "https://img.staticdj.com/85f064f8f647bf7ca760b955ba654c64.png",
-        "shortTitle": "Labradorite Stud Earrings"
+        "shortTitle": "Labradorite Earrings"
       },
       {
         "title": "Labradorite Ring · Marquise Blue Stone",
@@ -574,7 +574,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Shifting blue flash for quiet depth.",
     "shortNote": "Werner's feldspar of sudden blue fire.",
-    "shortCopy": "Dark feldspar with sudden blue flash, cataloged by Werner for depth."
+    "shortCopy": "Dark feldspar lit by sudden blue flash."
   },
   "Lapis Lazuli": {
     "slug": "lapis-lazuli",
@@ -604,7 +604,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/lapis-lazuli-stud-earrings-long-blue-stones-golden-flecks-dimensions-0-54-0-20-weight-0-09-oz-per-pair-bl-hj-20260512",
         "img": "/assets/crystals/lapis-lazuli-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/b515a0d1fa3c20a41100f7fabfab3969.png",
-        "shortTitle": "Lapis Lazuli Stud Earrings"
+        "shortTitle": "Lapis Lazuli Earrings"
       },
       {
         "title": "Lapis Lazuli Ring · Open Cuff Form",
@@ -633,7 +633,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Celestial ultramarine flecked with pyrite.",
     "shortNote": "Pliny's night-sky blue dusted with gold.",
-    "shortCopy": "Celestial ultramarine flecked with pyrite, Pliny's night-sky stone."
+    "shortCopy": "Celestial ultramarine flecked with golden pyrite."
   },
   "Libyan Desert Glass": {
     "slug": "libyan-desert-glass",
@@ -668,7 +668,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Rare golden glass for bold individuality.",
     "shortNote": "Howard Carter's royal desert-glass archive.",
-    "shortCopy": "Rare golden desert glass from Howard Carter's royal archive."
+    "shortCopy": "Rare golden desert glass, crisp silhouette."
   },
   "Malachite": {
     "slug": "malachite",
@@ -698,7 +698,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/malachite-stud-earrings-round-green-stone-banded-green-tone-main-stone-dimensions-0-31-weight-0-14-oz-mal-hj-20260512",
         "img": "/assets/crystals/malachite-2-earrings.webp",
         "cdnImg": "https://img.staticdj.com/c343939ad07d8b078dcdccaf0eb46df8.png",
-        "shortTitle": "Malachite Stud Earrings"
+        "shortTitle": "Malachite Earrings"
       },
       {
         "title": "Malachite Bracelet · Round Green Beads",
@@ -715,7 +715,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Banded emerald poise with unmistakable presence.",
     "shortNote": "Pliny's vivid green sculptural mineral.",
-    "shortCopy": "Banded emerald malachite prized since Pliny for sculptural poise."
+    "shortCopy": "Banded emerald stone with sculptural poise."
   },
   "Moonstone": {
     "slug": "moonstone",
@@ -733,7 +733,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/moonstone-pendant-teardrop-stone-soft-blue-glow-main-stone-length-0-51-circumference-12-20-15-75-mon-hj-20260512",
         "img": "/assets/crystals/moonstone-4-necklace.webp",
         "cdnImg": "https://img.staticdj.com/340e6388d1ac39d7bf66faf6b5ca5283.png",
-        "shortTitle": "Moonstone Teardrop Necklace"
+        "shortTitle": "Moonstone Necklace"
       },
       {
         "title": "Moonstone Stud Earrings · Round White Stone",
@@ -745,7 +745,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/moonstone-stud-earrings-round-white-stone-soft-blue-glow-dimensions-3-54-2-36-0-39-volume-3-30-in-weight-0-07-oz-mon-hj-20260512",
         "img": "/assets/crystals/moonstone-3-earrings.webp",
         "cdnImg": "https://img.staticdj.com/4b55cdd370bfd252ee316d776722fe71.png",
-        "shortTitle": "Moonstone Stud Earrings"
+        "shortTitle": "Moonstone Earrings"
       },
       {
         "title": "Moonstone Ring · Oval White Stone",
@@ -774,7 +774,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Soft lunar glow for quiet inner rhythm.",
     "shortNote": "Kunz's feldspar glowing with moonlight.",
-    "shortCopy": "Soft lunar-glow feldspar admired by Kunz for quiet radiance."
+    "shortCopy": "Soft lunar-glow feldspar with quiet radiance."
   },
   "Black Obsidian": {
     "slug": "black-obsidian",
@@ -804,7 +804,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/black-obsidian-stud-earrings-round-rose-gold-setting-deep-black-gloss-dimensions-0-44-0-44-0-59-weight-0-05-oz-bo-hj-20260512",
         "img": "/assets/crystals/black-obsidian-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/644403cb38f8c8ec8b2f9e825f5a0cfc.png",
-        "shortTitle": "Black Obsidian Stud Earrings"
+        "shortTitle": "Black Obsidian Earrings"
       },
       {
         "title": "Black Obsidian Ring · Oval Sculpted Band",
@@ -816,7 +816,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/black-obsidian-ring-oval-sculpted-band-deep-black-gloss-dimensions-1-14-0-75-0-51-weight-0-53-oz-bo-hj-20260512",
         "img": "/assets/crystals/black-obsidian-4-ring.webp",
         "cdnImg": "https://img.staticdj.com/634ec726e08130b7c0b34682fd38fa2b.png",
-        "shortTitle": "Black Obsidian Sculpted Ring"
+        "shortTitle": "Black Obsidian Ring"
       },
       {
         "title": "Black Obsidian Ring · Oval Front Setting",
@@ -828,7 +828,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/black-obsidian-ring-oval-front-setting-mirror-black-surface-ring-size-us-6-8-inner-diameter-0-65-0-71-inner-circumference-2-04-2-22-bo-hj-20260512",
         "img": "/assets/crystals/black-obsidian-3-ring.webp",
         "cdnImg": "https://img.staticdj.com/1981e05a5721eeeffca783b4f56a9311.png",
-        "shortTitle": "Black Obsidian Oval Ring"
+        "shortTitle": "Black Obsidian Ring"
       },
       {
         "title": "Black Obsidian Bracelet · Round Mixed Beads",
@@ -845,7 +845,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Mirror-black minimalism for steady focus.",
     "shortNote": "John Dee's stone of quiet reflection.",
-    "shortCopy": "Mirror-black volcanic glass, John Dee's stone of quiet reflection."
+    "shortCopy": "Mirror-black volcanic glass for quiet reflection."
   },
   "Prehnite": {
     "slug": "prehnite",
@@ -892,7 +892,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Misty celadon grace and unhurried calm.",
     "shortNote": "Cataloged by Werner for rounded celadon luster.",
-    "shortCopy": "Misty celadon stone cataloged by Werner for unhurried grace."
+    "shortCopy": "Misty celadon stone with unhurried grace."
   },
   "Rose Quartz": {
     "slug": "rose-quartz",
@@ -922,7 +922,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/rose-quartz-stud-earrings-oval-pink-stone-soft-pink-clarity-rq-hj-20260512-xffj",
         "img": "/assets/crystals/rose-quartz-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/38c349e6a49cb6a2b183464323b2e801.png",
-        "shortTitle": "Rose Quartz Stud Earrings"
+        "shortTitle": "Rose Quartz Earrings"
       },
       {
         "title": "Rose Quartz Bracelet · Round Pink Beads",
@@ -939,7 +939,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Soft blush clarity for effortless poise.",
     "shortNote": "René Just Haüy's quartz-hyalin-rose.",
-    "shortCopy": "Soft blush crystal cataloged by Haüy as quartz-hyalin-rose."
+    "shortCopy": "Soft blush crystal with effortless poise."
   },
   "Sunstone": {
     "slug": "sunstone",
@@ -969,7 +969,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/sunstone-charm-wine-glass-form-orange-sparkle-weight-0-18-oz-sun-hj-20260512",
         "img": "/assets/crystals/sunstone-2-pendant.webp",
         "cdnImg": "https://img.staticdj.com/f64461e1645ab42f0488c35c574e861a.png",
-        "shortTitle": "Sunstone Wine Glass Charm"
+        "shortTitle": "Sunstone Charm"
       },
       {
         "title": "Sunstone Ring · Oval Orange Stone",
@@ -998,7 +998,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Copper-gold sparkle for warm presence.",
     "shortNote": "Nicolas Steno's glinting copper-gold feldspar.",
-    "shortCopy": "Copper-gold feldspar noted by Steno for warm sunlit sparkle."
+    "shortCopy": "Copper-gold feldspar with warm sunlit sparkle."
   },
   "Tanzanite": {
     "slug": "tanzanite",
@@ -1016,7 +1016,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/tanzanite-bracelet-round-violet-blue-beads-soft-blue-violet-glow-main-stone-dimensions-0-26-0-39-chain-length-15-75-0-98-0-98-total-17-72-tan-hj-20260512",
         "img": "/assets/crystals/tanzanite-2-necklace.webp",
         "cdnImg": "https://img.staticdj.com/bfc4700fdc4ffc985e60c3340ddfd290.png",
-        "shortTitle": "Tanzanite Triangle Necklace"
+        "shortTitle": "Tanzanite Necklace"
       },
       {
         "title": "Tanzanite Necklace · Oval Cluster Pendant",
@@ -1028,7 +1028,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/tanzanite-necklace-oval-cluster-pendant-deep-violet-blue-light-main-stone-dimensions-0-20-0-28-approx-weight-0-18-oz-tan-hj-20260512",
         "img": "/assets/crystals/tanzanite-3-necklace.webp",
         "cdnImg": "https://img.staticdj.com/67d3901f039ff9a00a4926b9875bbc0c.png",
-        "shortTitle": "Tanzanite Cluster Necklace"
+        "shortTitle": "Tanzanite Necklace"
       },
       {
         "title": "Tanzanite Stud Earrings · Flower Stud Form",
@@ -1040,7 +1040,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/tanzanite-stud-earrings-flower-stud-form-violet-blue-light-approx-dimensions-0-51-weight-0-18-oz-tan-hj-20260512",
         "img": "/assets/crystals/tanzanite-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/1e741d7c7ac32daf85886e142155a1bb.png",
-        "shortTitle": "Tanzanite Stud Earrings"
+        "shortTitle": "Tanzanite Earrings"
       },
       {
         "title": "Tanzanite Ring · Oval Halo Setting",
@@ -1052,7 +1052,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/tanzanite-ring-oval-halo-setting-soft-violet-blue-glow-dimensions-0-16-0-24-weight-0-18-oz-tan-hj-20260512",
         "img": "/assets/crystals/tanzanite-5-ring.webp",
         "cdnImg": "https://img.staticdj.com/6458523f1a6fa20c007e97d72f7ef23a.png",
-        "shortTitle": "Tanzanite Halo Ring"
+        "shortTitle": "Tanzanite Ring"
       },
       {
         "title": "Tanzanite Ring · Oval Center Stone",
@@ -1064,7 +1064,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/tanzanite-ring-oval-center-stone-deep-violet-blue-light-main-stone-dimensions-0-20-0-28-approx-weight-0-18-oz-tan-hj-20260512",
         "img": "/assets/crystals/tanzanite-4-ring.webp",
         "cdnImg": "https://img.staticdj.com/5763352933dd6163f7de29d461219b90.png",
-        "shortTitle": "Tanzanite Oval Ring"
+        "shortTitle": "Tanzanite Ring"
       },
       {
         "title": "Tanzanite Bracelet · Round Violet-Blue Beads",
@@ -1081,7 +1081,7 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Violet-blue shift for modern elegance.",
     "shortNote": "Sigmund Zois's Kilimanjaro violet-blue stone.",
-    "shortCopy": "Kilimanjaro violet-blue zoisite honoring Enlightenment collector Sigmund Zois."
+    "shortCopy": "Kilimanjaro violet-blue stone with crisp clarity."
   },
   "Tsavorite Garnet": {
     "slug": "tsavorite-garnet",
@@ -1111,7 +1111,7 @@ window.CRYSTAL_CATALOG = {
         "url": "https://www.zendiac.us/products/tsavorite-stud-earrings-oval-halo-setting-vivid-green-light-dimensions-0-79-0-79-0-79-weight-0-18-oz-tg-hj-20260512",
         "img": "/assets/crystals/tsavorite-garnet-1-earrings.webp",
         "cdnImg": "https://img.staticdj.com/22994ee66b99381a00f4233897ce93ec.png",
-        "shortTitle": "Tsavorite Stud Earrings"
+        "shortTitle": "Tsavorite Earrings"
       },
       {
         "title": "Tsavorite Ring · Rectangular Green Cut",
@@ -1140,6 +1140,6 @@ window.CRYSTAL_CATALOG = {
     ],
     "shortReason": "Vivid East African green and composed poise.",
     "shortNote": "James Dwight Dana's luminous green garnet.",
-    "shortCopy": "Vivid East African green garnet recorded in Dana's mineral archive."
+    "shortCopy": "Vivid East African green garnet poise."
   }
 };

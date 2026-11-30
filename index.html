@@ -1184,23 +1184,31 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 .znd-eyebrow{font-family:var(--sans);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .znd-title{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.22;color:var(--ink);margin:0;letter-spacing:.02em}
 .znd-sub{font-family:var(--sans);font-style:normal;font-size:12px;line-height:1.4;color:var(--muted);margin:5px auto 0;max-width:48ch}
-.znd-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.znd-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .znd-grid.cols-1{max-width:320px;margin:0 auto;grid-template-columns:1fr}
 .znd-grid.cols-2{max-width:560px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr))}
 .znd-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.znd-card{position:relative;display:flex;flex-direction:column;border:1px solid transparent;border-radius:6px;background:transparent;overflow:hidden;
+.znd-card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(233,231,225,.045);border-radius:8px;background:#060607;isolation:isolate;overflow:hidden;
   transition:border-color .25s ease,background .25s ease,transform .25s ease}
-.znd-card:hover{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.09);transform:translateY(-1px)}
-.znd-card.is-picked{border-color:rgba(237,233,224,.32);background:rgba(255,255,255,.025);box-shadow:none}
+.znd-card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:160px 160px;background-repeat:repeat;opacity:.06;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.3) 0,#000 30%,#000 70%,rgba(0,0,0,.3) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.3) 0,#000 30%,#000 70%,rgba(0,0,0,.3) 100%);
+  transition:opacity .25s ease}
+.znd-card:hover{background:#08080a;border-color:rgba(233,231,225,.11);transform:translateY(-1px)}
+.znd-card:hover::before{opacity:.1}
+.znd-card.is-picked{background:#09090b;border-color:rgba(237,233,224,.34);box-shadow:none}
+.znd-card.is-picked::before{opacity:.1}
 .znd-img-link{display:block;position:relative;aspect-ratio:5/4;background:transparent;overflow:hidden}
-.znd-img-link img{width:100%;height:100%;object-fit:contain;padding:10px;display:block;transition:transform .45s ease}
+.znd-img-link img{width:100%;height:100%;object-fit:contain;padding:10px;display:block;mix-blend-mode:lighten;transition:transform .45s ease}
 .znd-card:hover .znd-img-link img{transform:scale(1.03)}
-.znd-role-tag{position:absolute;top:8px;left:8px;padding:3px 7px;border-radius:2px;background:rgba(5,5,5,.86);border:1px solid rgba(255,255,255,.18);
+.znd-role-tag{position:absolute;top:8px;left:8px;z-index:2;padding:3px 7px;border-radius:2px;background:rgba(5,5,5,.86);border:1px solid rgba(255,255,255,.18);
   font-family:var(--sans);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:#cfc9be}
-.znd-pick-btn{position:absolute;top:8px;right:8px;width:25px;height:25px;border-radius:999px;border:1px solid rgba(233,231,225,.32);
+.znd-pick-btn{position:absolute;top:8px;right:8px;z-index:2;width:25px;height:25px;border-radius:999px;border:1px solid rgba(233,231,225,.32);
   background:rgba(5,5,5,.86);color:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:.2s}
 .znd-card.is-picked .znd-pick-btn{background:#ede9e0;border-color:#ede9e0;color:#050505;font-weight:700}
-.znd-card-body{display:flex;flex-direction:column;flex:1 1 auto;padding:10px 10px 12px}
+.znd-card-body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1 1 auto;padding:6px 14px 14px}
 .znd-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
 .znd-name{font-family:var(--serif);font-size:16px;line-height:1.25;color:var(--ink);margin:0;font-weight:400;min-width:0}
 .znd-price{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--label);white-space:nowrap;flex:0 0 auto}
@@ -1222,8 +1230,12 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 
 /* Step 5 Big Three Pair & Save Bar */
 .znd-big3-slot{margin:22px 0 20px}
-.znd-pair-bar{margin-top:18px;padding:14px 18px;border:none;border-radius:6px;background:rgba(255,255,255,.035);
+.znd-pair-bar{position:relative;overflow:hidden;margin-top:18px;padding:14px 18px;border:1px solid rgba(233,231,225,.05);border-radius:8px;background:#060607;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.znd-pair-bar::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:160px 160px;background-repeat:repeat;opacity:.06}
+.znd-pair-bar>*{position:relative;z-index:1}
 .znd-pair-info{display:flex;flex-direction:column;gap:2px}
 .znd-pair-count{font-family:var(--sans);font-size:11.5px;color:var(--ink);letter-spacing:.03em}
 .znd-pair-prices{display:flex;align-items:baseline;gap:8px}
@@ -3658,13 +3670,10 @@ function zndBuildPlacementRec(kind, p){
   const maxC = kind==="sign" ? 3 : 2;
   const cards = zndPickCardsForPlacement(names, ["necklace","pendant","ring","earrings","bracelet","raw"], maxC, null);
   if(!cards.length) return "";
-  const eyebrow = kind==="sign"
-    ? `${pName.toUpperCase()} IN ${p.sign.toUpperCase()}`
-    : `${pName.toUpperCase()} · ${R_ord(p.house).toUpperCase()} HOUSE`;
   const heading = "Matched Natural Stones";
   const cols = "cols-" + Math.min(3, cards.length);
   return `<section class="znd-rec" data-znd-step="${R_esc(stepKey)}" aria-label="${R_esc(heading)}">`
-    + `<div class="znd-rec-head"><p class="znd-eyebrow">${R_esc(eyebrow)}</p><h3 class="znd-title">${R_esc(heading)}</h3></div>`
+    + `<div class="znd-rec-head"><h3 class="znd-title">${R_esc(heading)}</h3></div>`
     + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, stepKey)).join("")}</div>`
     + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
     + `</section>`;
@@ -3674,11 +3683,10 @@ function zndBuildRisingRec(risingSign){
   const names = cmLookupSign("Sun", risingSign).map(x=>x.en);
   const cards = zndPickCardsForPlacement(names, ["earrings","necklace","pendant","ring","bracelet","raw"], 2, null);
   if(!cards.length) return "";
-  const eyebrow = `${risingSign.toUpperCase()} RISING`;
   const heading = "Matched Natural Stones";
   const cols = "cols-" + Math.min(2, cards.length);
   return `<section class="znd-rec" data-znd-step="step2_rising" aria-label="${R_esc(heading)}">`
-    + `<div class="znd-rec-head"><p class="znd-eyebrow">${R_esc(eyebrow)}</p><h3 class="znd-title">${R_esc(heading)}</h3></div>`
+    + `<div class="znd-rec-head"><h3 class="znd-title">${R_esc(heading)}</h3></div>`
     + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, "step2_rising")).join("")}</div>`
     + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
     + `</section>`;
@@ -3740,9 +3748,9 @@ function zndPaintBigThreeEdit(){
   const tgt = zndLinkTargetAttr();
   const cols = "cols-" + Math.min(3, picks.length);
   host.innerHTML = `<section class="znd-rec is-visible" data-znd-step="step5_big3">`
-    + `<div class="znd-rec-head"><p class="znd-eyebrow">BIG THREE EDIT · PAIR &amp; SAVE 10%</p>`
+    + `<div class="znd-rec-head">`
     + `<h3 class="znd-title">Your Big Three Natural Stones</h3>`
-    + `<p class="znd-sub">Select any 2+ pieces to save 10% automatically.</p></div>`
+    + `<p class="znd-sub">Select any 2+ pieces for 10% off.</p></div>`
     + `<div class="znd-grid ${cols}">${picks.map((c,idx)=>zndRenderCardHTML(c, "step5_big3_"+idx, {selectable:true, idx:idx, picked:!!window.ZND_BIG3_SELECTED[idx]})).join("")}</div>`
     + `<div class="znd-pair-bar">`
       + `<div class="znd-pair-info">`
