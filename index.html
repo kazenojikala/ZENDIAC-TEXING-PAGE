@@ -1167,13 +1167,6 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   .brandbar::after{display:none}
   .brand-shop{position:static;transform:none;font-size:10px}
 }
-.big3-anchor-wrap{text-align:center;margin:16px 0 20px}
-.big3-anchor{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;padding:7px 16px;
-  border:1px solid rgba(212,175,55,.28);border-radius:999px;background:transparent;color:var(--gold-mute);
-  font-family:var(--sans);font-size:10.5px;letter-spacing:.09em;cursor:pointer;line-height:1.35;
-  transition:color .25s,border-color .25s,background .25s}
-.big3-anchor:hover{color:var(--gold);border-color:rgba(212,175,55,.65);background:rgba(212,175,55,.04)}
-@media (max-width:600px){ .big3-anchor{font-size:10px;padding:7px 13px} }
 
 /* In-flow scroll-triggered fade-in recommendation block (minimalist quiet-luxury layout) */
 .znd-rec{margin:34px 0 26px;padding:6px 0;
@@ -1248,13 +1241,8 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 .znd-pair-cta:hover{background:#ffffff;border-color:#ffffff}
 .znd-pair-cta.is-disabled{opacity:.45;pointer-events:none}
 
-/* Upgraded Email Capture */
-.ec-lead{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.45;color:var(--label);margin:0 0 10px;text-align:center}
-#reading .ec-slim .ec-form{flex-wrap:wrap;gap:10px}
-#reading .ec-slim .ec-form input{flex:1 1 200px;border-bottom:1px solid var(--line)}
-#reading .ec-slim .ec-form button{flex:0 0 auto;background:transparent;color:var(--gold);border:1px solid rgba(212,175,55,.55);border-radius:4px;
-  padding:9px 15px;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-#reading .ec-slim .ec-form button:hover{background:var(--gold);color:#050505}
+/* Email Capture Sub-label */
+.ec-lead{font-family:var(--sans);font-style:normal;font-size:11.5px;line-height:1.45;color:var(--muted);margin:0 0 6px;text-align:left}
 @media (max-width:600px){
   .znd-rec{padding:4px 0;margin:26px 0 20px}
   .znd-title{font-size:18.5px}
@@ -1263,8 +1251,6 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   .znd-img-link{aspect-ratio:4/3}
   .znd-pair-bar{flex-direction:column;align-items:stretch}
   .znd-pair-cta{width:100%}
-  #reading .ec-slim .ec-form{flex-direction:column}
-  #reading .ec-slim .ec-form button{width:100%}
 }
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
@@ -1361,7 +1347,6 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   <div id="R-below" class="below revealed">
   <div class="big3" id="R-big3"></div>
   <p class="big3-note only-notime">Without a birth time, the Moon sign can differ if the Moon changed signs that day.</p>
-  <div class="big3-anchor-wrap"><button type="button" class="big3-anchor" id="R-jumpCrystals" onclick="zndScrollToCrystals()">✦ Explore the natural crystals matched to your chart ↓</button></div>
   <div class="howto-wrap"><button class="howto-btn" onclick="R_openIntro()">How to read this</button></div>
   <!-- top navigation -->
   <div class="navbar" id="R-navbar">
@@ -1438,10 +1423,10 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   <!-- EMAIL + ADVANCED (transits) -->
   <div class="end-row">
     <div id="R-email" class="email-capture ec-slim">
-      <p class="ec-lead">Get your Big Three summary + matched crystal jewelry guide sent to your inbox.</p>
+      <p class="ec-lead">Email your chart &amp; matched stone guide.</p>
       <div class="ec-form">
         <input id="R-email-input" type="email" inputmode="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address">
-        <button id="R-email-btn" onclick="R_submitEmail()">Save My Chart &amp; Crystal Guide</button>
+        <button id="R-email-btn" onclick="R_submitEmail()">Save My Reading</button>
       </div>
       <div id="R-email-msg" class="ec-msg"></div>
     </div>
