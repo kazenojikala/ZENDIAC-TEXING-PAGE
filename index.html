@@ -1208,12 +1208,12 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 .znd-pick-btn{position:absolute;top:8px;right:8px;z-index:2;width:25px;height:25px;border-radius:999px;border:1px solid rgba(233,231,225,.32);
   background:rgba(5,5,5,.86);color:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:.2s}
 .znd-card.is-picked .znd-pick-btn{background:#ede9e0;border-color:#ede9e0;color:#050505;font-weight:700}
-.znd-card-body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1 1 auto;padding:6px 14px 14px}
-.znd-head-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-.znd-name{font-family:var(--serif);font-size:16px;line-height:1.25;color:var(--ink);margin:0;font-weight:400;min-width:0}
-.znd-price{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--label);white-space:nowrap;flex:0 0 auto}
-.znd-reason{font-family:var(--sans);font-style:normal;font-size:11.5px;line-height:1.5;color:var(--label);margin:0 0 14px}
-.znd-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:34px;padding:6px 10px;
+.znd-card-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1 1 auto;padding:8px 16px 16px}
+.znd-name{font-family:var(--serif);font-size:16.5px;line-height:1.25;color:var(--ink);margin:0 0 6px;font-weight:400}
+.znd-price{position:relative;margin-top:auto;padding:2px 0 9px;margin-bottom:13px;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:.04em;color:#b8b2a7;white-space:nowrap}
+.znd-price::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,231,225,.42),transparent)}
+.znd-reason{font-family:var(--sans);font-style:normal;font-size:11.5px;line-height:1.5;color:var(--label);margin:0 auto 12px;max-width:26ch}
+.znd-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:34px;padding:6px 10px;
   border-radius:3px;background:transparent;border:1px solid rgba(255,255,255,.16);color:#e6e2da;font-family:var(--sans);font-size:10px;font-weight:400;
   letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .znd-cta:hover{border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.05);color:#ffffff}
@@ -1272,7 +1272,7 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
      You may pin a version or self-host this file; it exposes a global tzlookup(). -->
 <script defer src="https://cdn.jsdelivr.net/npm/tz-lookup@6.1.25/tz.js"></script>
 <script defer src="/crystal-map.js"></script>
-<script defer src="/crystal-catalog.js"></script>
+<script defer src="/crystal-catalog.js?v=20261201c"></script>
 </head>
 <body>
 <main class="wrap">
@@ -3656,8 +3656,9 @@ function zndRenderCardHTML(item, stepKey, opts){
     + `</a>`
     + (opts.selectable ? `<button type="button" class="znd-pick-btn" aria-label="Include in pair" onclick="zndToggleBig3Pick(${opts.idx})">${isPicked?'✓':''}</button>` : '')
     + `<div class="znd-card-body">`
-    + `<div class="znd-head-row"><h4 class="znd-name">${R_esc(titleTxt)}</h4><span class="znd-price">${priceTxt}</span></div>`
+    + `<h4 class="znd-name">${R_esc(titleTxt)}</h4>`
     + `<p class="znd-reason">${R_esc(copyTxt)}</p>`
+    + `<div class="znd-price">${priceTxt}</div>`
     + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">View Details →</a>`
     + `</div></article>`;
 }
