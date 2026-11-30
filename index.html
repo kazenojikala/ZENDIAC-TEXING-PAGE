@@ -411,10 +411,11 @@ h2{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.15;colo
 .dp-day.sel{background:var(--gold,#d4af37);color:#0a0a0a;font-weight:600}
 .dp-day.empty{visibility:hidden;cursor:default}
 
-.ac-list{position:absolute;z-index:60;top:calc(100% + 4px);left:0;right:0;
+.ac-list{position:relative;z-index:20;margin-top:6px;
   background:#0c0c0c;border:1px solid var(--gold-muted2,#6a5a2a);box-shadow:0 14px 40px rgba(0,0,0,.55);
-  max-height:230px;overflow:auto;display:none}
+  max-height:210px;overflow-y:auto;display:none}
 .ac-list.open{display:block}
+.ac-loading{padding:10px 12px;font-family:var(--sans,'Inter',sans-serif);font-size:12px;color:var(--gold-mute,#b09a5a);letter-spacing:.03em}
 .ac-item{padding:9px 12px;cursor:pointer;font-family:var(--sans,'Inter',sans-serif);font-size:13px;
   color:var(--body,#d8d3ca);border-bottom:1px solid #161616;line-height:1.35}
 .ac-item:last-child{border-bottom:none}
@@ -958,7 +959,7 @@ body.has-stepper .wrap{padding-bottom:150px}
 .stepper.st-fixed .st-count{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 6px;
   overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){ .stepper.st-fixed .st-name{display:none} }
-body.has-stepper .wrap{padding-bottom:120px}
+body.has-stepper .wrap{padding-bottom:calc(146px + env(safe-area-inset-bottom, 0px))}
 /* desktop landing: the form sits in the middle of the window instead of at the very top */
 @media (min-width:601px){
   body.form-basic:not(.reading-on) #chart-area{padding-top:max(0px, calc(50vh - 300px))}
@@ -973,7 +974,7 @@ body.has-stepper .wrap{padding-bottom:120px}
 /* collapsed sections show a one-line preview */
 #reading .acc .acc-h{align-items:flex-start}
 #reading .acc-l{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 auto}
-#reading .acc-teaser{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.4;
+#reading .acc-teaser{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:#b5aea3;line-height:1.4;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s ease}
 #reading .acc.open .acc-teaser{display:none}
 #reading .acc .acc-caret{margin-top:2px}
@@ -995,7 +996,11 @@ body.has-stepper.rd-inview .howto-fab{opacity:1;visibility:visible;transition:op
 body.has-stepper #reading .howto-wrap{display:none}
 body.has-stepper #reading .big3{margin-bottom:28px}
 body.has-stepper #reading .big3-note{margin:-14px auto 26px}
-@media (max-width:600px){ .howto-fab{font-size:9.5px;padding:12px 5px} .howto-pop{right:30px} }
+@media (max-width:768px){
+  .howto-fab{display:none !important}
+  body.has-stepper #reading .howto-wrap{display:block;text-align:center;margin:-8px 0 14px}
+  .howto-pop{right:12px;top:auto;bottom:calc(64px + env(safe-area-inset-bottom, 0px));transform:none;width:min(360px, calc(100vw - 24px));max-height:60vh}
+}
 #reading .d-body{counter-reset:dsec}
 #reading .d-body > .acc{counter-increment:dsec}
 #reading .d-body > .acc .acc-l > span:first-child{display:flex;align-items:baseline}
@@ -1139,9 +1144,9 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 #reading .chart-key .acc-body{transition:grid-template-rows .9s ease,opacity .5s ease,visibility 0s linear .9s}
 #reading .chart-key.open .acc-body{transition:grid-template-rows .9s ease,opacity .9s ease .2s,visibility 0s}
 #reading #R-pers-body > .acc > .acc-h,#reading #R-insights > .acc > .acc-h,#reading .d-body > .acc > .acc-h{transition:opacity .6s ease}
-#reading #R-pers-body > .acc:not(.open) > .acc-h,#reading #R-insights > .acc:not(.open) > .acc-h,#reading .d-body > .acc:not(.open) > .acc-h{opacity:.35}
+#reading #R-pers-body > .acc:not(.open) > .acc-h,#reading #R-insights > .acc:not(.open) > .acc-h,#reading .d-body > .acc:not(.open) > .acc-h{opacity:.82}
 @media (hover:hover){
-  #reading #R-pers-body > .acc:not(.open) > .acc-h:hover,#reading #R-insights > .acc:not(.open) > .acc-h:hover,#reading .d-body > .acc:not(.open) > .acc-h:hover{opacity:.7}
+  #reading #R-pers-body > .acc:not(.open) > .acc-h:hover,#reading #R-insights > .acc:not(.open) > .acc-h:hover,#reading .d-body > .acc:not(.open) > .acc-h:hover{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){ #reading #R-pers-body > .acc > .acc-h,#reading #R-insights > .acc > .acc-h,#reading .d-body > .acc > .acc-h{transition:none} }
 @media (max-width:600px){
@@ -1152,12 +1157,110 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   #reading .pchip{flex:0 0 auto;min-height:42px;padding:9px 14px}
   #reading .pchip .pn{white-space:nowrap}
 }
+/* ===== ZENDIAC Conversion Funnel: Header, Anchor, In-Flow Crystal Cards & Big Three Edit ===== */
+.brandbar{position:relative}
+.brand-shop{position:absolute;right:0;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-mute);text-decoration:none;border-bottom:1px solid rgba(176,154,90,.35);padding:4px 0 2px;transition:color .2s,border-color .2s;white-space:nowrap}
+.brand-shop:hover{color:var(--gold);border-color:var(--gold)}
+@media (max-width:520px){
+  .brandbar{justify-content:space-between;padding-right:0}
+  .brandbar::after{display:none}
+  .brand-shop{position:static;transform:none;font-size:10px}
+}
+.big3-anchor-wrap{text-align:center;margin:18px 0 22px}
+.big3-anchor{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;padding:9px 18px;
+  border:1px solid rgba(212,175,55,.42);border-radius:999px;background:rgba(212,175,55,.04);color:var(--gold-mute);
+  font-family:var(--sans);font-size:11px;letter-spacing:.08em;cursor:pointer;line-height:1.35;
+  transition:color .25s,border-color .25s,background .25s}
+.big3-anchor:hover{color:var(--gold);border-color:var(--gold);background:rgba(212,175,55,.09)}
+@media (max-width:600px){ .big3-anchor{font-size:10.5px;padding:9px 14px} }
+
+/* In-flow scroll-triggered fade-in recommendation block */
+.znd-rec{margin:28px 0 26px;padding:24px 20px 20px;border:1px solid rgba(212,175,55,.26);border-radius:10px;
+  background:linear-gradient(180deg,rgba(16,14,10,.96) 0%,rgba(8,8,8,.98) 100%);
+  opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.znd-rec.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .znd-rec{opacity:1;transform:none;transition:none} }
+.znd-rec-head{text-align:center;margin-bottom:20px}
+.znd-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.znd-title{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;color:var(--ink);margin:0;letter-spacing:.02em}
+.znd-sub{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.45;color:var(--label);margin:6px auto 0;max-width:52ch}
+.znd-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.znd-grid.cols-1{max-width:360px;margin:0 auto;grid-template-columns:1fr}
+.znd-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.znd-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.znd-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:#070707;overflow:hidden;
+  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.znd-card:hover{border-color:rgba(212,175,55,.65);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.znd-card.is-picked{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.35)}
+.znd-img-link{display:block;position:relative;aspect-ratio:1/1;background:radial-gradient(circle at 50% 45%,#171510 0%,#060606 78%);overflow:hidden;border-bottom:1px solid var(--line-faint)}
+.znd-img-link img{width:100%;height:100%;object-fit:contain;padding:12px;display:block;transition:transform .45s ease}
+.znd-card:hover .znd-img-link img{transform:scale(1.03)}
+.znd-role-tag{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:4px;background:rgba(5,5,5,.86);border:1px solid rgba(212,175,55,.4);
+  font-family:var(--sans);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.znd-pick-btn{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:999px;border:1px solid rgba(233,231,225,.35);
+  background:rgba(5,5,5,.86);color:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.2s}
+.znd-card.is-picked .znd-pick-btn{background:var(--gold);border-color:var(--gold);color:#050505;font-weight:700}
+.znd-card-body{display:flex;flex-direction:column;flex:1 1 auto;padding:14px 14px 15px}
+.znd-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.znd-cat{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-mute)}
+.znd-price{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--gold);white-space:nowrap}
+.znd-name{font-family:var(--serif);font-size:17.5px;line-height:1.25;color:var(--ink);margin:0 0 8px;font-weight:400}
+.znd-reason{font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--body);margin:0 0 9px}
+.znd-quote{font-family:var(--serif);font-style:italic;font-size:13.5px;line-height:1.45;color:var(--label);margin:0 0 14px;
+  padding-left:9px;border-left:1.5px solid var(--gold-dot)}
+.znd-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;padding:9px 12px;
+  border-radius:6px;background:var(--gold);border:1px solid var(--gold);color:#060606;font-family:var(--sans);font-size:11px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.znd-cta:hover{background:#e2bf4d;border-color:#e2bf4d}
+.znd-trust{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--line-faint);text-align:center;
+  font-family:var(--sans);font-size:11px;letter-spacing:.05em;color:var(--label);line-height:1.5}
+
+/* Step 4 teaser bar */
+.znd-teaser{margin:24px 0 6px;padding:15px 18px;border:1px solid rgba(212,175,55,.35);border-radius:8px;background:rgba(212,175,55,.04);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;width:100%;text-align:left;
+  font-family:var(--serif);font-size:17.5px;color:var(--gold-mute);transition:border-color .25s,background .25s,color .25s}
+.znd-teaser:hover{border-color:var(--gold);background:rgba(212,175,55,.08);color:var(--gold)}
+
+/* Step 5 Big Three Pair & Save Bar */
+.znd-big3-slot{margin:28px 0 24px}
+.znd-pair-bar{margin-top:18px;padding:15px 16px;border:1px solid rgba(212,175,55,.35);border-radius:8px;background:rgba(212,175,55,.05);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.znd-pair-info{display:flex;flex-direction:column;gap:3px}
+.znd-pair-count{font-family:var(--sans);font-size:12px;color:var(--ink);letter-spacing:.04em}
+.znd-pair-prices{display:flex;align-items:baseline;gap:8px}
+.znd-pair-was{font-family:var(--sans);font-size:13px;color:var(--muted);text-decoration:line-through}
+.znd-pair-now{font-family:var(--serif);font-size:22px;color:var(--gold)}
+.znd-pair-badge{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-left:4px}
+.znd-pair-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 22px;border-radius:6px;
+  background:var(--gold);border:1px solid var(--gold);color:#060606;font-family:var(--sans);font-size:11.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.znd-pair-cta:hover{background:#e2bf4d}
+.znd-pair-cta.is-disabled{opacity:.45;pointer-events:none}
+
+/* Upgraded Email Capture */
+.ec-lead{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.45;color:var(--label);margin:0 0 10px;text-align:center}
+#reading .ec-slim .ec-form{flex-wrap:wrap;gap:10px}
+#reading .ec-slim .ec-form input{flex:1 1 200px;border-bottom:1px solid var(--line)}
+#reading .ec-slim .ec-form button{flex:0 0 auto;background:var(--gold);color:#060606;border:1px solid var(--gold);border-radius:6px;
+  padding:10px 16px;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#reading .ec-slim .ec-form button:hover{background:#e2bf4d}
+@media (max-width:600px){
+  .znd-rec{padding:20px 14px 16px;margin:22px 0}
+  .znd-title{font-size:21px}
+  .znd-grid.cols-2,.znd-grid.cols-3{grid-template-columns:1fr}
+  .znd-pair-bar{flex-direction:column;align-items:stretch}
+  .znd-pair-cta{width:100%}
+  #reading .ec-slim .ec-form{flex-direction:column}
+  #reading .ec-slim .ec-form button{width:100%}
+}
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
      Used only in LIVE mode to derive DivineAPI's tzone from Photon's coordinates.
      You may pin a version or self-host this file; it exposes a global tzlookup(). -->
 <script defer src="https://cdn.jsdelivr.net/npm/tz-lookup@6.1.25/tz.js"></script>
 <script defer src="/crystal-map.js"></script>
+<script defer src="/crystal-catalog.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -1171,7 +1274,7 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 
   <!-- CHART AREA (unlocked after the intro) -->
   <div class="chart-area" id="chart-area">
-    <div class="brandbar" aria-label="ZENDIAC">ZENDIAC</div>
+    <div class="brandbar" aria-label="ZENDIAC"><span>ZENDIAC</span><a class="brand-shop" href="https://www.zendiac.us/?utm_source=chart&amp;utm_medium=referral&amp;utm_campaign=header_nav" target="_blank" rel="noopener" onclick="zTrack('stone_card_click',{step:'header',stone_name:'store_home',product_title:'Shop Jewelry',product_url:this.href,price:0})">Shop Jewelry ↗</a></div>
     <button class="replay" onclick="replayGuide()">↺ Replay the guide</button>
 
     <!-- PART ONE: NATAL REPORT -->
@@ -1246,6 +1349,7 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   <div id="R-below" class="below revealed">
   <div class="big3" id="R-big3"></div>
   <p class="big3-note only-notime">Without a birth time, the Moon sign can differ if the Moon changed signs that day.</p>
+  <div class="big3-anchor-wrap"><button type="button" class="big3-anchor" id="R-jumpCrystals" onclick="zndScrollToCrystals()">✦ See the 3 natural crystal pieces matched to your chart ↓</button></div>
   <div class="howto-wrap"><button class="howto-btn" onclick="R_openIntro()">How to read this</button></div>
   <!-- top navigation -->
   <div class="navbar" id="R-navbar">
@@ -1268,7 +1372,7 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   </section>
 
   <!-- 02 PERSONALITY -->
-  <section class="panel" data-needs-time data-name="Personality" data-num="02" data-group="Start here" data-desc="How your inner forces shape love, work, wellbeing, and money.">
+  <section class="panel" data-needs-time data-name="Personality" data-num="02" data-group="Start here" data-desc="How your inner forces shape love, work, style, and daily rhythm.">
     <div class="pers-tabs">
       <div class="pers-tab"><span class="pt-k">Rising sign</span><span class="pt-v" id="R-pers-sign"></span></div>
       <div class="pers-tab"><span class="pt-k">Degree</span><span class="pt-v" id="R-pers-deg"></span></div>
@@ -1294,13 +1398,14 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
     </div>
     <p class="chart-tap">Tap the chart to enlarge</p>
     <p class="chart-note only-notime">Drawn for 12:00 noon. The house lines and Ascendant shown here need a birth time.</p>
+    <div id="R-big3-edit" class="znd-big3-slot"></div>
     <div class="acc chart-key">
       <button type="button" class="acc-h" aria-expanded="false" onclick="R_acc(this)"><span>How to read the wheel</span><span class="acc-caret"></span></button>
       <div class="acc-body"><div class="acc-in ck-body">
         <p class="ck-row"><b>Outer ring</b>The twelve signs. <i>Ar Aries · Ta Taurus · Ge Gemini · Cn Cancer · Le Leo · Vi Virgo · Li Libra · Sc Scorpio · Sa Sagittarius · Cp Capricorn · Aq Aquarius · Pi Pisces</i></p>
         <p class="ck-row"><b>Inside the ring</b>Your planets, where they stood when you were born. <i>Su Sun · Mo Moon · Me Mercury · Ve Venus · Ma Mars · Ju Jupiter · Sa Saturn · Ur Uranus · Ne Neptune · Pl Pluto · NN North Node · SN South Node</i></p>
         <p class="ck-row"><b>Numbers 1–12</b>The houses — twelve areas of life, from self (1) to the inner world (12).</p>
-        <p class="ck-row"><b>AS · DS · MC · LC</b>The four angles: Ascendant (your Rising sign), Descendant, Midheaven, and the base of the chart.</p>
+        <p class="ck-row"><b>AS · DS · MC · IC</b>The four angles: Ascendant (your Rising sign), Descendant, Midheaven, and Imum Coeli (the base of the chart).</p>
         <p class="ck-row"><b>Colored lines</b>Aspects — the angles your planets make to one another.</p>
       </div></div>
     </div>
@@ -1321,9 +1426,10 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   <!-- EMAIL + ADVANCED (transits) -->
   <div class="end-row">
     <div id="R-email" class="email-capture ec-slim">
+      <p class="ec-lead">Get your Big Three summary + matched crystal jewelry guide sent to your inbox.</p>
       <div class="ec-form">
         <input id="R-email-input" type="email" inputmode="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address">
-        <button id="R-email-btn" onclick="R_submitEmail()">Email my reading</button>
+        <button id="R-email-btn" onclick="R_submitEmail()">Save My Chart &amp; Crystal Guide</button>
       </div>
       <div id="R-email-msg" class="ec-msg"></div>
     </div>
@@ -1383,6 +1489,7 @@ const CONFIG = {
   geoLang: "",                   // "" = auto-detect from the visitor's browser; or force e.g. "en","zh","fr"
   geocodePath: "/geocode"        // optional: only if you route geocoding through your own proxy instead of Photon direct
 };
+try{ if(new URLSearchParams(window.location.search).get("demo")==="1") CONFIG.demoMode=true; }catch(e){}
 
 /* ============================================================
    COMIC-STRIP ART — original inline SVG, one panel per beat.
@@ -1913,7 +2020,11 @@ function attachPlaceAC(input){
   input.addEventListener("input",()=>{
     input.classList.remove("resolved"); delete PLACE_STORE[input.id];
     clearTimeout(timer);
-    timer=setTimeout(async()=>{ items=await geocodePlace(input.value); active=-1; render(); },180);
+    const q=input.value.trim();
+    if(q.length<2){ close(); return; }
+    list.innerHTML='<div class="ac-loading">Searching cities…</div>';
+    list.classList.add("open");
+    timer=setTimeout(async()=>{ items=await geocodePlace(input.value); active=-1; render(); },280);
   });
   input.addEventListener("keydown",e=>{
     if(!list.classList.contains("open")) return;
@@ -2730,34 +2841,10 @@ function R_howToggle(e){
 }
 document.addEventListener('click', e=>{ const p=R_$('R-howPop'); if(p && p.classList.contains('show') && !p.contains(e.target)) R_howClose(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') R_howClose(); });
-/* stones row: which stones are traditionally paired with the planet being read (Sign or House placements only) */
+/* stones row: legacy bottom bar retired in favor of in-flow crystal cards */
 const R_curSel={sign:-1,house:-1}, R_detailReady={sign:-1,house:-1}; let R_stoneSeen={}, R_stoneObs=null;
-function R_stonesArm(){ const box=R_$('R-stones'); if(!box || box.hidden) return; R_stonesUpdate(); }
-function R_stonesUpdate(){
-  const box=R_$('R-stones'); if(!box || !R_panels.length) return;
-  const name=(R_panels[R_idx]||{}).dataset ? R_panels[R_idx].dataset.name : "";
-  const kind = name==="Sign Placements" ? "sign" : (name==="House Placements" ? "house" : null);
-  const pk = kind ? R_pick[R_curSel[kind]] : null;
-  const items = pk ? (kind==="sign" ? cmLookupSign(pk.planet,pk.sign) : cmLookupHouse(pk.planet,pk.house)) : [];
-  if(!items.length){ box.hidden=true; box.innerHTML=""; box.classList.remove('in'); return; }
-  const label = kind==="sign" ? (pk.planet+" in "+pk.sign) : (pk.planet+" in the "+R_ord(pk.house)+" House");      // tracking value, same as before
-  const shown = kind==="sign" ? (R_name(pk.planet)+" in "+pk.sign) : (R_name(pk.planet)+" in the "+R_ord(pk.house)+" House");
-  box.dataset.key=kind+"|"+R_curSel[kind]; box.dataset.label=label; box.dataset.n=items.length;
-  box.dataset.ready = (R_detailReady[kind]===R_curSel[kind]) ? "1" : "0";
-  box.innerHTML=`<div class="sr-txt"><div class="sr-h">Stones for ${R_esc(shown)}</div><div class="sr-sub">Traditionally associated — offered for reflection.</div></div>`+
-    `<div class="sr-list">${items.map(x=>`<a class="sr-item" href="${x.url}" target="_blank" rel="noopener" data-stone="${R_esc(x.en)}">${R_esc(x.en)}<span class="sr-arw">→</span></a>`).join("")}</div>`;
-  box.querySelectorAll('.sr-item').forEach(a=>a.addEventListener('click',()=>zTrack("crystal_click",{stone:a.dataset.stone,placement:label,kind:"placement",choices:items.length})));
-  box.hidden=false; box.classList.remove('in');
-  if(!R_stoneObs && 'IntersectionObserver' in window){
-    R_stoneObs=new IntersectionObserver(es=>es.forEach(e=>{
-      if(!e.isIntersecting || e.target.hidden || e.target.dataset.ready!=="1") return;
-      e.target.classList.add('in');
-      const k=e.target.dataset.key, n=+e.target.dataset.n;
-      if(n>1 && !R_stoneSeen[k]){ R_stoneSeen[k]=1; zTrack("crystal_choice_open",{placement:e.target.dataset.label,kind:"placement",choices:n}); }
-    }), {threshold:0.5});
-  }
-  if(R_stoneObs){ R_stoneObs.unobserve(box); R_stoneObs.observe(box); } else box.classList.add('in');
-}
+function R_stonesArm(){}
+function R_stonesUpdate(){ const box=R_$('R-stones'); if(box){ box.hidden=true; box.innerHTML=""; box.classList.remove('in'); } }
 function R_jumpToggle(e){
   if(e) e.stopPropagation();
   const w=R_$('R-secJump'); if(!w) return;
@@ -2796,10 +2883,26 @@ function R_revealBelow(){
 const R_ASC={sign:"Libra",longitude:"13:31:22",analysis:{
   personality:"As a Libra ascendant, you project grace, friendliness, and balance. You have a natural charm, your sense of aesthetics is sharp, and you appreciate harmony and beauty in all aspects. You are a peacemaker at heart, seeking fairness and compromise in any situation.",
   career:"Libra Ascendant work life tends to be one marked by diplomacy and collaboration. You function well in team settings where balance and harmony are valued. You might thrive in careers related to law, diplomacy, art, design, fashion, or customer relations.",
-  health:"As a Libra Ascendant, take care of your kidneys, bladder, and lower back — the areas most likely to be impacted by stress. Stay hydrated and keep a balanced diet.",
-  finance:"You appreciate the finer things and may tend to overspend, but you also possess strong money management skills. Your sense of balance helps you make sound financial decisions.",
+  health:"A Libra ascendant thrives on unhurried cadence, aesthetic surroundings, and steady daily structure. Balancing lively social hours with quiet evening pauses keeps your focus clear and composed.",
+  finance:"You appreciate the finer things and may tend to overspend, but you also possess strong sound-judgment skills. Your sense of balance helps you make thoughtful decisions.",
   relationships:"In relationships you are warm-hearted, affectionate and sociable. You believe in equality and harmony, and strive for a balanced, fair relationship."
 }};
+/* Compliant Daily Rhythm & Balance copy for all 12 Rising signs (replaces raw DivineAPI health copy) */
+const R_DAILY_RHYTHM={
+  Aries:"You move through the day in brisk, decisive bursts and thrive when mornings start with clear intention. Scheduling brief pauses between commitments helps you channel momentum with poise.",
+  Taurus:"A steady, unhurried pace suits your rhythm best, especially when your surroundings feel tactile and serene. Consistent meals, music, and uncrowded evenings anchor your daily focus.",
+  Gemini:"Variety and lively conversation keep your mind bright throughout the day. Balancing screen time with a quiet walk or handwritten notes restores clarity between ideas.",
+  Cancer:"Your energy follows subtle shifts in mood and atmosphere, flourishing in calm, welcoming spaces. Creating gentle morning and evening rituals helps protect your creative focus.",
+  Leo:"Warmth, sunlight, and expressive outlets keep your daily spirit vivid and composed. Making time for playful movement and unhurried rest sustains your natural presence.",
+  Virgo:"Thoughtful routines and clean, uncluttered spaces bring out your sharpest focus. Stepping away from perfectionism for short, screen-free breaks keeps your day feeling effortless.",
+  Libra:"Visual harmony and balanced pacing shape how well your day flows. Pairing collaborative hours with quiet aesthetic rituals keeps your outlook graceful and centered.",
+  Scorpio:"Deep focus comes naturally when you work in uninterrupted blocks away from noise. Private downtime at the end of the day lets you reset your perspective with quiet strength.",
+  Sagittarius:"Open horizons, fresh air, and room to explore keep your daily rhythm buoyant. Balancing spontaneous plans with simple grounding habits sustains your natural optimism.",
+  Capricorn:"Structured milestones and measured pacing allow you to accomplish a great deal without hurry. Stepping back to mark small wins keeps your long-term rhythm sustainable.",
+  Aquarius:"Independent thinking flourishes when your schedule leaves space for fresh inspiration and curiosity. Unplugging briefly from busy feeds keeps your perspective crisp and original.",
+  Pisces:"Gentle transitions and imaginative quiet time help your day unfold smoothly. Surrounding yourself with calming textures, water, or music keeps your creative rhythm clear.",
+  _default:"A steady daily cadence—balancing purposeful focus with unhurried pauses—keeps your perspective clear and composed."
+};
 const R_INS={
   elements:{items:[["Fire",16.67],["Earth",8.33],["Air",50],["Water",25]], text:"Air leads your chart. Your world is one of ideas, words, and connection — you think fast, talk easily, and love turning a thing over from every angle."},
   modes:{items:[["Cardinal",41.67],["Fixed",16.67],["Mutable",41.67]], text:"You both start things and adapt them — initiative paired with flexibility. Follow-through is where to stay honest with yourself."},
@@ -2855,18 +2958,24 @@ function R_select(pickerId,detailId,kind,i){
     if(R_selToken[detailId]!==token) return;
     el.classList.remove('detail-out','detail-fade'); void el.offsetWidth; el.classList.add('detail-fade');
     el.innerHTML=head+`<div class="d-body"><div class="detail-empty">Reading…</div></div>`;
-    R_fetch(path, {planet:R_apiPlanet(p.planet)}).then(d=>{
+    R_fetch(path, {planet:R_apiPlanet(p.planet), sign:p.sign, house:p.house}).then(d=>{
       if(R_selToken[detailId]!==token) return;             // ignore stale clicks
       const bodyEl=el.querySelector('.d-body'); if(!bodyEl) return;
       const sections=R_parseReport(d);
+      const stepRec = zndBuildPlacementRec(kind, p);
       if(sections){
-        bodyEl.innerHTML=sections.map(([h,t],si)=>
-          `<div class="d-sec acc${si===0?' open':''}"><button type="button" class="d-h acc-h" aria-expanded="${si===0}" onclick="R_acc(this)"><span class="acc-l"><span>${R_esc(h)}</span><span class="acc-teaser">${R_esc(R_teaser(t))}</span></span><span class="acc-caret"></span></button><div class="acc-body"><div class="acc-in">${R_bodyHTML(t,'d-p')}</div></div></div>`
-        ).join("")+cta;
+        if(kind==='sign'){
+          const sec0 = sections[0] ? zndAccSecHTML(sections[0][0], sections[0][1], 0, true) : '';
+          const rest = sections.slice(1).map(([h,t],si)=>zndAccSecHTML(h, t, si+1, false)).join('');
+          bodyEl.innerHTML = sec0 + stepRec + rest + cta;
+        } else {
+          bodyEl.innerHTML = sections.map(([h,t],si)=>zndAccSecHTML(h, t, si, si===0)).join('') + stepRec + cta;
+        }
         R_animDetailBody(bodyEl);
-      } else { bodyEl.innerHTML=R_rawBox(d,retry)+cta; }
+      } else { bodyEl.innerHTML=R_rawBox(d,retry)+stepRec+cta; }
       R_detailReady[kind]=i; R_stonesArm();
-    }).catch(e=>{ if(R_selToken[detailId]===token){ const b=el.querySelector('.d-body'); if(b) b.innerHTML=R_errBox(e,retry)+cta; R_detailReady[kind]=i; R_stonesArm(); } });
+      zndArmRecIn(bodyEl, true);
+    }).catch(e=>{ if(R_selToken[detailId]===token){ const b=el.querySelector('.d-body'); if(b) b.innerHTML=R_errBox(e,retry)+zndBuildPlacementRec(kind,p)+cta; R_detailReady[kind]=i; R_stonesArm(); zndArmRecIn(b, true); } });
   };
 
   // 渐隐旧内容 → 渐显新内容;首次(无内容)直接渐显
@@ -2954,10 +3063,32 @@ async function R_submitEmail(){
   if(consent && !consent.checked){ msg.textContent="Please tick the box so we can email you."; msg.className="ec-msg err"; return; }
   const link=R_buildViewLink();
   const name=(((R_payload&&R_payload.firstName)||"")+" "+((R_payload&&R_payload.lastName)||"")).trim();
+  const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
+  const sunSign=sunP?sunP.sign:"", moonSign=moonP?moonP.sign:"", risingSign=(R_hasTime&&ascP)?ascP.sign:"";
+  const picks=Array.isArray(window.ZND_BIG3_PICKS)&&window.ZND_BIG3_PICKS.length ? window.ZND_BIG3_PICKS : zndComputeBigThreeEdit();
+  const firstTwo=picks.slice(0,2);
+  const sub=firstTwo.reduce((s,x)=>s+(Number(x.price)||0),0);
+  const disc=firstTwo.length>=2 ? Math.round(sub*90)/100 : sub;
+  const payload={
+    email:email, name:name, link:link, chart_summary_url:link,
+    sun_sign:sunSign, moon_sign:moonSign, rising_sign:risingSign,
+    primary_stone:picks[0]?picks[0].stone_name:"",
+    primary_stone_quote:picks[0]?picks[0].quote:"",
+    primary_stone_author:picks[0]?picks[0].quote_author:"",
+    secondary_stone:picks[1]?picks[1].stone_name:"",
+    recommended_stones:picks,
+    pair_subtotal:sub,
+    pair_discounted_total:disc
+  };
   btn.disabled=true; const bt=btn.textContent; btn.textContent="Sending…"; msg.textContent="";
   try{
-    const res=await fetch((CONFIG.proxyBase||"")+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,link:link,name:name})});
-    if(res.ok){ zTrack("email_signup",{method:"reading"}); msg.textContent="Done — check your inbox for the link to your reading."; msg.className="ec-msg ok"; if(input)input.value=""; }
+    const res=await fetch((CONFIG.proxyBase||"")+"/save-reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    if(res.ok){
+      zTrack("email_reading_submit",{sun_sign:sunSign,moon_sign:moonSign,rising_sign:risingSign,primary_stone:payload.primary_stone});
+      zTrack("email_signup",{method:"reading"});
+      msg.textContent="Check your inbox — or explore your matched pieces above."; msg.className="ec-msg ok";
+      if(input)input.value="";
+    }
     else { const tx=await res.text().catch(()=>''); msg.textContent=(typeof CONFIG!=='undefined'&&CONFIG.debugRaw)?("Error: "+tx):"Something went wrong — please try again."; msg.className="ec-msg err"; }
   }catch(e){ msg.textContent="Couldn't reach the service — please try again."; msg.className="ec-msg err"; }
   btn.disabled=false; btn.textContent=bt;
@@ -2989,16 +3120,9 @@ function initReading(dataArr, meta, hasTime, payload){
     }).join("");
   }catch(e){ console.error('big3',e); }
   try{
-    const sl=R_$('R-stoneLine'), si=R_pick.findIndex(p=>p.planet==="Sun");
-    const its = si>=0 ? cmLookupSign("Sun", R_pick[si].sign) : [];
-    if(sl){
-      sl.hidden = !its.length;
-      if(its.length){
-        sl.innerHTML = (its.length===1 ? ("Stone for your "+R_esc(R_pick[si].sign)+" Sun: "+R_esc(its[0].en)) : ("Stones for your "+R_esc(R_pick[si].sign)+" Sun")) + ' <span class="sl-arw">→</span>';
-        sl.onclick=()=>cmPlaceClick('sign', si);
-      }
-    }
-  }catch(e){ console.error('stone line',e); }
+    const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
+    zTrack("chart_generated",{sun_sign:sunP?sunP.sign:"",moon_sign:moonP?moonP.sign:"",rising_sign:(R_hasTime&&ascP)?ascP.sign:"",has_time:R_hasTime});
+  }catch(e){}
 
   try{
     R_$('signDetail').innerHTML=""; R_$('houseDetail').innerHTML="";
@@ -3008,10 +3132,11 @@ function initReading(dataArr, meta, hasTime, payload){
     if(s>=0){ R_select('signPicker','signDetail','sign',s); if(R_hasTime) R_select('housePicker','houseDetail','house',s); }
   }catch(e){ console.error('pickers',e); }
 
-  // ---- live endpoints ----
+  // ---- live endpoints & Step 5 Big Three Edit ----
   R_loadChart();
   if(R_hasTime) R_loadPersonality();
   R_loadInsights();
+  zndRenderBigThreeEdit();
 
   R_showPanel(0);
 }
@@ -3025,6 +3150,12 @@ function B_addTime(){
 
 /* ---- live endpoint helpers ---- */
 async function R_fetch(path, extra){
+  if(CONFIG.demoMode){
+    if(path==='/ascendant') return {data:R_ASC};
+    if(path==='/sign-report') return {data:R_SS};
+    if(path==='/house-report') return {data:R_HS};
+    if(path==='/chart') return {data:{svg:'<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="185" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="200" cy="200" r="145" fill="none" stroke="#444" stroke-width="1"/><circle cx="200" cy="200" r="85" fill="none" stroke="#333" stroke-width="1"/><line x1="15" y1="200" x2="385" y2="200" stroke="#555" stroke-width="1"/><line x1="200" y1="15" x2="200" y2="385" stroke="#555" stroke-width="1"/><text x="200" y="205" text-anchor="middle" fill="#666" font-size="14" font-family="serif">ZENDIAC NATAL WHEEL (PREVIEW)</text></svg>'}};
+  }
   const body=Object.assign({}, R_payload, extra||{});
   const res=await fetch((CONFIG.proxyBase||"")+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const text=await res.text(); let data; try{ data=JSON.parse(text); }catch(e){ data={__raw:text,__status:res.status}; }
@@ -3049,11 +3180,16 @@ async function R_loadPersonality(){
     if(a && a.analysis){
       R_$('R-pers-sign').innerHTML=`<span class="signicon">${R_SIGN[a.sign]||"✦"}</span>${a.sign||""}`;
       R_$('R-pers-deg').textContent=R_deg(a.longitude||"");
-      const po=[["Personality","personality"],["Career","career"],["Health","health"],["Finance","finance"],["Relationships","relationships"]];
-      R_$('R-pers-body').innerHTML=po.filter(([l,k])=>a.analysis[k]).map(([l,k],i)=>
-        `<div class="pers-sec acc${i===0?' open':''}"><button type="button" class="pers-h acc-h" aria-expanded="${i===0}" onclick="R_acc(this)"><span class="acc-l"><span>${l}</span><span class="acc-teaser">${R_esc(R_teaser(a.analysis[k]))}</span></span><span class="acc-caret"></span></button>`+
-        `<div class="acc-body"><div class="acc-in">${k==="health"?'<p class="pers-note">Offered for reflection only — not medical or health advice.</p>':''}${R_bodyHTML(a.analysis[k],'pers-p')}</div></div></div>`
-      ).join("");
+      const rhythmText = R_DAILY_RHYTHM[a.sign] || R_DAILY_RHYTHM._default;
+      const po=[["Personality","personality",a.analysis.personality],["Career","career",a.analysis.career],["Daily Rhythm & Balance","rhythm",rhythmText],["Finance","finance",a.analysis.finance],["Relationships","relationships",a.analysis.relationships]].filter(x=>x[2]);
+      const recHTML = zndBuildRisingRec(a.sign);
+      const secHTML = po.map(([l,k,txt],i)=>
+        `<div class="pers-sec acc${i===0?' open':''}"><button type="button" class="pers-h acc-h" aria-expanded="${i===0}" onclick="R_acc(this)"><span class="acc-l"><span>${l}</span><span class="acc-teaser">${R_esc(R_teaser(txt))}</span></span><span class="acc-caret"></span></button>`+
+        `<div class="acc-body"><div class="acc-in">${R_bodyHTML(txt,'pers-p')}</div></div></div>`
+      );
+      const splitIdx = Math.min(2, secHTML.length);
+      R_$('R-pers-body').innerHTML = secHTML.slice(0,splitIdx).join("") + recHTML + secHTML.slice(splitIdx).join("");
+      zndArmRecIn(R_$('R-pers-body'), true);
       const pp=document.querySelector('#reading .panel[data-num="02"]');
       if(pp && pp.classList.contains('show')) R_animPersBody(R_$('R-pers-body'));
     } else { R_$('R-pers-body').innerHTML=R_rawBox(d,'R_loadPersonality()'); }
@@ -3170,7 +3306,8 @@ function R_loadInsights(){
       + sec("Modes", R_teaser(moDomPara||moOverall), R_balrow(moItems)+P(moDomPara)+P(moLowPara)+P(moOverall), false)
       + (R_hasTime
           ? sec("Hemispheres", R_teaser(ewPara), R_balrow(ewItems)+P(ewPara)+R_balrow(nsItems)+P(nsPara)+P(hemiOverall), false)
-          : sec("Hemispheres", "Needs a birth time.", '<p class="bal-p" style="color:var(--muted)">Hemispheres are read from your houses, which need a birth time.</p>', false));
+          : sec("Hemispheres", "Needs a birth time.", '<p class="bal-p" style="color:var(--muted)">Hemispheres are read from your houses, which need a birth time.</p>', false))
+      + `<button type="button" class="znd-teaser" onclick="R_jumpGo(R_panels.length-1)"><span>✦ Your Big Three crystal pairing is ready on the final step</span><span aria-hidden="true">→</span></button>`;
     host.innerHTML=html;
   }catch(e){ host.innerHTML=R_errBox(e); }
 }
@@ -3407,6 +3544,285 @@ function cmTransitAllOpen(){
   }
   ov.classList.add("show");
 }
+/* ===== ZENDIAC In-Flow Crystal Cards & Big Three Bundle Engine ===== */
+const ZND_TRUST_LINE = "Pair & Save 10% (2+ Pieces) · Free US Shipping · 30-Day Returns · Free Crystal Gift Box";
+const ZND_VIEW_TRACKED = {};
+let ZND_REC_OBS = null;
+window.ZND_BIG3_PICKS = [];
+window.ZND_BIG3_SELECTED = {};
+
+function zndCat(){ return window.CRYSTAL_CATALOG || {}; }
+function zndIsMobile(){ return window.matchMedia && window.matchMedia("(max-width:768px)").matches; }
+function zndLinkTargetAttr(){ return zndIsMobile() ? '' : ' target="_blank" rel="noopener"'; }
+function zndAccSecHTML(h, t, si, open){
+  return `<div class="d-sec acc${open?' open':''}"><button type="button" class="d-h acc-h" aria-expanded="${open}" onclick="R_acc(this)"><span class="acc-l"><span>${R_esc(h)}</span><span class="acc-teaser">${R_esc(R_teaser(t))}</span></span><span class="acc-caret"></span></button><div class="acc-body"><div class="acc-in">${R_bodyHTML(t,'d-p')}</div></div></div>`;
+}
+function zndBuildUrl(baseUrl, stepKey, stoneSlug, extraParams){
+  const clean = String(baseUrl || "").replace(/\?st=$/,"");
+  if(!clean) return "https://www.zendiac.us/";
+  const sep = clean.includes("?") ? "&" : "?";
+  const q = new URLSearchParams();
+  q.set("utm_source", "chart");
+  q.set("utm_medium", "referral");
+  q.set("utm_campaign", "birth_chart_result");
+  q.set("utm_content", stepKey + "_" + (stoneSlug || "crystal"));
+  if(extraParams){ Object.keys(extraParams).forEach(k=>{ if(extraParams[k]) q.set(k, extraParams[k]); }); }
+  return clean + sep + q.toString();
+}
+function zndCatLabel(c){
+  return ({necklace:"925 Silver Necklace",pendant:"925 Silver Pendant",earrings:"925 Silver Earrings",ring:"925 Silver Ring",bracelet:"Natural Stone Bracelet",raw:"Natural Crystal"})[c] || "Natural Crystal";
+}
+function zndPickBestProduct(stoneName, prefOrder, usedTitles){
+  const entry = zndCat()[stoneName];
+  if(!entry || !entry.products || !entry.products.length) return null;
+  const order = prefOrder || ["necklace","pendant","ring","earrings","bracelet","raw"];
+  const sorted = entry.products.slice().sort((a,b)=>{
+    const ia = order.indexOf(a.category), ib = order.indexOf(b.category);
+    return (ia<0?99:ia) - (ib<0?99:ib);
+  });
+  let chosen = sorted.find(p=>!usedTitles || !usedTitles[p.title]);
+  if(!chosen) chosen = sorted[0];
+  if(usedTitles) usedTitles[chosen.title]=1;
+  return {
+    stone_name: stoneName,
+    stone_slug: entry.slug,
+    product_title: chosen.title,
+    category: chosen.category,
+    price: chosen.price,
+    sku: chosen.sku,
+    product_id: chosen.productId,
+    variant_id: chosen.variantId,
+    url: chosen.url,
+    img: chosen.img,
+    cdn_image: chosen.cdnImg,
+    reason: entry.reason,
+    quote: entry.quote,
+    quote_author: entry.quoteAuthor
+  };
+}
+function zndPickCardsForPlacement(stoneNames, prefOrder, maxCards, customReasonFn){
+  const out = [], usedTitles = {};
+  const list = (stoneNames || []).filter(n=>!!zndCat()[n]);
+  if(!list.length) return out;
+  for(const sName of list){
+    if(out.length >= maxCards) break;
+    const item = zndPickBestProduct(sName, prefOrder, usedTitles);
+    if(item){
+      if(customReasonFn) item.reason = customReasonFn(item);
+      out.push(item);
+    }
+  }
+  // If only 1 stone matched and we want 2 cards, pull a second distinct jewelry piece of that stone
+  if(out.length === 1 && maxCards >= 2){
+    const second = zndPickBestProduct(list[0], ["earrings","bracelet","ring","pendant","necklace","raw"], usedTitles);
+    if(second && second.product_title !== out[0].product_title){
+      if(customReasonFn) second.reason = customReasonFn(second);
+      out.push(second);
+    }
+  }
+  return out.slice(0, maxCards);
+}
+function zndRenderCardHTML(item, stepKey, opts){
+  opts = opts || {};
+  const href = zndBuildUrl(item.url, stepKey, item.stone_slug);
+  const tgt = zndLinkTargetAttr();
+  const isPicked = !!opts.picked;
+  const cardCls = "znd-card" + (isPicked ? " is-picked" : "");
+  const trackClick = `zTrack('stone_card_click',{step:'${R_esc(stepKey)}',stone_name:'${R_esc(item.stone_name)}',product_title:'${R_esc(item.product_title)}',product_url:'${R_esc(href)}',price:${Number(item.price)||0}})`;
+  return `<article class="${cardCls}" data-znd-card="${R_esc(item.stone_name)}" data-znd-title="${R_esc(item.product_title)}" data-znd-step="${R_esc(stepKey)}"${opts.idx!=null?' data-bundle-i="'+opts.idx+'"':''}>`
+    + `<a class="znd-img-link" href="${R_esc(href)}"${tgt} onclick="${trackClick}">`
+    + `<img src="${R_esc(item.img)}" alt="${R_esc(item.product_title)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${R_esc(item.cdn_image)}';}">`
+    + (item.role ? `<span class="znd-role-tag">${R_esc(item.role)}</span>` : '')
+    + `</a>`
+    + (opts.selectable ? `<button type="button" class="znd-pick-btn" aria-label="Include in pair" onclick="zndToggleBig3Pick(${opts.idx})">${isPicked?'✓':''}</button>` : '')
+    + `<div class="znd-card-body">`
+    + `<div class="znd-meta"><span class="znd-cat">${R_esc(zndCatLabel(item.category))}</span><span class="znd-price">$${Number(item.price).toFixed(2)}</span></div>`
+    + `<h4 class="znd-name">${R_esc(item.product_title)}</h4>`
+    + `<p class="znd-reason">${R_esc(item.reason)}</p>`
+    + `<p class="znd-quote">“${R_esc(item.quote)}” <span>— ${R_esc(item.quote_author)}</span></p>`
+    + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">Shop This Piece →</a>`
+    + `</div></article>`;
+}
+function zndBuildPlacementRec(kind, p){
+  if(!p) return "";
+  const names = (kind==="sign" ? cmLookupSign(p.planet, p.sign) : cmLookupHouse(p.planet, p.house)).map(x=>x.en);
+  if(!names.length) return "";
+  const pName = R_name(p.planet);
+  const stepKey = kind==="sign" ? ("step1_" + _np(p.planet)) : ("step3_house" + p.house);
+  const maxC = kind==="sign" ? 3 : 2;
+  const kwList = kind==="house" ? (R_HOUSE_KW[p.house] || []) : [];
+  const reasonFn = kind==="house" && kwList.length
+    ? (it)=>`Echoes your ${R_ord(p.house)} House (${kwList.slice(0,2).join(" & ").toLowerCase()}) — ${it.reason.charAt(0).toLowerCase()+it.reason.slice(1)}`
+    : null;
+  const cards = zndPickCardsForPlacement(names, ["necklace","pendant","ring","earrings","bracelet","raw"], maxC, reasonFn);
+  if(!cards.length) return "";
+  const heading = kind==="sign"
+    ? `YOUR SIGNATURE STONES FOR ${pName.toUpperCase()} IN ${p.sign.toUpperCase()}`
+    : `STONES FOR ${pName.toUpperCase()} IN THE ${R_ord(p.house).toUpperCase()} HOUSE`;
+  const cols = "cols-" + Math.min(3, cards.length);
+  return `<section class="znd-rec" data-znd-step="${R_esc(stepKey)}" aria-label="${R_esc(heading)}">`
+    + `<div class="znd-rec-head"><p class="znd-eyebrow">✦ MATCHED TO YOUR CHART</p><h3 class="znd-title">${R_esc(heading)}</h3><p class="znd-sub">Natural 925 sterling silver pieces traditionally echoed by your placement</p></div>`
+    + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, stepKey)).join("")}</div>`
+    + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
+    + `</section>`;
+}
+function zndBuildRisingRec(risingSign){
+  if(!risingSign) return "";
+  const names = cmLookupSign("Sun", risingSign).map(x=>x.en);
+  const cards = zndPickCardsForPlacement(names, ["earrings","necklace","pendant","ring","bracelet","raw"], 2,
+    (it)=>`Chosen for ${risingSign} Rising first impressions — ${it.reason.charAt(0).toLowerCase()+it.reason.slice(1)}`);
+  if(!cards.length) return "";
+  const heading = `FIRST-IMPRESSION PIECES FOR ${risingSign.toUpperCase()} RISING`;
+  const cols = "cols-" + Math.min(2, cards.length);
+  return `<section class="znd-rec" data-znd-step="step2_rising" aria-label="${R_esc(heading)}">`
+    + `<div class="znd-rec-head"><p class="znd-eyebrow">✦ MATCHED TO YOUR RISING AURA</p><h3 class="znd-title">${R_esc(heading)}</h3><p class="znd-sub">Natural stone earrings and necklaces tailored to how you meet the world</p></div>`
+    + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, "step2_rising")).join("")}</div>`
+    + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
+    + `</section>`;
+}
+function zndComputeBigThreeEdit(){
+  const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
+  const sunSign=sunP?sunP.sign:"", moonSign=moonP?moonP.sign:"", risingSign=(R_hasTime&&ascP)?ascP.sign:"";
+  const picks=[], usedStones={}, usedCats={}, usedTitles={};
+  const pickFrom=(names, pref, roleLabel)=>{
+    const list=(names||[]).filter(n=>!!zndCat()[n]);
+    if(!list.length) return null;
+    const stone = list.find(n=>!usedStones[n]) || list[0];
+    usedStones[stone]=1;
+    const ordered = pref.filter(c=>!usedCats[c]).concat(pref.filter(c=>usedCats[c]));
+    const it = zndPickBestProduct(stone, ordered, usedTitles);
+    if(it){ usedCats[it.category]=1; it.role=roleLabel; }
+    return it;
+  };
+  if(sunSign){
+    const s1 = pickFrom(cmLookupSign("Sun", sunSign).map(x=>x.en), ["necklace","pendant","ring","bracelet","earrings"], "SUN · CORE IDENTITY");
+    if(s1) picks.push(s1);
+  }
+  if(moonSign){
+    const mNames = cmLookupSign("Moon", moonSign).map(x=>x.en);
+    const sNames = sunSign ? cmLookupSign("Sun", sunSign).map(x=>x.en) : [];
+    const s2 = pickFrom(mNames.concat(sNames), ["earrings","bracelet","ring","necklace","pendant"], "MOON · INNER RHYTHM");
+    if(s2) picks.push(s2);
+  }
+  if(risingSign){
+    const rNames = cmLookupSign("Sun", risingSign).map(x=>x.en);
+    const s3 = pickFrom(rNames, ["ring","earrings","bracelet","necklace","pendant"], "RISING · AURA");
+    if(s3) picks.push(s3);
+  }
+  window.ZND_BIG3_PICKS = picks;
+  return picks;
+}
+function zndRenderBigThreeEdit(){
+  const host = R_$('R-big3-edit'); if(!host) return;
+  const picks = zndComputeBigThreeEdit();
+  if(!picks.length){ host.innerHTML=""; return; }
+  window.ZND_BIG3_SELECTED = {};
+  picks.forEach((_,idx)=>{ if(idx < 2) window.ZND_BIG3_SELECTED[idx] = true; });
+  zndPaintBigThreeEdit();
+}
+function zndPaintBigThreeEdit(){
+  const host = R_$('R-big3-edit'); if(!host) return;
+  const picks = window.ZND_BIG3_PICKS || [];
+  if(!picks.length) return;
+  const sunP=R_find("Sun"), moonP=R_find("Moon");
+  const sunSign=sunP?sunP.sign:"", moonSign=moonP?moonP.sign:"";
+  const chosen = picks.filter((_,idx)=>!!window.ZND_BIG3_SELECTED[idx]);
+  const cnt = chosen.length;
+  const sub = chosen.reduce((s,x)=>s+(Number(x.price)||0), 0);
+  const hasDisc = cnt >= 2;
+  const total = hasDisc ? sub * 0.90 : sub;
+  const pairParam = chosen.map(x=>`${x.product_id}:${x.variant_id}`).join(",");
+  const leadItem = chosen[0] || picks[0];
+  const pairHref = cnt > 0 ? zndBuildUrl(leadItem.url, "step5_big3", "pair", {znd_pair: pairParam}) : "#";
+  const tgt = zndLinkTargetAttr();
+  const cols = "cols-" + Math.min(3, picks.length);
+  host.innerHTML = `<section class="znd-rec is-visible" data-znd-step="step5_big3">`
+    + `<div class="znd-rec-head"><p class="znd-eyebrow">✦ BIG THREE JEWELRY EDIT</p>`
+    + `<h3 class="znd-title">YOUR BIG THREE JEWELRY EDIT</h3>`
+    + `<p class="znd-sub">Pair your Sun (${R_esc(sunSign)}) &amp; Moon (${R_esc(moonSign)}) stones — Enjoy 10% Off Any 2 Pieces Automatically</p></div>`
+    + `<div class="znd-grid ${cols}">${picks.map((c,idx)=>zndRenderCardHTML(c, "step5_big3_"+idx, {selectable:true, idx:idx, picked:!!window.ZND_BIG3_SELECTED[idx]})).join("")}</div>`
+    + `<div class="znd-pair-bar">`
+      + `<div class="znd-pair-info">`
+        + `<span class="znd-pair-count">${cnt} ${cnt===1?"piece":"pieces"} selected${hasDisc?" · 10% Pair &amp; Save applied":" · Select 2+ for 10% off"}</span>`
+        + `<div class="znd-pair-prices">${hasDisc?`<span class="znd-pair-was">$${sub.toFixed(2)}</span>`:""}<span class="znd-pair-now">$${total.toFixed(2)}</span>${hasDisc?`<span class="znd-pair-badge">Save $${(sub-total).toFixed(2)}</span>`:""}</div>`
+      + `</div>`
+      + `<a class="znd-pair-cta${cnt===0?" is-disabled":""}" href="${R_esc(pairHref)}"${cnt>0?tgt:""} onclick="zndOnBundleClick(event)">Shop Paired Set (10% Off 2+ Pieces) →</a>`
+    + `</div>`
+    + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
+    + `</section>`;
+}
+function zndToggleBig3Pick(idx){
+  window.ZND_BIG3_SELECTED[idx] = !window.ZND_BIG3_SELECTED[idx];
+  zndPaintBigThreeEdit();
+}
+function zndOnBundleClick(e){
+  const picks = (window.ZND_BIG3_PICKS||[]).filter((_,idx)=>!!window.ZND_BIG3_SELECTED[idx]);
+  if(!picks.length){ e.preventDefault(); return; }
+  const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
+  const sub = picks.reduce((s,x)=>s+(Number(x.price)||0),0);
+  zTrack("big_three_bundle_click",{
+    sun_sign: sunP?sunP.sign:"", moon_sign: moonP?moonP.sign:"", rising_sign:(R_hasTime&&ascP)?ascP.sign:"",
+    pieces: picks.length, subtotal: sub, discounted_total: picks.length>=2 ? Math.round(sub*90)/100 : sub,
+    stones: picks.map(x=>x.stone_name).join(", ")
+  });
+}
+function zndFireImpression(recEl){
+  if(!recEl || recEl.dataset.viewed==="1") return;
+  recEl.dataset.viewed="1";
+  const step = recEl.dataset.zndStep || "chart";
+  recEl.querySelectorAll("[data-znd-card]").forEach(card=>{
+    const key = step + "|" + card.dataset.zndTitle;
+    if(!ZND_VIEW_TRACKED[key]){
+      ZND_VIEW_TRACKED[key] = 1;
+      zTrack("stone_card_view",{step:step, stone_name:card.dataset.zndCard, product_title:card.dataset.zndTitle});
+    }
+  });
+}
+function zndArmRecIn(container, immediateOnSwitch){
+  if(!container) return;
+  const recs = [...container.querySelectorAll('.znd-rec')];
+  if(!recs.length) return;
+  if(immediateOnSwitch || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    recs.forEach(r=>{
+      requestAnimationFrame(()=>{ r.classList.add('is-visible'); zndFireImpression(r); });
+      setTimeout(()=>{ r.classList.add('is-visible'); zndFireImpression(r); }, 140);
+    });
+    return;
+  }
+  if(!ZND_REC_OBS){
+    ZND_REC_OBS = new IntersectionObserver(entries=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){ ent.target.classList.add('is-visible'); zndFireImpression(ent.target); ZND_REC_OBS.unobserve(ent.target); }
+      });
+    }, {threshold:0.15});
+  }
+  recs.forEach(r=>{
+    const rect = r.getBoundingClientRect();
+    if(rect.top < window.innerHeight * 0.95){ r.classList.add('is-visible'); zndFireImpression(r); }
+    else ZND_REC_OBS.observe(r);
+  });
+}
+function zndScrollToCrystals(){
+  const activePanel = R_panels[R_idx];
+  if(activePanel && activePanel.dataset && activePanel.dataset.name === "Natal Insights"){
+    R_jumpGo(R_panels.length - 1);
+    setTimeout(()=>{ const b=R_$('R-big3-edit'); if(b) b.scrollIntoView({behavior:'smooth', block:'start'}); }, 360);
+    return;
+  }
+  const target = (activePanel && (activePanel.querySelector('.znd-rec') || activePanel.querySelector('.znd-teaser'))) || R_$('R-big3-edit');
+  if(target){
+    target.classList.add('is-visible');
+    zndFireImpression(target);
+    target.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+/* Ensure panel switches never leave a card hidden at opacity:0 */
+const _origShowPanel = R_showPanel;
+R_showPanel = function(i){
+  _origShowPanel(i);
+  const p = R_panels[R_idx];
+  if(p) zndArmRecIn(p, true);
+};
 </script>
 </body>
 </html>
