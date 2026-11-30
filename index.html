@@ -732,6 +732,18 @@ h2{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.15;colo
 .xtal-item .xi-en{font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:3px}
 .xtal-item .xi-arw{font-family:var(--serif);font-size:18px;color:var(--gold-mute)}
 .xtal-item:hover .xi-arw{color:var(--gold)}
+.xtal-item .xi-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.xtal-item .xi-reason{font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:var(--muted);line-height:1.4}
+.xtal-foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:12px 10px 2px;
+  border-top:1px solid var(--line-faint);text-decoration:none;font-family:var(--sans);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.xtal-foot:hover{color:var(--gold)}
+.xtal-foot .xi-arw{font-family:var(--serif);font-size:16px;line-height:1}
+@media(max-width:600px){
+  .xtal-overlay{padding:24px 16px}
+  .xtal-box{padding:28px 20px 22px}
+  .xtal-item{padding:13px 15px}
+}
 
 /* ===== batch 1: brand bar, basic form, error card, footer ===== */
 .brandbar{text-align:center;font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:.36em;
@@ -2301,11 +2313,12 @@ function txInitChart(opts){
   txRenderView("tn", true);
 }
 function renderTransits(list, when, opts){
+  window._TX_LAST = { list: list || [], when: when || "" };
   const el=document.getElementById("transit-results");
   el.classList.remove("result-appear"); void el.offsetWidth; el.classList.add("result-appear");
   const chart = opts ? txChartSection(opts) : "";
   const fullHead=`<h3 class="tx-full-title">Full Transit</h3>`;
-  const intro=`<div class="res-intro tx-intro">What the sky is stirring on ${when}. Each row is an aspect forming, peaking, then fading.</div>`;
+  const intro=`<div class="res-intro tx-intro">What the sky is stirring on ${when}. Each row is an aspect forming, peaking, then fading — tap any transit to see its paired stone.</div>`;
   if(!list.length){
     el.innerHTML=chart+`<div class="tx-full">${fullHead}${intro}<div class="tr-note" style="color:var(--muted);text-align:center">No active transits came back for this date. Try another date, or re-pick the birth place from the dropdown.</div></div>`;
     if(opts) txInitChart(opts); el.classList.add("show"); return;
@@ -2335,7 +2348,7 @@ function renderTransits(list, when, opts){
       <thead><tr><th>Natal Planet</th><th>Aspect</th><th>Transit Planet</th><th>Start</th><th>Peak</th><th>End</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    <div class="tx-cta-wrap"><a class="tx-cta" href="#" onclick="return false">Explore what these transits mean <span class="cta-arw">→</span></a></div>
+    <div class="tx-cta-wrap"><button type="button" class="tx-cta" onclick="cmTransitAllOpen()">See stones for your active transits <span class="cta-arw">→</span></button></div>
     </div>`;
   if(opts) txInitChart(opts);
   el.classList.add("show");
@@ -3343,6 +3356,56 @@ function cmTransitOpen(rowEl, natal, transit, aspect){
     rowEl.classList.add("tx-selected");
   }
   cmOpen(cmLookupTransit(natal,transit,aspect), "Transiting "+transit+" "+aspect+" your natal "+natal, "transit");
+}
+/* aggregate top matched stones across all active transits */
+function cmTransitAllOpen(){
+  var data = window._TX_LAST || {list:[], when:""};
+  var list = data.list || [], when = data.when || "";
+  var map = {}, order = [];
+  list.forEach(function(t){
+    var natal = t.natal || t.natal_planet || "";
+    var trans = t.transit || t.transit_planet || "";
+    var asp = t.aspect || "";
+    if(!natal || !trans) return;
+    var pair = natal + "–" + trans;
+    var stones = cmLookupTransit(natal, trans, asp);
+    stones.forEach(function(st){
+      if(!map[st.en]){
+        map[st.en] = { en: st.en, zh: st.zh, url: st.url, count: 0, pairs: [] };
+        order.push(st.en);
+      }
+      map[st.en].count++;
+      if(map[st.en].pairs.indexOf(pair) < 0) map[st.en].pairs.push(pair);
+    });
+  });
+  var ranked = order.map(function(k){ return map[k]; }).sort(function(a,b){
+    return b.count - a.count || order.indexOf(a.en) - order.indexOf(b.en);
+  });
+  var top = ranked.slice(0, 4);
+  var ov = document.getElementById("xtalOverlay");
+  var hEl = document.getElementById("xtalH");
+  var sub = document.getElementById("xtalSub");
+  var listEl = document.getElementById("xtalList");
+  if(!ov || !listEl) return;
+  zTrack("crystal_choice_open", { placement: "active_transits_summary", kind: "transit_summary", choices: top.length });
+  if(hEl) hEl.textContent = "Stones for your active transits";
+  if(top.length){
+    sub.textContent = when
+      ? ("Matched across your active transits on " + when + " — ranked by how often each stone echoes your sky.")
+      : "Matched across your active transits — ranked by how often each stone echoes your sky.";
+    listEl.innerHTML = top.map(function(x){
+      var shown = x.pairs.slice(0, 2).join(", ") + (x.pairs.length > 2 ? " +" + (x.pairs.length - 2) : "");
+      var countTxt = x.count === 1 ? "1 active transit" : (x.count + " active transits");
+      return '<a class="xtal-item" href="' + x.url + '" target="_blank" rel="noopener" onclick="zTrack(\'crystal_click\',{stone:this.getAttribute(\'data-stone\'),placement:\'active_transits_summary\',kind:\'transit_summary\',choices:' + top.length + '});cmClosePopup()" data-stone="' + String(x.en).replace(/"/g,"&quot;") + '">'
+        + '<span class="xi-body"><span class="xi-name">' + x.en + '</span><span class="xi-reason">' + countTxt + ' · ' + shown + '</span></span>'
+        + '<span class="xi-arw">&#8594;</span></a>';
+    }).join("")
+    + '<a class="xtal-foot" href="https://stones.zendiac.us/" target="_blank" rel="noopener" onclick="zTrack(\'crystal_click\',{stone:\'archive\',placement:\'active_transits_summary\',kind:\'transit_summary_archive\',choices:' + top.length + '});cmClosePopup()"><span>Browse the full 23-stone archive</span><span class="xi-arw">&#8594;</span></a>';
+  } else {
+    sub.textContent = "Explore the full mineral archive to find the stone that resonates with this season.";
+    listEl.innerHTML = '<a class="xtal-item" href="https://stones.zendiac.us/" target="_blank" rel="noopener" onclick="zTrack(\'crystal_click\',{stone:\'archive\',placement:\'active_transits_summary\',kind:\'transit_summary_archive\',choices:0});cmClosePopup()"><span class="xi-body"><span class="xi-name">The Zendiac Stone Archive</span><span class="xi-reason">23 minerals and their historical readers</span></span><span class="xi-arw">&#8594;</span></a>';
+  }
+  ov.classList.add("show");
 }
 </script>
 </body>
