@@ -311,7 +311,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.15;colo
 
 /* ---- transit table (matches preview-transit design) ---- */
 .tx-scroll{border:1px solid var(--line-soft);overflow-x:auto;margin-top:4px}
-.tx{width:100%;border-collapse:collapse;min-width:0;table-layout:fixed}
+.tx{width:100%;border-collapse:collapse;min-width:640px;table-layout:fixed}
 .tx thead th{font-family:var(--serif);font-weight:400;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);text-align:left;padding:13px 10px;background:#0c0c0c;border-bottom:1px solid var(--line)}
 .tx tbody td{padding:12px 10px;border-top:1px solid var(--line-faint);font-size:14px;color:var(--body);vertical-align:top}
 .tx col.c-pl{width:15%} .tx col.c-asp{width:16%} .tx col.c-date{width:18%}
@@ -676,6 +676,44 @@ h2{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.15;colo
 .tx tbody tr.tx-selected td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
 .tx tbody tr.tx-selected td:nth-child(3) .tx-planet::after{color:var(--gold)}
 .tx tbody tr.tx-selected .tx-planet{color:var(--gold)}
+@media(max-width:680px){
+  .tx-scroll{overflow-x:visible;border:none;margin-top:8px}
+  .tx,.tx tbody{display:block;width:100%;min-width:0}
+  .tx thead,.tx colgroup{display:none}
+  .tx tbody{display:flex;flex-direction:column;gap:10px}
+  .tx tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px;column-gap:8px;
+    padding:14px 13px;border:1px solid var(--line-soft);background:var(--block);position:relative}
+  .tx tbody tr:hover{background:rgba(212,175,55,.04)}
+  .tx tbody tr.tx-selected{box-shadow:inset 3px 0 0 var(--gold);border-color:var(--gold-dot)}
+  .tx tbody tr.tx-selected td:first-child{box-shadow:none}
+  .tx tbody td{display:flex;flex-direction:column;gap:4px;padding:0;border:none;min-width:0}
+  .tx tbody td::before{font-family:var(--sans);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+  .tx tbody td:nth-child(1)::before{content:"Natal"}
+  .tx tbody td:nth-child(2){text-align:center;align-items:center}
+  .tx tbody td:nth-child(2)::before{content:"Aspect"}
+  .tx tbody td:nth-child(3){text-align:right;align-items:flex-end}
+  .tx tbody td:nth-child(3)::before{content:"Transit"}
+  .tx tbody td:nth-child(4),.tx tbody td:nth-child(5),.tx tbody td:nth-child(6){padding-top:10px;border-top:1px solid var(--line-faint)}
+  .tx tbody td:nth-child(4)::before{content:"Start"}
+  .tx tbody td:nth-child(5){text-align:center;align-items:center}
+  .tx tbody td:nth-child(5)::before{content:"Peak";color:var(--gold-deep)}
+  .tx tbody td:nth-child(6){text-align:right;align-items:flex-end}
+  .tx tbody td:nth-child(6)::before{content:"End"}
+  .tx .tx-planet{font-size:14.5px;line-height:1.2;display:inline-flex;align-items:center;max-width:100%}
+  .tx .tx-gl{margin-right:5px;font-size:13px}
+  .tx .tx-asp{font-size:13.5px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+  .tx tbody tr.tx-click td:nth-child(3) .tx-planet::after{margin-left:4px;font-size:14px}
+  .tx .tx-date{font-size:11.5px;line-height:1.3}
+  .tx .tx-date .d-day{white-space:nowrap}
+  .tx .tx-date .d-clock{font-size:10px;margin-top:1px}
+  .tx-chartcard{padding:14px 12px 20px}
+  .tx-wheel-wrap{min-height:240px}
+  .tx-nav-arrow{width:34px;height:34px;font-size:20px}
+  .tx-chart-title{font-size:18px;padding:0 40px}
+  .tx-row{gap:14px 20px;padding:14px 16px}
+  .tx-item .tx-v{overflow-wrap:anywhere}
+  .tx-cta{width:100%;max-width:340px;justify-content:center;padding:14px 16px;font-size:10.5px;letter-spacing:.12em;text-align:center}
+}
 .xtal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);
   backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:34px 20px;overflow-y:auto}
 .xtal-overlay.show{display:flex;align-items:flex-start;justify-content:center}
