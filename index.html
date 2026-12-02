@@ -1202,6 +1202,7 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 .znd-name{font-family:var(--serif);font-size:16.5px;line-height:1.25;color:var(--ink);margin:0 0 6px;font-weight:400}
 .znd-price{position:relative;margin-top:auto;padding:2px 0 9px;margin-bottom:13px;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:.04em;color:#b8b2a7;white-space:nowrap}
 .znd-price::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,231,225,.42),transparent)}
+.znd-divider{display:block;width:46px;height:1px;margin:auto auto 14px;background:linear-gradient(90deg,transparent,rgba(233,231,225,.42),transparent)}
 .znd-reason{font-family:var(--sans);font-style:normal;font-size:11.5px;line-height:1.5;color:var(--label);margin:0 auto 12px;max-width:26ch}
 .znd-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:34px;padding:6px 10px;
   border-radius:3px;background:transparent;border:1px solid rgba(255,255,255,.16);color:#e6e2da;font-family:var(--sans);font-size:10px;font-weight:400;
@@ -3792,7 +3793,6 @@ function zndRenderCardHTML(item, stepKey, opts){
       + `</div></article>`;
   }
 
-  const priceTxt = zndFmtPrice(item.price);
   return `<article class="znd-card" data-znd-card="${R_esc(item.stone_name)}" data-znd-title="${R_esc(item.product_title)}" data-znd-step="${R_esc(stepKey)}">`
     + `<a class="znd-img-link" href="${R_esc(href)}"${tgt} onclick="${trackClick}">`
     + `<img src="${R_esc(item.img)}" alt="${R_esc(titleTxt)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${R_esc(item.cdn_image)}';}">`
@@ -3800,7 +3800,7 @@ function zndRenderCardHTML(item, stepKey, opts){
     + `<div class="znd-card-body">`
     + `<h4 class="znd-name">${R_esc(titleTxt)}</h4>`
     + `<p class="znd-reason">${R_esc(copyTxt)}</p>`
-    + `<div class="znd-price">${priceTxt}</div>`
+    + `<span class="znd-divider" aria-hidden="true"></span>`
     + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">View Details →</a>`
     + `</div></article>`;
 }
