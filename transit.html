@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Astrological Path</title>
+<title>Natal Transit Reading | ZENDIAC</title>
+<meta name="description" content="See which of your natal planets are being activated today and explore matched natural crystal jewelry with ZENDIAC.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <style>
   html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden;}
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;}
 </style>
 </head>
 <body>
-<iframe id="app" title="Your Astrological Path" allow="clipboard-write"></iframe>
+<iframe id="app" title="Natal Transit Reading | ZENDIAC" allow="clipboard-write"></iframe>
 <script>
 (function(){
   var qs = (location.search || "").replace(/^\?/, "");
   document.getElementById("app").src = "/?start=transit" + (qs ? "&" + qs : "");
 })();
 </script>
-<noscript><iframe src="/?start=transit" title="Your Astrological Path" style="position:fixed;inset:0;width:100%;height:100%;border:0"></iframe></noscript>
+<noscript><iframe src="/?start=transit" title="Natal Transit Reading | ZENDIAC" style="position:fixed;inset:0;width:100%;height:100%;border:0"></iframe></noscript>
 </body>
 </html>
