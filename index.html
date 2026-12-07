@@ -3286,7 +3286,7 @@ async function zndSubmitLeadEmail(email, source, ui){
       zTrack("email_reading_submit",{source:source||"footer_form",sun_sign:sunSign,moon_sign:moonSign,rising_sign:risingSign,primary_stone:payload.primary_stone});
       zTrack("email_signup",{method:source||"footer_form"});
       if(typeof zndActivateCollectorState==="function") zndActivateCollectorState(true);
-      if(msg){ msg.textContent="Chart saved to your inbox. Collector's Edition is now unlocked."; msg.className=okCls; }
+      if(msg){ msg.textContent="Chart saved to your inbox. Your full reading is now unlocked."; msg.className=okCls; }
       if(input) input.value="";
     } else {
       const tx=await res.text().catch(()=>'');
@@ -3781,11 +3781,19 @@ window.ZND_BIG3_SELECTED = {};
 /* ===== ZENDIAC Dual-State Reader Machine (First-Time Cold Visitor vs. Returning Collector) ===== */
 const ZND_STATE_KEY = "zendiac_reader_state";
 const ZND_SKIP_KEY = "zendiac_gate_skipped";
+const ZND_JUST_SUB_KEY = "zendiac_just_subscribed";
 let ZND_ENTRY_VIA = "local_storage";
 let ZND_GATE_TRIGGERED = false;
 
-function zndIsCollector(){
+function zndIsSubscribed(){
   try { return localStorage.getItem(ZND_STATE_KEY) === "subscribed"; } catch(e){ return false; }
+}
+function zndIsJustSubscribed(){
+  try { return sessionStorage.getItem(ZND_JUST_SUB_KEY) === "1"; } catch(e){ return false; }
+}
+/* Returning Collector: subscribed AND revisiting (2nd+ session or via email ?read=1 link) -> shows 1/5-3/5 product cards */
+function zndIsCollector(){
+  return zndIsSubscribed() && !zndIsJustSubscribed();
 }
 function zndHasSkipped(){
   try { return sessionStorage.getItem(ZND_SKIP_KEY) === "1"; } catch(e){ return false; }
@@ -3799,6 +3807,7 @@ function zndSyncCollectorBody(){
     const fromEmail = q.get("read") === "1" || q.get("unlocked") === "1" || String(q.get("utm_source") || "").toLowerCase() === "klaviyo";
     if(fromEmail){
       localStorage.setItem(ZND_STATE_KEY, "subscribed");
+      sessionStorage.removeItem(ZND_JUST_SUB_KEY);
       ZND_ENTRY_VIA = "email_link";
     } else if(zndIsCollector()){
       ZND_ENTRY_VIA = "local_storage";
@@ -3809,7 +3818,7 @@ function zndSyncCollectorBody(){
 
 const ZND_GATE_VIEWED_KEYS = {};
 function zndShouldShowGate(){
-  return !zndIsCollector();
+  return !zndIsSubscribed();
 }
 function zndMarkGateShown(triggerPoint, planetOrStep){
   ZND_GATE_TRIGGERED = true;
@@ -3882,7 +3891,7 @@ function zndRevealAllGated(showUnlockBanner){
       if(showUnlockBanner && host && !host.querySelector(".znd-unlock-banner")){
         const ban = document.createElement("div");
         ban.className = "znd-unlock-banner";
-        ban.innerHTML = `Chart saved to your inbox. Your matched stones are now unlocked below.`;
+        ban.innerHTML = `Chart saved to your inbox. Your full reading is now unlocked.`;
         host.insertBefore(ban, host.firstChild);
       }
       if(host.classList.contains("d-body")) R_animDetailBody(host);
@@ -3913,7 +3922,11 @@ async function zndSubmitGateForm(e, form){
   });
 }
 function zndActivateCollectorState(showBanner){
-  try { localStorage.setItem(ZND_STATE_KEY, "subscribed"); } catch(e){}
+  try {
+    const wasSubscribed = zndIsSubscribed();
+    localStorage.setItem(ZND_STATE_KEY, "subscribed");
+    if(!wasSubscribed) sessionStorage.setItem(ZND_JUST_SUB_KEY, "1");
+  } catch(e){}
   zndSyncCollectorBody();
   zndRevealAllGated(!!showBanner);
   const activePanel = (typeof R_panels !== "undefined" && R_panels[R_idx]) ? R_panels[R_idx] : document.getElementById("reading");
@@ -3922,7 +3935,7 @@ function zndActivateCollectorState(showBanner){
       const target = activePanel.querySelector(".d-body") || activePanel.querySelector("#R-pers-body") || activePanel;
       const ban = document.createElement("div");
       ban.className = "znd-unlock-banner";
-      ban.innerHTML = `Chart saved to your inbox. Your matched stones are now unlocked below.`;
+      ban.innerHTML = `Chart saved to your inbox. Your full reading is now unlocked.`;
       target.insertBefore(ban, target.firstChild);
     }
     zndArmRecIn(activePanel, true);
