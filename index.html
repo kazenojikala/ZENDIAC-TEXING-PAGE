@@ -756,9 +756,11 @@ body.entry-basic .replay{display:none}
 #natal-basic .field > label:not(.notime){font-size:11px}
 #natal-basic .opt{color:var(--muted);letter-spacing:.08em;margin-left:6px}
 #natal-basic .field input[type=text],#natal-basic .sel{font-size:16px;min-height:48px;padding:11px 13px;border-radius:0}
-#natal-basic .sel{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:30px;
+#natal-basic .sel,.dp-head select{-webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer;padding-right:30px;
+  background-color:var(--block);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b09a5a' stroke-width='1.3'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 11px center}
+  background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px}
+#natal-basic .sel::-ms-expand,.dp-head select::-ms-expand{display:none}
 #natal-basic .sel.empty{color:var(--muted)}
 #natal-basic .sel:disabled{opacity:.38;cursor:default}
 #natal-basic .sel option{color:var(--body);background:#0c0c0c}
@@ -1319,6 +1321,89 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
   .znd-pair-bar{flex-direction:column;align-items:stretch}
   .znd-pair-cta{width:100%}
 }
+
+/* ===== ZENDIAC Dual-State Funnel: Sticky Bar Clearance, Soft Gate & Collector's Edition ===== */
+body.has-stepper .wrap{padding-bottom:calc(168px + env(safe-area-inset-bottom, 0px))}
+#reading #R-below{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+#R-email,#R-email-input,#R-email-btn,.znd-gate-input{scroll-margin-bottom:112px}
+
+/* State 1 (First-time cold visitor): hide Collector-only product cards in Steps 1-3 & Step 4 teaser */
+body:not(.is-collector) .znd-rec[data-znd-collector-only="1"]{display:none !important}
+body:not(.is-collector) .znd-teaser{display:none !important}
+
+/* Soft Lead Gate: 2-line real preview + smooth fade + frosted black-gold unlock card */
+.znd-gate-wrap{position:relative;margin:8px 0 18px}
+.znd-gate-preview-box{position:relative;max-height:4.4em;overflow:hidden;pointer-events:none;user-select:none}
+.znd-gate-preview-box p{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.68;color:var(--body)}
+.znd-gate-fade{position:absolute;left:0;right:0;bottom:0;height:3.2em;
+  background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,.86) 72%,#050505 100%);pointer-events:none}
+.znd-gate-card{position:relative;margin-top:-6px;padding:30px 26px 24px;border-radius:8px;
+  background:rgba(10,10,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(233,231,225,.12);box-shadow:0 22px 60px rgba(0,0,0,.72);text-align:center}
+.znd-gate-title{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.22;color:#f3efe6;margin:0 0 8px;letter-spacing:.01em}
+.znd-gate-sub{font-family:var(--sans);font-size:13px;line-height:1.55;color:#a8a29a;margin:0 auto 22px;max-width:none}
+.znd-gate-form{display:flex;gap:10px;max-width:440px;margin:0 auto;align-items:stretch}
+.znd-gate-input{flex:1 1 200px;min-width:0;min-height:44px;padding:10px 14px;border-radius:4px;
+  background:#060607;border:1px solid rgba(233,231,225,.16);color:#e7e5e4;font-family:var(--sans);font-size:14px;color-scheme:dark;
+  transition:border-color .2s}
+.znd-gate-input::placeholder{color:#78716c}
+.znd-gate-input:focus{outline:none;border-color:rgba(233,231,225,.42)}
+.znd-gate-btn{flex:0 0 auto;min-height:44px;padding:10px 20px;border-radius:4px;border:1px solid #ede9e0;
+  background:#ede9e0;color:#0a0a0a;
+  font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.znd-gate-btn:hover{background:#ffffff;border-color:#ffffff}
+.znd-gate-btn:disabled{opacity:.55;cursor:default}
+.znd-gate-msg{font-family:var(--sans);font-size:12px;min-height:0;margin:10px 0 0}
+.znd-gate-msg:empty{display:none}
+.znd-gate-msg.err{color:var(--req)}
+.znd-gate-msg.ok{color:#d8d3ca}
+.znd-gate-note{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:#78716c;margin:14px 0 0}
+
+/* Bottom Placement Switcher inside Sign / House Placements */
+.znd-pnav{margin:34px 0 6px;padding:24px 0 0;border-top:1px solid var(--line-faint);text-align:center}
+.znd-pnav-label{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#78716c;margin:0 0 14px}
+.znd-pnav-next{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 24px;
+  border-radius:4px;border:1px solid rgba(237,233,224,.36);background:rgba(237,233,224,.06);color:#f3efe6;
+  font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.znd-pnav-next:hover{background:#ede9e0;border-color:#ede9e0;color:#0a0a0a}
+.znd-pnav-dot{width:5px;height:5px;border-radius:50%;background:rgba(237,233,224,.72);flex:0 0 auto;transition:background .2s}
+.znd-pnav-next:hover .znd-pnav-dot{background:#0a0a0a}
+.znd-pnav-arw{font-size:14px;line-height:1}
+.znd-pnav-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.znd-pnav-chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 12px;border-radius:4px;
+  border:1px solid rgba(233,231,225,.12);background:transparent;color:#a8a29a;
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.znd-pnav-chip:hover{border-color:rgba(233,231,225,.34);color:#f3efe6;background:rgba(255,255,255,.03)}
+.znd-pnav-chip .pg{font-size:12px;color:#8a8278}
+.znd-pnav-chip:hover .pg{color:#d8d3ca}
+@media (max-width:600px){
+  .znd-pnav-next{width:100%;max-width:340px}
+}
+.znd-gated-full[hidden]{display:none !important}
+
+/* Subtle unlocked confirmation strip */
+.znd-unlock-banner{margin:0 0 22px;padding:11px 16px;border-radius:4px;
+  background:rgba(11,11,12,.85);border:1px solid rgba(233,231,225,.14);
+  font-family:var(--sans);font-size:12.5px;line-height:1.5;color:#d8d3ca;text-align:center;
+  animation:rdFade .35s ease both}
+
+/* State 2: Quiet-Luxury Returning Collector Section (centered, unified sans body, zero italics) */
+.znd-collector-rec{margin:36px 0 28px;padding:24px 0 6px;border-top:1px solid var(--line-faint);background:transparent}
+.znd-collector-rec .znd-rec-head{margin-bottom:14px}
+.znd-collector-rec .znd-title{font-family:var(--serif);font-weight:400;font-size:21px;color:#f3efe6;letter-spacing:.02em}
+.znd-lore-card{max-width:48ch;margin:0 auto 24px;padding:0 12px;text-align:center;background:transparent;border:none}
+.znd-lore-quote{margin:0;font-family:var(--sans);font-style:normal;font-size:13px;line-height:1.65;color:#a8a29a}
+.znd-lore-attr{margin:6px 0 0;font-family:var(--sans);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#78716c}
+@media (max-width:600px){
+  .znd-gate-card{padding:24px 18px 20px}
+  .znd-gate-title{font-size:21px}
+  .znd-gate-form{flex-direction:column}
+  .znd-gate-btn{width:100%}
+  .znd-collector-rec{padding:20px 0 4px;margin:26px 0 20px}
+  .znd-lore-card{margin-bottom:18px}
+}
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
      Used only in LIVE mode to derive DivineAPI's tzone from Photon's coordinates.
@@ -1372,7 +1457,7 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
           <div class="field-err" id="be-place" role="alert"></div></div>
       </div>
       <button class="go" id="basic-go" onclick="runBasic()">Get my free reading</button>
-      <p class="form-privacy">No sign-up &nbsp;·&nbsp; About a minute &nbsp;·&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a></p>
+      <p class="form-privacy">100% Free &nbsp;·&nbsp; About a minute &nbsp;·&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a></p>
       <div class="err-card" id="basic-error" style="display:none">
         <div class="err-h">We couldn't draw your chart just now</div>
         <p class="err-p">Your details came through, but the chart service didn't answer this time. Nothing is wrong on your side.</p>
@@ -2992,9 +3077,9 @@ function R_balrow(items){ const mx=Math.max(...items.map(x=>x[1]));
   return '<div class="balrow">'+items.map(([k,v])=>`<div class="balchip ${v===mx?'dom':''}"><span class="bk">${k}</span><span class="bv">${v}%</span></div>`).join("")+'</div>'; }
 
 function R_buildPicker(pickerId,detailId,kind){
-  R_$(pickerId).innerHTML=R_pick.map((p,i)=>`<button class="pchip" data-i="${i}" onclick="R_select('${pickerId}','${detailId}','${kind}',${i})">${p.planet==="MC"?"":`<span class="pg">${R_GLYPH[p.planet]||"✦"}</span>`}<span class="pn">${R_name(p.planet)}</span></button>`).join("");
+  R_$(pickerId).innerHTML=R_pick.map((p,i)=>`<button class="pchip" data-i="${i}" onclick="R_select('${pickerId}','${detailId}','${kind}',${i},true)">${p.planet==="MC"?"":`<span class="pg">${R_GLYPH[p.planet]||"✦"}</span>`}<span class="pn">${R_name(p.planet)}</span></button>`).join("");
 }
-function R_select(pickerId,detailId,kind,i){
+function R_select(pickerId,detailId,kind,i,isUserClick){
   const picker=R_$(pickerId);
   [...picker.querySelectorAll('.pchip')].forEach(b=>b.classList.toggle('active',Number(b.dataset.i)===i));
   const ac=picker.querySelector('.pchip.active');
@@ -3016,36 +3101,68 @@ function R_select(pickerId,detailId,kind,i){
   const path = kind==='sign' ? '/sign-report' : '/house-report';
   const retry=`R_select('${pickerId}','${detailId}','${kind}',${i})`;
 
-  // after the (optional) fade-out, swap in the head + loading state and fade it back in
+  const willHardGate = typeof zndShouldShowGate==='function' && zndShouldShowGate() && ((kind==='sign' && p.planet!=='Sun') || kind==='house');
+  const alreadyGated = !!el.querySelector('.znd-gate-wrap');
+
+  // after the (optional) fade-out, swap in the head + loading state (or immediate gate without flicker)
   const startLoad=()=>{
     if(R_selToken[detailId]!==token) return;
-    el.classList.remove('detail-out','detail-fade'); void el.offsetWidth; el.classList.add('detail-fade');
-    el.innerHTML=head+`<div class="d-body"><div class="detail-empty">Reading…</div></div>`;
+    if(willHardGate){
+      const trig = kind==='sign' ? 'planet_tab' : 'step3_house';
+      const fallbackPreview = kind==='sign'
+        ? `${R_name(p.planet)} in ${p.sign} shapes a distinct layer of your chart — unlock your full reading below to explore every detail.`
+        : `${R_name(p.planet)} in the ${R_ord(p.house)} House highlights a key area of your chart — unlock your full reading below to explore every detail.`;
+      el.classList.remove('detail-out','detail-fade');
+      if(!alreadyGated){ void el.offsetWidth; el.classList.add('detail-fade'); }
+      el.innerHTML = head + `<div class="d-body">${zndBuildSoftGateHTML(fallbackPreview, trig, p.planet)}<div class="znd-gated-full" hidden></div></div>`;
+      zndMarkGateShown(trig, p.planet);
+    } else {
+      el.classList.remove('detail-out','detail-fade'); void el.offsetWidth; el.classList.add('detail-fade');
+      el.innerHTML=head+`<div class="d-body"><div class="detail-empty">Reading…</div></div>`;
+    }
     R_fetch(path, {planet:R_apiPlanet(p.planet), sign:p.sign, house:p.house}).then(d=>{
       if(R_selToken[detailId]!==token) return;             // ignore stale clicks
       const bodyEl=el.querySelector('.d-body'); if(!bodyEl) return;
       const sections=R_parseReport(d);
       const stepRec = zndBuildPlacementRec(kind, p);
       if(sections){
+        const pNavHTML = typeof zndBuildPlacementNavHTML==='function' ? zndBuildPlacementNavHTML(pickerId, detailId, kind, i) : '';
+        let fullHTML = "";
         if(kind==='sign'){
           const sec0 = sections[0] ? zndAccSecHTML(sections[0][0], sections[0][1], 0, true) : '';
           const rest = sections.slice(1).map(([h,t],si)=>zndAccSecHTML(h, t, si+1, false)).join('');
-          bodyEl.innerHTML = sec0 + stepRec + rest + cta;
+          fullHTML = sec0 + stepRec + rest + cta + pNavHTML;
         } else {
-          bodyEl.innerHTML = sections.map(([h,t],si)=>zndAccSecHTML(h, t, si, si===0)).join('') + stepRec + cta;
+          fullHTML = sections.map(([h,t],si)=>zndAccSecHTML(h, t, si, si===0)).join('') + stepRec + cta + pNavHTML;
         }
-        R_animDetailBody(bodyEl);
-      } else { bodyEl.innerHTML=R_rawBox(d,retry)+stepRec+cta; }
+        const needsHardGate = typeof zndShouldShowGate==='function' && zndShouldShowGate() && ((kind==='sign' && p.planet!=='Sun') || kind==='house');
+        if(needsHardGate){
+          const previewTxt = (sections[0] && sections[0][1]) ? String(sections[0][1]).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim() : "";
+          const prevP = bodyEl.querySelector('.znd-gate-preview-box p');
+          const fullSlot = bodyEl.querySelector('.znd-gated-full');
+          if(prevP && fullSlot){
+            if(previewTxt) prevP.textContent = previewTxt;
+            fullSlot.innerHTML = fullHTML;
+          } else {
+            const trig = kind==='sign' ? 'planet_tab' : 'step3_house';
+            bodyEl.innerHTML = zndBuildSoftGateHTML(previewTxt, trig, p.planet) + `<div class="znd-gated-full" hidden>${fullHTML}</div>`;
+            zndMarkGateShown(trig, p.planet);
+          }
+        } else {
+          bodyEl.innerHTML = fullHTML;
+          R_animDetailBody(bodyEl);
+        }
+      } else if(!willHardGate) { bodyEl.innerHTML=R_rawBox(d,retry)+stepRec+cta; }
       R_detailReady[kind]=i; R_stonesArm();
       zndArmRecIn(bodyEl, true);
-    }).catch(e=>{ if(R_selToken[detailId]===token){ const b=el.querySelector('.d-body'); if(b) b.innerHTML=R_errBox(e,retry)+zndBuildPlacementRec(kind,p)+cta; R_detailReady[kind]=i; R_stonesArm(); zndArmRecIn(b, true); } });
+    }).catch(e=>{ if(R_selToken[detailId]===token && !willHardGate){ const b=el.querySelector('.d-body'); if(b) b.innerHTML=R_errBox(e,retry)+zndBuildPlacementRec(kind,p)+cta; R_detailReady[kind]=i; R_stonesArm(); zndArmRecIn(b, true); } });
   };
 
-  // 渐隐旧内容 → 渐显新内容;首次(无内容)直接渐显
+  // 渐隐旧内容 → 渐显新内容; 两个锁定行星之间直接平滑切换，不闪烁
   const hasContent = !!el.querySelector('.d-sec, .detail-empty, .d-h, .d-p, .detail-head');
-  if(hasContent){
+  if(hasContent && !(willHardGate && alreadyGated)){
     el.classList.remove('detail-fade'); void el.offsetWidth; el.classList.add('detail-out');
-    setTimeout(startLoad, 260);
+    setTimeout(startLoad, 200);
   } else { startLoad(); }
 }
 /* placement detail: each section (title + sentence lines) reveals top-to-bottom, slowly; CTA fades in last */
@@ -3100,6 +3217,8 @@ function R_buildViewLink(){
   const p=R_payload||{}; const pd=p.placeData||{};
   const q=new URLSearchParams();
   q.set("read","1");
+  q.set("utm_source","klaviyo");
+  q.set("utm_medium","email");
   if(p.firstName)q.set("fn",p.firstName);
   if(p.lastName)q.set("ln",p.lastName);
   if(p.date)q.set("dob",p.date);
@@ -3115,15 +3234,18 @@ function R_buildViewLink(){
   if(p.node)q.set("nd",p.node);
   return location.origin+location.pathname+"?"+q.toString();
 }
-async function R_submitEmail(){
-  const input=document.getElementById("R-email-input");
-  const consent=document.getElementById("R-email-consent");
-  const msg=document.getElementById("R-email-msg");
-  const btn=document.getElementById("R-email-btn");
-  const email=(input&&input.value||"").trim();
-  msg.className="ec-msg";
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent="Please enter a valid email address."; msg.className="ec-msg err"; return; }
-  if(consent && !consent.checked){ msg.textContent="Please tick the box so we can email you."; msg.className="ec-msg err"; return; }
+async function zndSubmitLeadEmail(email, source, ui){
+  const msg = ui && ui.msg;
+  const btn = ui && ui.btn;
+  const input = ui && ui.input;
+  const okCls = (ui && ui.okCls) || "ec-msg ok";
+  const errCls = (ui && ui.errCls) || "ec-msg err";
+  const baseCls = (ui && ui.baseCls) || "ec-msg";
+  if(msg) msg.className = baseCls;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    if(msg){ msg.textContent="Please enter a valid email address."; msg.className=errCls; }
+    return false;
+  }
   const link=R_buildViewLink();
   const name=(((R_payload&&R_payload.firstName)||"")+" "+((R_payload&&R_payload.lastName)||"")).trim();
   const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
@@ -3132,29 +3254,58 @@ async function R_submitEmail(){
   const firstTwo=picks.slice(0,2);
   const sub=firstTwo.reduce((s,x)=>s+(Number(x.price)||0),0);
   const disc=firstTwo.length>=2 ? Math.round(sub*90)/100 : sub;
+  const p1=picks[0]||{}, p2=picks[1]||{};
   const payload={
-    email:email, name:name, link:link, chart_summary_url:link,
+    email:email, name:name, source:source||"footer_form", link:link, chart_summary_url:link,
     sun_sign:sunSign, moon_sign:moonSign, rising_sign:risingSign,
-    primary_stone:picks[0]?picks[0].stone_name:"",
-    primary_stone_quote:picks[0]?picks[0].quote:"",
-    primary_stone_author:picks[0]?picks[0].quote_author:"",
-    secondary_stone:picks[1]?picks[1].stone_name:"",
+    primary_stone:p1.stone_name||"",
+    primary_product_title:p1.product_title||"",
+    primary_product_price:p1.price?("$"+Number(p1.price).toFixed(2)):"",
+    primary_product_image:p1.cdn_image||"",
+    primary_product_url:p1.url||"",
+    primary_stone_quote:p1.quote||"",
+    primary_stone_author:p1.quote_author||"",
+    historical_note:p1.quote||"",
+    secondary_stone:p2.stone_name||"",
+    secondary_product_title:p2.product_title||"",
+    secondary_product_price:p2.price?("$"+Number(p2.price).toFixed(2)):"",
+    secondary_product_image:p2.cdn_image||"",
+    secondary_product_url:p2.url||"",
     recommended_stones:picks,
     pair_subtotal:sub,
     pair_discounted_total:disc
   };
-  btn.disabled=true; const bt=btn.textContent; btn.textContent="Sending…"; msg.textContent="";
+  let bt="";
+  if(btn){ btn.disabled=true; bt=btn.textContent; btn.textContent="Saving…"; }
+  if(msg) msg.textContent="";
+  let ok=false;
   try{
     const res=await fetch((CONFIG.proxyBase||"")+"/save-reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     if(res.ok){
-      zTrack("email_reading_submit",{sun_sign:sunSign,moon_sign:moonSign,rising_sign:risingSign,primary_stone:payload.primary_stone});
-      zTrack("email_signup",{method:"reading"});
-      msg.textContent="Check your inbox — or explore your matched pieces above."; msg.className="ec-msg ok";
-      if(input)input.value="";
+      ok=true;
+      zTrack("email_reading_submit",{source:source||"footer_form",sun_sign:sunSign,moon_sign:moonSign,rising_sign:risingSign,primary_stone:payload.primary_stone});
+      zTrack("email_signup",{method:source||"footer_form"});
+      if(typeof zndActivateCollectorState==="function") zndActivateCollectorState(true);
+      if(msg){ msg.textContent="Chart saved to your inbox. Collector's Edition is now unlocked."; msg.className=okCls; }
+      if(input) input.value="";
+    } else {
+      const tx=await res.text().catch(()=>'');
+      if(msg){ msg.textContent=(typeof CONFIG!=='undefined'&&CONFIG.debugRaw)?("Error: "+tx):"Something went wrong — please try again."; msg.className=errCls; }
     }
-    else { const tx=await res.text().catch(()=>''); msg.textContent=(typeof CONFIG!=='undefined'&&CONFIG.debugRaw)?("Error: "+tx):"Something went wrong — please try again."; msg.className="ec-msg err"; }
-  }catch(e){ msg.textContent="Couldn't reach the service — please try again."; msg.className="ec-msg err"; }
-  btn.disabled=false; btn.textContent=bt;
+  }catch(e){
+    if(msg){ msg.textContent="Couldn't reach the service — please try again."; msg.className=errCls; }
+  }
+  if(btn){ btn.disabled=false; btn.textContent=bt; }
+  return ok;
+}
+async function R_submitEmail(){
+  const input=document.getElementById("R-email-input");
+  const consent=document.getElementById("R-email-consent");
+  const msg=document.getElementById("R-email-msg");
+  const btn=document.getElementById("R-email-btn");
+  const email=(input&&input.value||"").trim();
+  if(consent && !consent.checked){ msg.textContent="Please tick the box so we can email you."; msg.className="ec-msg err"; return; }
+  return zndSubmitLeadEmail(email, "footer_form", { input, msg, btn, baseCls:"ec-msg", okCls:"ec-msg ok", errCls:"ec-msg err" });
 }
 let R_hasTime=true;
 function initReading(dataArr, meta, hasTime, payload){
@@ -3251,10 +3402,17 @@ async function R_loadPersonality(){
         `<div class="acc-body"><div class="acc-in">${R_bodyHTML(txt,'pers-p')}</div></div></div>`
       );
       const splitIdx = Math.min(2, secHTML.length);
-      R_$('R-pers-body').innerHTML = secHTML.slice(0,splitIdx).join("") + recHTML + secHTML.slice(splitIdx).join("");
-      zndArmRecIn(R_$('R-pers-body'), true);
+      const fullPersHTML = secHTML.slice(0,splitIdx).join("") + recHTML + secHTML.slice(splitIdx).join("");
+      const persBody = R_$('R-pers-body');
+      persBody.dataset.previewTxt = (po[0] && po[0][2]) ? po[0][2] : "";
+      persBody.innerHTML = fullPersHTML;
       const pp=document.querySelector('#reading .panel[data-num="02"]');
-      if(pp && pp.classList.contains('show')) R_animPersBody(R_$('R-pers-body'));
+      if(typeof zndMaybeGatePersonality==='function' && zndMaybeGatePersonality(!!(pp && pp.classList.contains('show')))){
+        /* pre-gated cleanly before panel reveal */
+      } else {
+        zndArmRecIn(persBody, true);
+        if(pp && pp.classList.contains('show')) R_animPersBody(persBody);
+      }
     } else { R_$('R-pers-body').innerHTML=R_rawBox(d,'R_loadPersonality()'); }
   }catch(e){ R_$('R-pers-body').innerHTML=R_errBox(e,'R_loadPersonality()'); }
 }
@@ -3372,6 +3530,10 @@ function R_loadInsights(){
           : sec("Hemispheres", "Needs a birth time.", '<p class="bal-p" style="color:var(--muted)">Hemispheres are read from your houses, which need a birth time.</p>', false))
       + `<button type="button" class="znd-teaser" onclick="R_jumpGo(R_panels.length-1)"><span>✦ Your Big Three crystal pairing is ready on the final step</span><span aria-hidden="true">→</span></button>`;
     host.innerHTML=html;
+    if(typeof zndMaybeGateInsights==='function'){
+      const ip=document.querySelector('#reading .panel[data-num="03"]');
+      zndMaybeGateInsights(!!(ip && ip.classList.contains('show')));
+    }
   }catch(e){ host.innerHTML=R_errBox(e); }
 }
 
@@ -3608,12 +3770,194 @@ function cmTransitAllOpen(){
   ov.classList.add("show");
 }
 /* ===== ZENDIAC In-Flow Crystal Cards & Big Three Bundle Engine ===== */
-const ZND_TRUST_LINE = '<a href="https://terms.zendiac.us/#s9" target="_blank" rel="noopener">Natural Gemstones</a> · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
-const ZND_PAIR_TRUST_LINE = '10% Off Any 2+ Pieces · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
+const ZND_TRUST_LINE = 'Pair &amp; Save 10% (2+ Pieces) · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
+const ZND_PAIR_TRUST_LINE = 'Pair &amp; Save 10% (2+ Pieces) · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
 const ZND_VIEW_TRACKED = {};
+const ZND_COLLECTOR_TRACKED = {};
 let ZND_REC_OBS = null;
 window.ZND_BIG3_PICKS = [];
 window.ZND_BIG3_SELECTED = {};
+
+/* ===== ZENDIAC Dual-State Reader Machine (First-Time Cold Visitor vs. Returning Collector) ===== */
+const ZND_STATE_KEY = "zendiac_reader_state";
+const ZND_SKIP_KEY = "zendiac_gate_skipped";
+let ZND_ENTRY_VIA = "local_storage";
+let ZND_GATE_TRIGGERED = false;
+
+function zndIsCollector(){
+  try { return localStorage.getItem(ZND_STATE_KEY) === "subscribed"; } catch(e){ return false; }
+}
+function zndHasSkipped(){
+  try { return sessionStorage.getItem(ZND_SKIP_KEY) === "1"; } catch(e){ return false; }
+}
+function zndSyncCollectorBody(){
+  document.body.classList.toggle("is-collector", zndIsCollector());
+}
+(function zndInitReaderState(){
+  try {
+    const q = new URLSearchParams(location.search);
+    const fromEmail = q.get("read") === "1" || q.get("unlocked") === "1" || String(q.get("utm_source") || "").toLowerCase() === "klaviyo";
+    if(fromEmail){
+      localStorage.setItem(ZND_STATE_KEY, "subscribed");
+      ZND_ENTRY_VIA = "email_link";
+    } else if(zndIsCollector()){
+      ZND_ENTRY_VIA = "local_storage";
+    }
+  } catch(e){}
+  zndSyncCollectorBody();
+})();
+
+const ZND_GATE_VIEWED_KEYS = {};
+function zndShouldShowGate(){
+  return !zndIsCollector();
+}
+function zndMarkGateShown(triggerPoint, planetOrStep){
+  ZND_GATE_TRIGGERED = true;
+  const k = (triggerPoint || "") + "|" + (planetOrStep || "");
+  if(!ZND_GATE_VIEWED_KEYS[k]){
+    ZND_GATE_VIEWED_KEYS[k] = 1;
+    zTrack("lead_gate_view", { trigger_point: triggerPoint, planet_or_step: planetOrStep || "", gate_mode: "hard" });
+  }
+}
+function zndBuildSoftGateHTML(previewText, triggerPoint, planetOrStep){
+  const cleanPreview = String(previewText || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const safePreview = cleanPreview || "Your full placement reading is ready — explore how this energy shapes your inner rhythm and outer expression.";
+  const tp = R_esc(triggerPoint || "planet_tab");
+  return `<div class="znd-gate-wrap" data-gate-trigger="${tp}" data-gate-target="${R_esc(planetOrStep || "")}">`
+    + `<div class="znd-gate-preview-box" aria-hidden="true"><p>${R_esc(safePreview)}</p><div class="znd-gate-fade"></div></div>`
+    + `<div class="znd-gate-card" role="region" aria-label="Unlock full birth chart reading">`
+      + `<h3 class="znd-gate-title">Unlock Your Full Chart</h3>`
+      + `<p class="znd-gate-sub">Enter your email to read all 14 placements and save a copy.</p>`
+      + `<form class="znd-gate-form" onsubmit="zndSubmitGateForm(event,this)">`
+        + `<input class="znd-gate-input" type="email" inputmode="email" autocomplete="email" required placeholder="your@email.com" aria-label="Email address">`
+        + `<button type="submit" class="znd-gate-btn">Unlock Free</button>`
+      + `</form>`
+      + `<div class="znd-gate-msg" role="status"></div>`
+      + `<p class="znd-gate-note">100% free · Unsubscribe anytime</p>`
+    + `</div>`
+  + `</div>`;
+}
+function zndBuildPlacementNavHTML(pickerId, detailId, kind, curIdx){
+  if(!Array.isArray(R_pick) || R_pick.length <= 1) return "";
+  const nextIdx = (curIdx + 1) % R_pick.length;
+  const nextP = R_pick[nextIdx];
+  const nextGlyph = (nextP && nextP.planet !== "MC") ? (R_GLYPH[nextP.planet] || "") : "";
+  const nextLabel = nextP ? R_name(nextP.planet) : "";
+  const others = R_pick.map((p, idx)=>({p, idx})).filter(x => x.idx !== curIdx && x.idx !== nextIdx);
+  return `<div class="znd-pnav" aria-label="Explore other placements">`
+    + `<div class="znd-pnav-label">Continue Reading Placements</div>`
+    + `<button type="button" class="znd-pnav-next" onclick="zndJumpPlanet('${pickerId}','${detailId}','${kind}',${nextIdx})">`
+      + `<span class="znd-pnav-dot" aria-hidden="true"></span>`
+      + `<span>${R_esc(nextLabel)}</span>`
+      + `<span class="znd-pnav-arw" aria-hidden="true">→</span>`
+    + `</button>`
+    + (others.length ? `<div class="znd-pnav-list">`
+      + others.map(({p, idx})=>{
+          const g = p.planet === "MC" ? "" : `<span class="pg">${R_GLYPH[p.planet] || "✦"}</span>`;
+          return `<button type="button" class="znd-pnav-chip" onclick="zndJumpPlanet('${pickerId}','${detailId}','${kind}',${idx})">${g}<span>${R_esc(R_name(p.planet))}</span></button>`;
+        }).join("")
+      + `</div>` : "")
+  + `</div>`;
+}
+function zndJumpPlanet(pickerId, detailId, kind, idx){
+  R_select(pickerId, detailId, kind, idx, true);
+  requestAnimationFrame(()=>{
+    const target = R_$(pickerId) || R_$(detailId);
+    if(target){
+      const y = target.getBoundingClientRect().top + window.scrollY - 22;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  });
+}
+function zndRevealAllGated(showUnlockBanner){
+  document.querySelectorAll(".znd-gate-wrap").forEach(w=>{
+    const host = w.parentElement;
+    const full = host ? host.querySelector(".znd-gated-full") : null;
+    w.remove();
+    if(full){
+      full.hidden = false;
+      const frag = document.createDocumentFragment();
+      while(full.firstChild) frag.appendChild(full.firstChild);
+      full.replaceWith(frag);
+      if(showUnlockBanner && host && !host.querySelector(".znd-unlock-banner")){
+        const ban = document.createElement("div");
+        ban.className = "znd-unlock-banner";
+        ban.innerHTML = `Chart saved to your inbox. Your matched stones are now unlocked below.`;
+        host.insertBefore(ban, host.firstChild);
+      }
+      if(host.classList.contains("d-body")) R_animDetailBody(host);
+      else if(host.id === "R-pers-body" || host.id === "R-insights") R_animPersBody(host);
+      zndArmRecIn(host, true);
+    }
+  });
+}
+function zndSkipGate(triggerPoint){
+  try { sessionStorage.setItem(ZND_SKIP_KEY, "1"); } catch(e){}
+  ZND_GATE_TRIGGERED = true;
+  zTrack("lead_gate_skip", { trigger_point: triggerPoint || "planet_tab" });
+  zndRevealAllGated(false);
+}
+async function zndSubmitGateForm(e, form){
+  e.preventDefault();
+  if(!form) return;
+  const input = form.querySelector(".znd-gate-input");
+  const btn = form.querySelector(".znd-gate-btn");
+  const card = form.closest(".znd-gate-card");
+  const msg = card ? card.querySelector(".znd-gate-msg") : null;
+  const email = (input && input.value || "").trim();
+  await zndSubmitLeadEmail(email, "soft_gate", {
+    input, btn, msg,
+    baseCls: "znd-gate-msg",
+    okCls: "znd-gate-msg ok",
+    errCls: "znd-gate-msg err"
+  });
+}
+function zndActivateCollectorState(showBanner){
+  try { localStorage.setItem(ZND_STATE_KEY, "subscribed"); } catch(e){}
+  zndSyncCollectorBody();
+  zndRevealAllGated(!!showBanner);
+  const activePanel = (typeof R_panels !== "undefined" && R_panels[R_idx]) ? R_panels[R_idx] : document.getElementById("reading");
+  if(activePanel){
+    if(showBanner && !activePanel.querySelector(".znd-unlock-banner")){
+      const target = activePanel.querySelector(".d-body") || activePanel.querySelector("#R-pers-body") || activePanel;
+      const ban = document.createElement("div");
+      ban.className = "znd-unlock-banner";
+      ban.innerHTML = `Chart saved to your inbox. Your matched stones are now unlocked below.`;
+      target.insertBefore(ban, target.firstChild);
+    }
+    zndArmRecIn(activePanel, true);
+  }
+}
+function zndMaybeGatePersonality(trackNow){
+  const persBody = R_$('R-pers-body');
+  if(!persBody || !zndShouldShowGate()) return false;
+  if(persBody.querySelector(".znd-gate-wrap")){
+    if(trackNow) zndMarkGateShown("step2_personality", "Personality");
+    return true;
+  }
+  const hasRealContent = !!persBody.querySelector(".pers-sec");
+  if(!hasRealContent) return false;
+  const previewTxt = persBody.dataset.previewTxt || (persBody.querySelector(".pers-p") ? persBody.querySelector(".pers-p").textContent : "");
+  const fullHTML = persBody.innerHTML;
+  persBody.innerHTML = zndBuildSoftGateHTML(previewTxt, "step2_personality", "Personality") + `<div class="znd-gated-full" hidden>${fullHTML}</div>`;
+  if(trackNow) zndMarkGateShown("step2_personality", "Personality");
+  return true;
+}
+function zndMaybeGateInsights(trackNow){
+  const host = R_$('R-insights');
+  if(!host || !zndShouldShowGate()) return false;
+  if(host.querySelector(".znd-gate-wrap")){
+    if(trackNow) zndMarkGateShown("step4_insights", "Natal Insights");
+    return true;
+  }
+  const hasRealContent = !!host.querySelector(".pers-sec");
+  if(!hasRealContent) return false;
+  const previewTxt = host.querySelector(".bal-p") ? host.querySelector(".bal-p").textContent : "";
+  const fullHTML = host.innerHTML;
+  host.innerHTML = zndBuildSoftGateHTML(previewTxt, "step4_insights", "Natal Insights") + `<div class="znd-gated-full" hidden>${fullHTML}</div>`;
+  if(trackNow) zndMarkGateShown("step4_insights", "Natal Insights");
+  return true;
+}
 
 function zndCat(){ return window.CRYSTAL_CATALOG || {}; }
 function zndIsMobile(){ return window.matchMedia && window.matchMedia("(max-width:768px)").matches; }
@@ -3621,14 +3965,14 @@ function zndLinkTargetAttr(){ return zndIsMobile() ? '' : ' target="_blank" rel=
 function zndAccSecHTML(h, t, si, open){
   return `<div class="d-sec acc${open?' open':''}"><button type="button" class="d-h acc-h" aria-expanded="${open}" onclick="R_acc(this)"><span class="acc-l"><span>${R_esc(h)}</span><span class="acc-teaser">${R_esc(R_teaser(t))}</span></span><span class="acc-caret"></span></button><div class="acc-body"><div class="acc-in">${R_bodyHTML(t,'d-p')}</div></div></div>`;
 }
-function zndBuildUrl(baseUrl, stepKey, stoneSlug, extraParams){
+function zndBuildUrl(baseUrl, stepKey, stoneSlug, extraParams, campaign){
   const clean = String(baseUrl || "").replace(/\?st=$/,"");
   if(!clean) return "https://www.zendiac.us/";
   const sep = clean.includes("?") ? "&" : "?";
   const q = new URLSearchParams();
   q.set("utm_source", "chart");
   q.set("utm_medium", "referral");
-  q.set("utm_campaign", "birth_chart_result");
+  q.set("utm_campaign", campaign || "birth_chart_result");
   q.set("utm_content", stepKey + "_" + (stoneSlug || "crystal"));
   if(extraParams){ Object.keys(extraParams).forEach(k=>{ if(extraParams[k]) q.set(k, extraParams[k]); }); }
   return clean + sep + q.toString();
@@ -3736,7 +4080,7 @@ function zndBuildPickedSummary(item, st){
 }
 function zndRenderCardHTML(item, stepKey, opts){
   opts = opts || {};
-  const href = zndBuildUrl(item.url, stepKey, item.stone_slug);
+  const href = zndBuildUrl(item.url, stepKey, item.stone_slug, null, opts.collectorMode ? "returning_collector" : "birth_chart_result");
   const tgt = zndLinkTargetAttr();
   const titleTxt = item.short_title || item.product_title;
   const copyTxt = item.short_copy || item.short_reason || item.reason;
@@ -3801,7 +4145,7 @@ function zndRenderCardHTML(item, stepKey, opts){
     + `<h4 class="znd-name">${R_esc(titleTxt)}</h4>`
     + `<p class="znd-reason">${R_esc(copyTxt)}</p>`
     + `<span class="znd-divider" aria-hidden="true"></span>`
-    + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">View Details →</a>`
+    + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">View Details ↗</a>`
     + `</div></article>`;
 }
 function zndBuildCarouselNav(cards, isBig3, states){
@@ -3925,20 +4269,24 @@ function zndBindCarousels(container){
   });
   requestAnimationFrame(()=>zndSyncCarouselHeights(container));
 }
+function zndBuildLoreCardHTML(item){
+  if(!item || !item.quote) return "";
+  const attr = item.quote_author ? `<div class="znd-lore-attr">${R_esc(item.quote_author)} · ${R_esc(item.stone_name)}</div>` : `<div class="znd-lore-attr">${R_esc(item.stone_name)}</div>`;
+  return `<div class="znd-lore-card"><p class="znd-lore-quote">${R_esc(item.quote)}</p>${attr}</div>`;
+}
 function zndBuildPlacementRec(kind, p){
   if(!p) return "";
   const names = (kind==="sign" ? cmLookupSign(p.planet, p.sign) : cmLookupHouse(p.planet, p.house)).map(x=>x.en);
   if(!names.length) return "";
-  const pName = R_name(p.planet);
-  const stepKey = kind==="sign" ? ("step1_" + _np(p.planet)) : ("step3_house" + p.house);
-  const maxC = kind==="sign" ? 3 : 2;
-  const cards = zndPickCardsForPlacement(names, ["necklace","pendant","ring","earrings","bracelet","raw"], maxC, null);
+  const stepKey = kind==="sign" ? ("step1_" + _np(p.planet)) : ("step3_" + _np(p.planet) + "_house" + p.house);
+  const cards = zndPickCardsForPlacement(names, ["necklace","pendant","ring","earrings","bracelet","raw"], 2, null);
   if(!cards.length) return "";
   const heading = "Matched Natural Stones";
-  const cols = "cols-" + Math.min(3, cards.length);
-  return `<section class="znd-rec" data-znd-step="${R_esc(stepKey)}" aria-label="${R_esc(heading)}">`
+  const cols = "cols-" + Math.min(2, cards.length);
+  return `<section class="znd-rec znd-collector-rec" data-znd-collector-only="1" data-znd-step="${R_esc(stepKey)}" aria-label="${R_esc(heading)}">`
     + `<div class="znd-rec-head"><h3 class="znd-title">${R_esc(heading)}</h3></div>`
-    + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, stepKey)).join("")}</div>`
+    + zndBuildLoreCardHTML(cards[0])
+    + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, stepKey, {collectorMode:true})).join("")}</div>`
     + zndBuildCarouselNav(cards, false)
     + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
     + `</section>`;
@@ -3950,9 +4298,10 @@ function zndBuildRisingRec(risingSign){
   if(!cards.length) return "";
   const heading = "Matched Natural Stones";
   const cols = "cols-" + Math.min(2, cards.length);
-  return `<section class="znd-rec" data-znd-step="step2_rising" aria-label="${R_esc(heading)}">`
+  return `<section class="znd-rec znd-collector-rec" data-znd-collector-only="1" data-znd-step="step2_rising" aria-label="${R_esc(heading)}">`
     + `<div class="znd-rec-head"><h3 class="znd-title">${R_esc(heading)}</h3></div>`
-    + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, "step2_rising")).join("")}</div>`
+    + zndBuildLoreCardHTML(cards[0])
+    + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, "step2_rising", {collectorMode:true})).join("")}</div>`
     + zndBuildCarouselNav(cards, false)
     + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
     + `</section>`;
@@ -4202,8 +4551,14 @@ function zndOnBundleClick(e){
 }
 function zndFireImpression(recEl){
   if(!recEl || recEl.dataset.viewed==="1") return;
+  const isCollectorOnly = recEl.dataset.zndCollectorOnly === "1";
+  if(isCollectorOnly && !zndIsCollector()) return;
   recEl.dataset.viewed="1";
   const step = recEl.dataset.zndStep || "chart";
+  if(isCollectorOnly && !ZND_COLLECTOR_TRACKED[step]){
+    ZND_COLLECTOR_TRACKED[step] = 1;
+    zTrack("returning_collector_view", { step: step, entry_via: ZND_ENTRY_VIA });
+  }
   recEl.querySelectorAll("[data-znd-card]").forEach(card=>{
     const key = step + "|" + card.dataset.zndTitle;
     if(!ZND_VIEW_TRACKED[key]){
@@ -4215,7 +4570,7 @@ function zndFireImpression(recEl){
 function zndArmRecIn(container, immediateOnSwitch){
   if(!container) return;
   zndBindCarousels(container);
-  const recs = [...container.querySelectorAll('.znd-rec')];
+  const recs = [...container.querySelectorAll('.znd-rec')].filter(r => !(r.dataset.zndCollectorOnly === "1" && !zndIsCollector()));
   if(!recs.length) return;
   if(immediateOnSwitch || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion:reduce)').matches){
     recs.forEach(r=>{
@@ -4244,16 +4599,22 @@ function zndScrollToCrystals(){
     setTimeout(()=>{ const b=R_$('R-big3-edit'); if(b) b.scrollIntoView({behavior:'smooth', block:'start'}); }, 360);
     return;
   }
-  const target = (activePanel && (activePanel.querySelector('.znd-rec') || activePanel.querySelector('.znd-teaser'))) || R_$('R-big3-edit');
+  const target = (activePanel && zndIsCollector() && (activePanel.querySelector('.znd-rec') || activePanel.querySelector('.znd-teaser'))) || R_$('R-big3-edit');
   if(target){
     target.classList.add('is-visible');
     zndFireImpression(target);
     target.scrollIntoView({behavior:'smooth', block:'center'});
   }
 }
-/* Ensure panel switches never leave a card hidden at opacity:0 */
+/* Ensure panel switches never leave a card hidden at opacity:0 & trigger Step 2 soft gate once for cold visitors */
 const _origShowPanel = R_showPanel;
 R_showPanel = function(i){
+  const ni = (i + R_panels.length) % R_panels.length;
+  const targetP = R_panels[ni];
+  if(targetP && targetP.dataset){
+    if(targetP.dataset.num === "02") zndMaybeGatePersonality(true);
+    if(targetP.dataset.num === "03") zndMaybeGateInsights(true);
+  }
   _origShowPanel(i);
   const p = R_panels[R_idx];
   if(p) zndArmRecIn(p, true);
