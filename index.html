@@ -756,11 +756,12 @@ body.entry-basic .replay{display:none}
 #natal-basic .field > label:not(.notime){font-size:11px}
 #natal-basic .opt{color:var(--muted);letter-spacing:.08em;margin-left:6px}
 #natal-basic .field input[type=text],#natal-basic .sel{font-size:16px;min-height:48px;padding:11px 13px;border-radius:0}
-#natal-basic .sel,.dp-head select{-webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer;padding-right:30px;
+#natal-basic .sel,.dp-head select{-webkit-appearance:none !important;-moz-appearance:none !important;appearance:none !important;cursor:pointer;padding-right:30px;
   background-color:var(--block);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b09a5a' stroke-width='1.3'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px}
 #natal-basic .sel::-ms-expand,.dp-head select::-ms-expand{display:none}
+#natal-basic .sel::picker-icon,.dp-head select::picker-icon{display:none}
 #natal-basic .sel.empty{color:var(--muted)}
 #natal-basic .sel:disabled{opacity:.38;cursor:default}
 #natal-basic .sel option{color:var(--body);background:#0c0c0c}
@@ -2689,7 +2690,7 @@ function R_showPanel(i){
   const oldP=R_panels[R_idx], newP=R_panels[ni];
   if(oldP && oldP!==newP){
     oldP.classList.remove('p-in'); oldP.classList.add('p-out');
-    setTimeout(()=>{ oldP.classList.remove('show','p-out'); }, 300);
+    setTimeout(()=>{ if(oldP!==R_panels[R_idx]) oldP.classList.remove('show','p-out'); else oldP.classList.remove('p-out'); }, 300);
   }
   R_idx=ni;
   newP.classList.add('show'); newP.classList.remove('p-out');
@@ -2710,6 +2711,7 @@ function R_revealPanel(panel){
   blocks.forEach((b,i)=>{
     if(b.id==='R-insights'){ R_animPersBody(b); return; }   // grouped reveal handles its innards
     if(b.id==='R-pers-body'){ R_animPersBody(b); return; }   // personality: section-by-section slow reveal
+    if(b.id==='signPicker'||b.id==='signDetail'||b.id==='housePicker'||b.id==='houseDetail'){ b.classList.remove('rev-in'); b.style.animationDelay=''; return; }
     b.classList.remove('rev-in'); void b.offsetWidth; b.style.animationDelay=(i*0.12)+'s'; b.classList.add('rev-in');
   });
   const rows=[...panel.querySelectorAll('table tbody tr')];
