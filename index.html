@@ -1405,6 +1405,79 @@ body:not(.is-collector) .znd-teaser{display:none !important}
   .znd-collector-rec{padding:20px 0 4px;margin:26px 0 20px}
   .znd-lore-card{margin-bottom:18px}
 }
+
+/* ===== ZENDIAC Co-Star-Inspired Minimalist Upfront-Email Entry + Mobile Polish ===== */
+body.is-subscribed #bf-email,
+body.is-subscribed #R-email{display:none !important}
+#natal-basic .field input[type=email]{font-size:16px;min-height:48px;padding:11px 13px;border-radius:2px;
+  background:#0a0a0b;border:1px solid rgba(233,231,225,.16);color:var(--body);font-family:var(--sans);width:100%;color-scheme:dark;
+  transition:border-color .2s,background-color .2s}
+#natal-basic .field input[type=email]::placeholder{color:#5e5850}
+#natal-basic .field input[type=email]:focus{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0 1px rgba(154,130,64,.25)}
+#natal-basic .field input[type=text],#natal-basic .sel{border-radius:2px;background-color:#0a0a0b;border-color:rgba(233,231,225,.16);min-width:0}
+#natal-basic .field.has-err input[type=email],#natal-basic .field.has-err input[type=text],#natal-basic .field.has-err .sel{border-color:var(--req)}
+
+.znd-eyebrow{font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 10px}
+#natal-basic .module-head{margin-bottom:24px}
+#natal-basic .module-sub{margin:10px 0 0;font-family:var(--sans);font-size:13.5px;line-height:1.58;color:#a8a29a;max-width:44ch}
+#natal-basic #bf-email .field-hint{margin-top:2px;font-size:11.5px;color:#78716c;letter-spacing:.02em}
+#natal-basic #basic-go{background:#ede9e0;border:1px solid #ede9e0;color:#0a0a0a;font-weight:500;letter-spacing:.16em;border-radius:3px;
+  transition:background .2s,border-color .2s,transform .15s}
+#natal-basic #basic-go:hover{background:#ffffff;border-color:#ffffff}
+#natal-basic #basic-go:disabled{opacity:.6;cursor:default}
+
+.znd-entry-art{display:none}
+.znd-wheel-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0}
+.znd-wheel-svg{width:100%;max-width:384px;height:auto;display:block;filter:drop-shadow(0 20px 50px rgba(0,0,0,.65))}
+#natal-basic .module-head h2.znd-entry-lead{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.42;color:var(--ink);letter-spacing:.005em;margin:0;max-width:38ch}
+#natal-basic .field > label:not(.notime){text-transform:none;letter-spacing:.01em;font-size:13.5px;font-weight:400;color:#c8c2b8}
+#natal-basic .field label.notime{font-size:12.5px;color:#8c857b}
+
+@media (min-width:860px){
+  body.entry-basic:not(.reading-on) .wrap{max-width:1040px;padding-top:26px;padding-bottom:44px}
+  body.form-basic:not(.reading-on) #chart-area{padding-top:max(0px, calc(50vh - 355px))}
+  .module#natal-basic:not(.has-reading),.module#natal-basic.editing{max-width:980px;padding:36px 46px 32px;margin-bottom:20px}
+  .znd-entry-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center}
+  .znd-entry-art{display:block}
+  #natal-basic .module-head{margin-bottom:20px}
+  #natal-basic .module-head h2.znd-entry-lead{font-size:21.5px;line-height:1.42}
+  #natal-basic .form-grid{grid-template-columns:1fr;gap:15px}
+  #natal-basic .field{gap:6px}
+  #natal-basic .field > label:not(.notime){font-size:13.5px}
+  #natal-basic .field input[type=text],#natal-basic .field input[type=email],#natal-basic .sel{font-size:14.5px;min-height:42px;padding:8px 13px}
+  #natal-basic .sel{padding-right:28px}
+  #natal-basic #basic-go{width:100%;max-width:none;min-width:0;margin-top:20px;min-height:46px;font-size:11.5px}
+  #natal-basic .form-privacy{text-align:center;margin:12px auto 0;font-size:11.5px}
+}
+
+@media (max-width:859px){
+  .znd-entry-art{display:none !important}
+  #natal-basic .form-grid{grid-template-columns:1fr;gap:18px}
+  #natal-basic #basic-go{width:100%;max-width:none;margin-top:24px;min-height:50px}
+}
+
+@media (max-width:600px){
+  body.entry-basic .wrap{padding:18px max(18px,env(safe-area-inset-left,0px)) 56px max(18px,env(safe-area-inset-right,0px))}
+  .brandbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px;padding:0;font-size:15.5px;letter-spacing:.28em;gap:12px}
+  .brandbar::before,.brandbar::after{display:none !important}
+  .brand-shop{position:static;transform:none;font-size:10px;letter-spacing:.13em;min-height:40px;display:inline-flex;align-items:center;padding:4px 0}
+  .module#natal-basic{padding:0;margin-bottom:10px}
+  #natal-basic .module-head{margin-bottom:22px}
+  #natal-basic .module-head h2.znd-entry-lead{font-size:19px;line-height:1.42}
+  #natal-basic .module-sub{font-size:13.5px;line-height:1.55;margin-top:8px}
+  #natal-basic .form-grid{gap:18px}
+  #natal-basic .field{gap:7px}
+  #natal-basic .field > label:not(.notime){font-size:13.5px;letter-spacing:.01em}
+  #natal-basic .field input[type=text],#natal-basic .field input[type=email],#natal-basic .sel{font-size:16px;min-height:48px;padding:11px 12px}
+  #natal-basic .sel{padding-right:26px;padding-left:10px;background-position:right 9px center}
+  .sel-row{gap:8px}
+  .sel-date{grid-template-columns:minmax(0,1.45fr) minmax(0,.82fr) minmax(0,1.12fr)}
+  .sel-time{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr)}
+  #natal-basic .field label.notime{min-height:44px;font-size:12.5px;margin-top:0}
+  #natal-basic #bf-email .field-hint{font-size:11.5px;line-height:1.45}
+  #natal-basic #basic-go{margin-top:22px;min-height:52px;font-size:11.5px;letter-spacing:.16em}
+  #natal-basic .form-privacy{margin-top:14px;font-size:11.5px;line-height:1.5}
+}
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
      Used only in LIVE mode to derive DivineAPI's tzone from Photon's coordinates.
@@ -1431,34 +1504,208 @@ body:not(.is-collector) .znd-teaser{display:none !important}
     <!-- PART ONE: NATAL REPORT -->
     <section class="module" id="natal-basic">
       <div class="b-summary"><span class="bs-text" id="b-summary-text"></span><button class="bs-edit" onclick="B_edit()">Edit</button></div>
-      <div class="module-head">
-        <h2>Your free birth chart reading</h2>
-      </div>
-      <div class="form-grid">
-        <div class="field" id="bf-date"><label id="bl-date">Date of birth</label>
-          <div class="sel-row sel-date" role="group" aria-labelledby="bl-date">
-            <select class="sel empty" id="b-dob-m" aria-label="Month of birth" autocomplete="bday-month"></select>
-            <select class="sel empty" id="b-dob-d" aria-label="Day of birth" autocomplete="bday-day"></select>
-            <select class="sel empty" id="b-dob-y" aria-label="Year of birth" autocomplete="bday-year"></select>
+      <div class="znd-entry-split">
+        <div class="znd-entry-main">
+          <div class="module-head">
+            <h2 class="znd-entry-lead">Generate your full natal chart and get your reading by email, free.</h2>
           </div>
-          <input id="b-date" type="hidden">
-          <div class="field-err" id="be-date" role="alert"></div>
-        </div>
-        <div class="field" id="bf-time"><label id="bl-time">Birth time <span class="opt">Optional</span></label>
-          <div class="sel-row sel-time" role="group" aria-labelledby="bl-time">
-            <select class="sel empty" id="b-t-h" aria-label="Hour"></select>
-            <select class="sel empty" id="b-t-m" aria-label="Minute"></select>
-            <select class="sel empty" id="b-t-ap" aria-label="AM or PM"></select>
+          <div class="form-grid">
+            <div class="field" id="bf-date"><label id="bl-date">Birth date</label>
+              <div class="sel-row sel-date" role="group" aria-labelledby="bl-date">
+                <select class="sel empty" id="b-dob-m" aria-label="Month of birth" autocomplete="bday-month"></select>
+                <select class="sel empty" id="b-dob-d" aria-label="Day of birth" autocomplete="bday-day"></select>
+                <select class="sel empty" id="b-dob-y" aria-label="Year of birth" autocomplete="bday-year"></select>
+              </div>
+              <input id="b-date" type="hidden">
+              <div class="field-err" id="be-date" role="alert"></div>
+            </div>
+            <div class="field" id="bf-time"><label id="bl-time">Birth time</label>
+              <div class="sel-row sel-time" role="group" aria-labelledby="bl-time">
+                <select class="sel empty" id="b-t-h" aria-label="Hour"></select>
+                <select class="sel empty" id="b-t-m" aria-label="Minute"></select>
+                <select class="sel empty" id="b-t-ap" aria-label="AM or PM"></select>
+              </div>
+              <input id="b-time" type="hidden">
+              <div class="field-err" id="be-time" role="alert"></div>
+              <label class="notime"><input id="b-notime" type="checkbox"> Exact time unknown</label>
+            </div>
+            <div class="field full" id="bf-place"><label for="b-place">Birth city</label><input id="b-place" class="acplace" type="text" placeholder="City or town" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next">
+              <div class="field-err" id="be-place" role="alert"></div></div>
+            <div class="field full" id="bf-email"><label for="b-email">Email</label><input id="b-email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" enterkeyhint="go">
+              <div class="field-err" id="be-email" role="alert"></div></div>
           </div>
-          <input id="b-time" type="hidden">
-          <div class="field-err" id="be-time" role="alert"></div>
-          <label class="notime"><input id="b-notime" type="checkbox"> I don't know my birth time</label>
+          <button class="go" id="basic-go" onclick="runBasic()">Get my free chart →</button>
+          <p class="form-privacy">100% Free &nbsp;·&nbsp; Instant access &nbsp;·&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a></p>
         </div>
-        <div class="field full" id="bf-place"><label for="b-place">Birth place</label><input id="b-place" class="acplace" type="text" placeholder="City or town" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done">
-          <div class="field-err" id="be-place" role="alert"></div></div>
+        <div class="znd-entry-art" aria-hidden="true">
+          <div class="znd-wheel-card">
+            <svg class="znd-wheel-svg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <path id="znd-sp-0" d="M 165.81 39.12 A 176.5 176.5 0 0 1 254.19 39.12"/>
+                <path id="znd-sp-1" d="M 257.17 39.92 A 176.5 176.5 0 0 1 333.71 84.11"/>
+                <path id="znd-sp-2" d="M 335.89 86.29 A 176.5 176.5 0 0 1 380.08 162.83"/>
+                <path id="znd-sp-3" d="M 380.88 165.81 A 176.5 176.5 0 0 1 380.88 254.19"/>
+                <path id="znd-sp-4" d="M 340.88 338.62 A 183.5 183.5 0 0 0 386.83 259.04"/>
+                <path id="znd-sp-5" d="M 259.04 386.83 A 183.5 183.5 0 0 0 338.62 340.88"/>
+                <path id="znd-sp-6" d="M 164.06 387.66 A 183.5 183.5 0 0 0 255.94 387.66"/>
+                <path id="znd-sp-7" d="M 81.38 340.88 A 183.5 183.5 0 0 0 160.96 386.83"/>
+                <path id="znd-sp-8" d="M 33.17 259.04 A 183.5 183.5 0 0 0 79.12 338.62"/>
+                <path id="znd-sp-9" d="M 39.12 254.19 A 176.5 176.5 0 0 1 39.12 165.81"/>
+                <path id="znd-sp-10" d="M 39.92 162.83 A 176.5 176.5 0 0 1 84.11 86.29"/>
+                <path id="znd-sp-11" d="M 86.29 84.11 A 176.5 176.5 0 0 1 162.83 39.92"/>
+              </defs>
+              <circle cx="210" cy="210" r="200" fill="#0d0d10" stroke="rgba(212,175,55,0.38)" stroke-width="1"/>
+              <circle cx="210" cy="210" r="160" fill="#070709" stroke="rgba(212,175,55,0.28)" stroke-width="0.9"/>
+              <circle cx="210" cy="210" r="120" fill="#0a0a0c" stroke="rgba(233,231,225,0.16)" stroke-width="0.85"/>
+              <line x1="168.59" y1="55.45" x2="158.24" y2="16.81" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="178.94" y1="94.09" x2="168.59" y2="55.45" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="251.41" y1="55.45" x2="261.76" y2="16.81" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="241.06" y1="94.09" x2="251.41" y2="55.45" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="323.14" y1="96.86" x2="351.42" y2="68.58" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="294.85" y1="125.15" x2="323.14" y2="96.86" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="364.55" y1="168.59" x2="403.19" y2="158.24" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="325.91" y1="178.94" x2="364.55" y2="168.59" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="364.55" y1="251.41" x2="403.19" y2="261.76" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="325.91" y1="241.06" x2="364.55" y2="251.41" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="323.14" y1="323.14" x2="351.42" y2="351.42" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="294.85" y1="294.85" x2="323.14" y2="323.14" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="251.41" y1="364.55" x2="261.76" y2="403.19" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="241.06" y1="325.91" x2="251.41" y2="364.55" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="168.59" y1="364.55" x2="158.24" y2="403.19" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="178.94" y1="325.91" x2="168.59" y2="364.55" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="96.86" y1="323.14" x2="68.58" y2="351.42" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="125.15" y1="294.85" x2="96.86" y2="323.14" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="55.45" y1="251.41" x2="16.81" y2="261.76" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="94.09" y1="241.06" x2="55.45" y2="251.41" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="55.45" y1="168.59" x2="16.81" y2="158.24" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="94.09" y1="178.94" x2="55.45" y2="168.59" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="96.86" y1="96.86" x2="68.58" y2="68.58" stroke="rgba(212,175,55,0.32)" stroke-width="0.9"/>
+              <line x1="125.15" y1="125.15" x2="96.86" y2="96.86" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="210" y1="210" x2="330.00" y2="210.00" stroke="rgba(212,175,55,0.13)" stroke-width="0.8"/>
+              <line x1="210" y1="210" x2="313.92" y2="270.00" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="270.00" y2="313.92" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="210.00" y2="330.00" stroke="rgba(212,175,55,0.13)" stroke-width="0.8"/>
+              <line x1="210" y1="210" x2="150.00" y2="313.92" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="106.08" y2="270.00" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="90.00" y2="210.00" stroke="rgba(212,175,55,0.13)" stroke-width="0.8"/>
+              <line x1="210" y1="210" x2="106.08" y2="150.00" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="150.00" y2="106.08" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="210.00" y2="90.00" stroke="rgba(212,175,55,0.13)" stroke-width="0.8"/>
+              <line x1="210" y1="210" x2="270.00" y2="106.08" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <line x1="210" y1="210" x2="313.92" y2="150.00" stroke="rgba(233,231,225,0.045)" stroke-width="0.6"/>
+              <circle cx="210" cy="210" r="34" fill="#08080a" stroke="rgba(233,231,225,0.10)" stroke-width="0.7"/>
+              <line x1="369.39" y1="223.94" x2="365.41" y2="223.60" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="367.57" y1="237.78" x2="360.68" y2="236.57" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="364.55" y1="251.41" x2="360.68" y2="250.38" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="360.35" y1="264.72" x2="353.77" y2="262.33" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="355.01" y1="277.62" x2="351.38" y2="275.93" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="341.06" y1="301.77" x2="337.79" y2="299.48" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="332.57" y1="312.85" x2="327.20" y2="308.35" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="323.14" y1="323.14" x2="320.31" y2="320.31" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="312.85" y1="332.57" x2="308.35" y2="327.20" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="301.77" y1="341.06" x2="299.48" y2="337.79" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="277.62" y1="355.01" x2="275.93" y2="351.38" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="264.72" y1="360.35" x2="262.33" y2="353.77" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="251.41" y1="364.55" x2="250.38" y2="360.68" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="237.78" y1="367.57" x2="236.57" y2="360.68" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="223.94" y1="369.39" x2="223.60" y2="365.41" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="196.06" y1="369.39" x2="196.40" y2="365.41" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="182.22" y1="367.57" x2="183.43" y2="360.68" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="168.59" y1="364.55" x2="169.62" y2="360.68" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="155.28" y1="360.35" x2="157.67" y2="353.77" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="142.38" y1="355.01" x2="144.07" y2="351.38" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="118.23" y1="341.06" x2="120.52" y2="337.79" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="107.15" y1="332.57" x2="111.65" y2="327.20" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="96.86" y1="323.14" x2="99.69" y2="320.31" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="87.43" y1="312.85" x2="92.80" y2="308.35" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="78.94" y1="301.77" x2="82.21" y2="299.48" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="64.99" y1="277.62" x2="68.62" y2="275.93" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="59.65" y1="264.72" x2="66.23" y2="262.33" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="55.45" y1="251.41" x2="59.32" y2="250.38" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="52.43" y1="237.78" x2="59.32" y2="236.57" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="50.61" y1="223.94" x2="54.59" y2="223.60" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="50.61" y1="196.06" x2="54.59" y2="196.40" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="52.43" y1="182.22" x2="59.32" y2="183.43" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="55.45" y1="168.59" x2="59.32" y2="169.62" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="59.65" y1="155.28" x2="66.23" y2="157.67" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="64.99" y1="142.38" x2="68.62" y2="144.07" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="78.94" y1="118.23" x2="82.21" y2="120.52" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="87.43" y1="107.15" x2="92.80" y2="111.65" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="96.86" y1="96.86" x2="99.69" y2="99.69" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="107.15" y1="87.43" x2="111.65" y2="92.80" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="118.23" y1="78.94" x2="120.52" y2="82.21" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="142.38" y1="64.99" x2="144.07" y2="68.62" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="155.28" y1="59.65" x2="157.67" y2="66.23" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="168.59" y1="55.45" x2="169.62" y2="59.32" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="182.22" y1="52.43" x2="183.43" y2="59.32" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="196.06" y1="50.61" x2="196.40" y2="54.59" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="223.94" y1="50.61" x2="223.60" y2="54.59" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="237.78" y1="52.43" x2="236.57" y2="59.32" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="251.41" y1="55.45" x2="250.38" y2="59.32" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="264.72" y1="59.65" x2="262.33" y2="66.23" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="277.62" y1="64.99" x2="275.93" y2="68.62" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="301.77" y1="78.94" x2="299.48" y2="82.21" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="312.85" y1="87.43" x2="308.35" y2="92.80" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="323.14" y1="96.86" x2="320.31" y2="99.69" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="332.57" y1="107.15" x2="327.20" y2="111.65" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="341.06" y1="118.23" x2="337.79" y2="120.52" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="355.01" y1="142.38" x2="351.38" y2="144.07" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="360.35" y1="155.28" x2="353.77" y2="157.67" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="364.55" y1="168.59" x2="360.68" y2="169.62" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <line x1="367.57" y1="182.22" x2="360.68" y2="183.43" stroke="rgba(212,175,55,0.32)" stroke-width="0.7"/>
+              <line x1="369.39" y1="196.06" x2="365.41" y2="196.40" stroke="rgba(233,231,225,0.14)" stroke-width="0.7"/>
+              <g fill="#d8d3ca" font-family="Inter,system-ui,sans-serif" font-size="8.6" font-weight="500" letter-spacing="1.8" text-anchor="middle">
+                <text><textPath href="#znd-sp-0" startOffset="50%">ARIES</textPath></text>
+                <text><textPath href="#znd-sp-1" startOffset="50%">TAURUS</textPath></text>
+                <text><textPath href="#znd-sp-2" startOffset="50%">GEMINI</textPath></text>
+                <text><textPath href="#znd-sp-3" startOffset="50%">CANCER</textPath></text>
+                <text><textPath href="#znd-sp-4" startOffset="50%">LEO</textPath></text>
+                <text><textPath href="#znd-sp-5" startOffset="50%">VIRGO</textPath></text>
+                <text><textPath href="#znd-sp-6" startOffset="50%">LIBRA</textPath></text>
+                <text><textPath href="#znd-sp-7" startOffset="50%">SCORPIO</textPath></text>
+                <text><textPath href="#znd-sp-8" startOffset="50%">SAGITTARIUS</textPath></text>
+                <text><textPath href="#znd-sp-9" startOffset="50%">CAPRICORN</textPath></text>
+                <text><textPath href="#znd-sp-10" startOffset="50%">AQUARIUS</textPath></text>
+                <text><textPath href="#znd-sp-11" startOffset="50%">PISCES</textPath></text>
+              </g>
+              <line x1="205.81" y1="90.07" x2="239.03" y2="326.44" stroke="rgba(212,175,55,0.52)" stroke-width="0.9"/>
+              <line x1="205.81" y1="90.07" x2="91.17" y2="193.30" stroke="rgba(233,231,225,0.34)" stroke-width="0.85"/>
+              <line x1="205.81" y1="90.07" x2="321.26" y2="254.95" stroke="rgba(212,175,55,0.40)" stroke-width="0.85"/>
+              <line x1="91.17" y1="193.30" x2="321.26" y2="254.95" stroke="rgba(233,231,225,0.34)" stroke-width="0.85"/>
+              <line x1="91.17" y1="193.30" x2="180.97" y2="326.44" stroke="rgba(212,175,55,0.32)" stroke-width="0.75" stroke-dasharray="3 3"/>
+              <line x1="180.97" y1="326.44" x2="165.05" y2="98.74" stroke="rgba(233,231,225,0.22)" stroke-width="0.75" stroke-dasharray="2 3"/>
+              <line x1="153.66" y1="315.95" x2="321.26" y2="254.95" stroke="rgba(233,231,225,0.22)" stroke-width="0.75"/>
+              <line x1="115.44" y1="283.88" x2="205.81" y2="90.07" stroke="rgba(212,175,55,0.30)" stroke-width="0.75" stroke-dasharray="4 3"/>
+              <line x1="95.87" y1="247.08" x2="321.26" y2="254.95" stroke="rgba(233,231,225,0.18)" stroke-width="0.7" stroke-dasharray="2 2"/>
+              <line x1="239.03" y1="326.44" x2="165.05" y2="98.74" stroke="rgba(212,175,55,0.24)" stroke-width="0.7" stroke-dasharray="3 3"/>
+              <line x1="180.97" y1="326.44" x2="179.64" y2="331.77" stroke="rgba(212,175,55,0.85)" stroke-width="1"/>
+              <text x="176.37" y="344.87" fill="#d4af37" font-family="Georgia,serif" font-size="13" text-anchor="middle" dominant-baseline="central">☉︎</text>
+              <line x1="91.17" y1="193.30" x2="85.72" y2="192.53" stroke="rgba(212,175,55,0.85)" stroke-width="1"/>
+              <text x="72.35" y="190.65" fill="#d4af37" font-family="Georgia,serif" font-size="13" text-anchor="middle" dominant-baseline="central">☽︎</text>
+              <line x1="321.26" y1="254.95" x2="326.36" y2="257.01" stroke="rgba(212,175,55,0.85)" stroke-width="1"/>
+              <text x="338.88" y="262.07" fill="#d4af37" font-family="Georgia,serif" font-size="13" text-anchor="middle" dominant-baseline="central">↑</text>
+              <line x1="153.66" y1="315.95" x2="151.08" y2="320.81" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="144.74" y="332.73" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">☿︎</text>
+              <line x1="115.44" y1="283.88" x2="111.10" y2="287.27" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="100.47" y="295.58" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♀︎</text>
+              <line x1="239.03" y1="326.44" x2="240.36" y2="331.77" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="243.63" y="344.87" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♂︎</text>
+              <line x1="205.81" y1="90.07" x2="205.62" y2="84.58" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="205.15" y="71.08" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♃︎</text>
+              <line x1="95.87" y1="247.08" x2="90.64" y2="248.78" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="77.80" y="252.95" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♄︎</text>
+              <line x1="105.05" y1="268.18" x2="100.24" y2="270.84" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="88.43" y="277.39" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♅︎</text>
+              <line x1="90.66" y1="222.54" x2="85.19" y2="223.12" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="71.76" y="224.53" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♆︎</text>
+              <line x1="134.48" y1="303.26" x2="131.02" y2="307.53" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="122.52" y="318.02" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">♇︎</text>
+              <line x1="165.05" y1="98.74" x2="162.99" y2="93.64" stroke="rgba(233,231,225,0.45)" stroke-width="1"/>
+              <text x="157.93" y="81.12" fill="#d8d3ca" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" dominant-baseline="central">☊︎</text>
+            </svg>
+          </div>
+        </div>
       </div>
-      <button class="go" id="basic-go" onclick="runBasic()">Get my free reading</button>
-      <p class="form-privacy">100% Free &nbsp;·&nbsp; About a minute &nbsp;·&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a></p>
       <div class="err-card" id="basic-error" style="display:none">
         <div class="err-h">We couldn't draw your chart just now</div>
         <p class="err-p">Your details came through, but the chart service didn't answer this time. Nothing is wrong on your side.</p>
@@ -2327,7 +2574,7 @@ function transitPayload(){
 /* ---- basic form helpers: inline errors, friendly date/time display, error card ---- */
 function B_err(k,msg){ const f=document.getElementById("bf-"+k), e=document.getElementById("be-"+k); if(e) e.textContent=msg; if(f) f.classList.add("has-err"); }
 function B_clearErr(k){ const f=document.getElementById("bf-"+k), e=document.getElementById("be-"+k); if(e) e.textContent=""; if(f) f.classList.remove("has-err"); }
-function B_clearErrs(){ ["date","time","place"].forEach(B_clearErr); }
+function B_clearErrs(){ ["date","time","place","email"].forEach(B_clearErr); }
 function B_fmtDate(v){ const m=String(v||"").match(/^(\d{4})\/(\d{2})\/(\d{2})$/); return m?(DP_MONTHS[+m[2]-1]+" "+(+m[3])+", "+m[1]):(v||""); }
 function B_fmtTime(v){ const m=String(v||"").match(/^(\d{1,2}):(\d{2})$/); if(!m) return v||""; const h=+m[1]; return ((h%12)||12)+":"+m[2]+" "+(h<12?"AM":"PM"); }
 function B_showError(){
@@ -2381,6 +2628,12 @@ async function runBasic(){
     if(ok){ p=basicPayload(); }
     else { B_err("place", val("b-place") ? "Choose your birth place from the list so the chart uses the right location." : "Enter the city or town where you were born."); bad=bad||"place"; }
   }
+  const needEntryEmail = !CONFIG.demoMode && (typeof zndIsSubscribed!=="function" || !zndIsSubscribed());
+  const entryEmail = val("b-email");
+  if(needEntryEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(entryEmail)){
+    B_err("email", entryEmail ? "Please enter a valid email address." : "Enter your email address to receive your free chart.");
+    bad=bad||"email";
+  }
   if(bad){ const f=document.getElementById("bf-"+bad); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   // no usable birth time (box ticked, or left blank): sign-based reading only
   const hasTime=(ts==="ok") && !!p.time;
@@ -2398,6 +2651,9 @@ async function runBasic(){
       const mod=document.getElementById("natal-basic"); mod.classList.add("has-reading"); mod.classList.remove("editing");
       document.getElementById("b-summary-text").textContent=[B_fmtDate(p.date), hasTime?B_fmtTime(p.time):"Birth time not provided", p.place].filter(Boolean).join("  ·  ");
       initReading(arr, meta, hasTime, p);
+      if(needEntryEmail && entryEmail && typeof zndSubmitLeadEmail==="function"){
+        zndSubmitLeadEmail(entryEmail, "entry_form", { quiet: true });
+      }
       zTrack("reading_complete",{module:"basic",via:zVia()});
       requestAnimationFrame(()=>window.scrollTo({top:Math.max(0, mod.getBoundingClientRect().top+window.scrollY-16), behavior:"smooth"}));
     } else {
@@ -2408,7 +2664,7 @@ async function runBasic(){
     if(CONFIG.debugRaw) showRaw("basic-results", window.__rawNatal);
   }
   catch(e){ R_payload=p; zTrack("reading_error",{module:"basic",reason:"request_failed"}); B_showError(); }
-  btn.disabled=false; btn.textContent="Get my free reading";
+  btn.disabled=false; btn.textContent="Get my free chart →";
 }
 function renderPlacements(list, hasTime){
   const el=document.getElementById("basic-results");
@@ -3237,6 +3493,7 @@ function R_buildViewLink(){
   return location.origin+location.pathname+"?"+q.toString();
 }
 async function zndSubmitLeadEmail(email, source, ui){
+  const quiet = !!(ui && ui.quiet);
   const msg = ui && ui.msg;
   const btn = ui && ui.btn;
   const input = ui && ui.input;
@@ -3278,7 +3535,7 @@ async function zndSubmitLeadEmail(email, source, ui){
     pair_discounted_total:disc
   };
   let bt="";
-  if(btn){ btn.disabled=true; bt=btn.textContent; btn.textContent="Saving…"; }
+  if(!quiet && btn){ btn.disabled=true; bt=btn.textContent; btn.textContent="Saving…"; }
   if(msg) msg.textContent="";
   let ok=false;
   try{
@@ -3287,17 +3544,17 @@ async function zndSubmitLeadEmail(email, source, ui){
       ok=true;
       zTrack("email_reading_submit",{source:source||"footer_form",sun_sign:sunSign,moon_sign:moonSign,rising_sign:risingSign,primary_stone:payload.primary_stone});
       zTrack("email_signup",{method:source||"footer_form"});
-      if(typeof zndActivateCollectorState==="function") zndActivateCollectorState(true);
-      if(msg){ msg.textContent="Chart saved to your inbox. Your full reading is now unlocked."; msg.className=okCls; }
-      if(input) input.value="";
-    } else {
+      if(typeof zndActivateCollectorState==="function") zndActivateCollectorState(!quiet);
+      if(!quiet && msg){ msg.textContent="Chart saved to your inbox. Your full reading is now unlocked."; msg.className=okCls; }
+      if(!quiet && input) input.value="";
+    } else if(!quiet){
       const tx=await res.text().catch(()=>'');
       if(msg){ msg.textContent=(typeof CONFIG!=='undefined'&&CONFIG.debugRaw)?("Error: "+tx):"Something went wrong — please try again."; msg.className=errCls; }
     }
   }catch(e){
-    if(msg){ msg.textContent="Couldn't reach the service — please try again."; msg.className=errCls; }
+    if(!quiet && msg){ msg.textContent="Couldn't reach the service — please try again."; msg.className=errCls; }
   }
-  if(btn){ btn.disabled=false; btn.textContent=bt; }
+  if(!quiet && btn){ btn.disabled=false; btn.textContent=bt; }
   return ok;
 }
 async function R_submitEmail(){
@@ -3609,6 +3866,11 @@ async function R_loadChart(){
   [m,d,y].forEach(el=>el.addEventListener("change",syncDate));
   [hh,mm,ap].forEach(el=>el.addEventListener("change",syncTime));
   if(nt) nt.addEventListener("change",syncNoTime);
+  const em=$("b-email");
+  if(em){
+    em.addEventListener("input",()=>{ B_clearErr("email"); });
+    em.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); runBasic(); } });
+  }
   // "unknown" = box ticked · "blank" = nothing chosen · "partial" = started but incomplete · "ok" = usable time
   window.B_timeState=function(){
     if(nt&&nt.checked) return "unknown";
@@ -3802,6 +4064,7 @@ function zndHasSkipped(){
 }
 function zndSyncCollectorBody(){
   document.body.classList.toggle("is-collector", zndIsCollector());
+  document.body.classList.toggle("is-subscribed", zndIsSubscribed());
 }
 (function zndInitReaderState(){
   try {
@@ -3820,7 +4083,7 @@ function zndSyncCollectorBody(){
 
 const ZND_GATE_VIEWED_KEYS = {};
 function zndShouldShowGate(){
-  return !zndIsSubscribed();
+  return false;
 }
 function zndMarkGateShown(triggerPoint, planetOrStep){
   ZND_GATE_TRIGGERED = true;
