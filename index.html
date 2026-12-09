@@ -860,6 +860,8 @@ body.chart-on .site-foot{display:block}
 #reading .big3-h{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);text-align:center;margin:0 0 14px}
 #reading .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #reading .b3{border:1px solid var(--line-soft);background:var(--block);padding:16px 6px 15px;text-align:center;min-width:0}
+#reading .b3-click{cursor:pointer;transition:border-color .2s ease,background .2s ease}
+#reading .b3-click:hover{border-color:var(--gold-mute);background:rgba(212,175,55,.06)}
 #reading .b3-k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
 #reading .b3-g{font-size:22px;line-height:1;color:var(--gold-mute);margin:12px 0 8px}
 #reading .b3-s{font-family:var(--serif);font-size:21px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere}
@@ -1769,7 +1771,7 @@ body.is-subscribed #R-email{display:none !important}
   </section>
 
   <!-- 02 PERSONALITY -->
-  <section class="panel" data-needs-time data-name="Personality" data-num="02" data-group="Start here" data-desc="How your inner forces shape love, work, style, and daily rhythm.">
+  <section class="panel" data-needs-time data-name="Rising & Personality" data-num="02" data-group="Start here" data-desc="How your inner forces shape love, work, style, and daily rhythm.">
     <div class="pers-tabs">
       <div class="pers-tab"><span class="pt-k">Rising sign</span><span class="pt-v" id="R-pers-sign"></span></div>
       <div class="pers-tab"><span class="pt-k">Degree</span><span class="pt-v" id="R-pers-deg"></span></div>
@@ -2931,8 +2933,9 @@ if(!CONFIG.demoMode){ document.getElementById("demo-badge").style.display="none"
 
 /* ===== reading UI logic ===== */
 /* ===================== READING UI (scoped in #reading) ===================== */
-let R_data=[], R_pick=[], R_panels=[], R_idx=0, R_timers=[];
-const R_GLYPH={Sun:"☉\uFE0E",Moon:"☽\uFE0E",Mercury:"☿\uFE0E",Venus:"♀\uFE0E",Mars:"♂\uFE0E",Jupiter:"♃\uFE0E",Saturn:"♄\uFE0E",Uranus:"♅\uFE0E",Neptune:"♆\uFE0E",Pluto:"♇\uFE0E",Ascendant:"Asc",MC:"MC","North node":"☊\uFE0E","South node":"☋\uFE0E",Chiron:"⚷\uFE0E",Lilith:"⚸\uFE0E","Part of fortune":"⊗\uFE0E"};
+let R_data=[], R_pick=[], R_signPick=[], R_ascCache=null, R_panels=[], R_idx=0, R_timers=[];
+function R_list(kind){ return (kind==='sign' && R_signPick.length) ? R_signPick : R_pick; }
+const R_GLYPH={Sun:"☉\uFE0E",Moon:"☽\uFE0E",Mercury:"☿\uFE0E",Venus:"♀\uFE0E",Mars:"♂\uFE0E",Jupiter:"♃\uFE0E",Saturn:"♄\uFE0E",Uranus:"♅\uFE0E",Neptune:"♆\uFE0E",Pluto:"♇\uFE0E",Ascendant:"↑\uFE0E",MC:"MC","North node":"☊\uFE0E","South node":"☋\uFE0E",Chiron:"⚷\uFE0E",Lilith:"⚸\uFE0E","Part of fortune":"⊗\uFE0E"};
 const R_SIGN={Aries:"♈\uFE0E",Taurus:"♉\uFE0E",Gemini:"♊\uFE0E",Cancer:"♋\uFE0E",Leo:"♌\uFE0E",Virgo:"♍\uFE0E",Libra:"♎\uFE0E",Scorpio:"♏\uFE0E",Sagittarius:"♐\uFE0E",Capricorn:"♑\uFE0E",Aquarius:"♒\uFE0E",Pisces:"♓\uFE0E"};
 const R_EXCLUDE=["Ascendant","Part of fortune","Lilith"];
 function R_ord(n){const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
@@ -3148,10 +3151,11 @@ function R_zoomOpen(){
 function R_zoomClose(){ const ov=R_$('chartZoom'); if(ov){ ov.classList.remove('show'); R_$('chartZoomInner').innerHTML=""; } }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') R_zoomClose(); });
 /* plain-language names and one-line meanings for the placement pickers */
-const R_LABEL={MC:"Midheaven","North node":"North Node","South node":"South Node"};
+const R_LABEL={Ascendant:"Rising",MC:"Midheaven","North node":"North Node","South node":"South Node"};
 const R_GLOSS={
   Sun:"The Sun is your core self — what you are here to grow into.",
   Moon:"The Moon is your inner world — feelings, instincts, and what brings comfort.",
+  Ascendant:"Your Rising sign (Ascendant) is how you meet the world — your outer style, first impression, and natural momentum.",
   Mercury:"Mercury is how you think, learn, and speak.",
   Venus:"Venus is how you love, and what you find beautiful and worthwhile.",
   Mars:"Mars is your drive — how you act and go after what you want.",
@@ -3335,17 +3339,17 @@ function R_balrow(items){ const mx=Math.max(...items.map(x=>x[1]));
   return '<div class="balrow">'+items.map(([k,v])=>`<div class="balchip ${v===mx?'dom':''}"><span class="bk">${k}</span><span class="bv">${v}%</span></div>`).join("")+'</div>'; }
 
 function R_buildPicker(pickerId,detailId,kind){
-  R_$(pickerId).innerHTML=R_pick.map((p,i)=>`<button class="pchip" data-i="${i}" onclick="R_select('${pickerId}','${detailId}','${kind}',${i},true)">${p.planet==="MC"?"":`<span class="pg">${R_GLYPH[p.planet]||"✦"}</span>`}<span class="pn">${R_name(p.planet)}</span></button>`).join("");
+  R_$(pickerId).innerHTML=R_list(kind).map((p,i)=>`<button class="pchip" data-i="${i}" onclick="R_select('${pickerId}','${detailId}','${kind}',${i},true)">${p.planet==="MC"?"":`<span class="pg">${R_GLYPH[p.planet]||"✦"}</span>`}<span class="pn">${R_name(p.planet)}</span></button>`).join("");
 }
 function R_select(pickerId,detailId,kind,i,isUserClick){
   const picker=R_$(pickerId);
   [...picker.querySelectorAll('.pchip')].forEach(b=>b.classList.toggle('active',Number(b.dataset.i)===i));
   const ac=picker.querySelector('.pchip.active');
   if(ac && picker.scrollWidth>picker.clientWidth+1) picker.scrollTo({left:Math.max(0, ac.offsetLeft-picker.offsetLeft-40), behavior:'smooth'});
-  const p=R_pick[i], el=R_$(detailId);
-  const label = kind==='sign' ? `${R_name(p.planet)} in ${p.sign}` : `${R_name(p.planet)} in the ${R_ord(p.house)} House`;
+  const p=R_list(kind)[i], el=R_$(detailId);
+  const label = kind==='sign' ? (p.planet==='Ascendant' ? `${p.sign} Rising` : `${R_name(p.planet)} in ${p.sign}`) : `${R_name(p.planet)} in the ${R_ord(p.house)} House`;
   const kwList = kind==='sign' ? R_SIGN_KW[p.sign] : R_HOUSE_KW[p.house];
-  const dupe = kind==='sign' && (p.planet==="Sun" || p.planet==="Moon");   // same words as the three cells above
+  const dupe = kind==='sign' && (p.planet==="Sun" || p.planet==="Moon" || p.planet==="Ascendant");   // same words as the three cells above
   const kw = (kwList && !dupe) ? `<p class="detail-kw">${kwList.map(R_esc).join(' <i>·</i> ')}</p>` : "";
   const g = R_GLOSS[p.planet]||"";
   const ttl = kind==='sign' ? `${label} · ${R_deg(p.deg)}` : label;
@@ -3356,7 +3360,7 @@ function R_select(pickerId,detailId,kind,i,isUserClick){
   const cta = R_placeCTA(kind, i);
   R_curSel[kind]=i; R_detailReady[kind]=-1; R_stonesUpdate();
   const token=++R_selToken[detailId];
-  const path = kind==='sign' ? '/sign-report' : '/house-report';
+  const path = kind==='sign' ? (p.planet==='Ascendant' ? '/ascendant' : '/sign-report') : '/house-report';
   const retry=`R_select('${pickerId}','${detailId}','${kind}',${i})`;
 
   const willHardGate = typeof zndShouldShowGate==='function' && zndShouldShowGate() && ((kind==='sign' && p.planet!=='Sun') || kind==='house');
@@ -3378,9 +3382,29 @@ function R_select(pickerId,detailId,kind,i,isUserClick){
       el.classList.remove('detail-out','detail-fade'); void el.offsetWidth; el.classList.add('detail-fade');
       el.innerHTML=head+`<div class="d-body"><div class="detail-empty">Reading…</div></div>`;
     }
-    R_fetch(path, {planet:R_apiPlanet(p.planet), sign:p.sign, house:p.house}).then(d=>{
+    const fetchProm = (kind==='sign' && p.planet==='Ascendant' && R_ascCache)
+      ? Promise.resolve(R_ascCache)
+      : R_fetch(path, p.planet==='Ascendant' ? undefined : {planet:R_apiPlanet(p.planet), sign:p.sign, house:p.house});
+    fetchProm.then(d=>{
       if(R_selToken[detailId]!==token) return;             // ignore stale clicks
       const bodyEl=el.querySelector('.d-body'); if(!bodyEl) return;
+      if(kind==='sign' && p.planet==='Ascendant'){
+        const a=(d&&d.data)?d.data:null;
+        if(a && a.analysis){
+          R_ascCache = d;
+          const rhythmText = R_DAILY_RHYTHM[a.sign] || R_DAILY_RHYTHM._default;
+          const sections=[["Personality",a.analysis.personality],["Career",a.analysis.career],["Daily Rhythm & Balance",rhythmText],["Finance",a.analysis.finance],["Relationships",a.analysis.relationships]].filter(x=>x[1]);
+          const stepRec = zndBuildRisingRec(a.sign);
+          const pNavHTML = typeof zndBuildPlacementNavHTML==='function' ? zndBuildPlacementNavHTML(pickerId, detailId, kind, i) : '';
+          const sec0 = sections[0] ? zndAccSecHTML(sections[0][0], sections[0][1], 0, true) : '';
+          const rest = sections.slice(1).map(([h,t],si)=>zndAccSecHTML(h, t, si+1, false)).join('');
+          bodyEl.innerHTML = sec0 + stepRec + rest + cta + pNavHTML;
+          R_animDetailBody(bodyEl);
+        } else if(!willHardGate) { bodyEl.innerHTML=R_rawBox(d,retry)+zndBuildRisingRec(p.sign)+cta; }
+        R_detailReady[kind]=i; R_stonesArm();
+        zndArmRecIn(bodyEl, true);
+        return;
+      }
       const sections=R_parseReport(d);
       const stepRec = zndBuildPlacementRec(kind, p);
       if(sections){
@@ -3433,7 +3457,7 @@ function R_animDetailBody(host){
 }
 /* product-page link: match this placement to crystal product page(s); hide the button if no match */
 function R_placeCTA(kind, i){ return "";   /* the stones now appear in their own row under the email */
-  const p=R_pick[i]; if(!p) return "";
+  const p=R_list(kind)[i]; if(!p) return "";
   const items = kind==='sign' ? cmLookupSign(p.planet,p.sign) : cmLookupHouse(p.planet,p.house);
   if(!items.length) return "";
   const ctaText = items.length===1 ? ("Explore "+R_esc(items[0].en)) : "Stones for this placement";
@@ -3573,6 +3597,15 @@ function initReading(dataArr, meta, hasTime, payload){
   R_data=Array.isArray(dataArr)?dataArr.slice():[];
   // without a birth time the Ascendant, MC and houses are not reliable, so they are left out
   R_pick=R_data.filter(p=>!R_EXCLUDE.includes(p.planet) && (R_hasTime || p.planet!=="MC"));
+  R_signPick=R_pick.slice();
+  R_ascCache=null;
+  if(R_hasTime){
+    const ascP=R_find("Ascendant");
+    if(ascP){
+      const moonIdx=R_signPick.findIndex(p=>p.planet==="Moon");
+      R_signPick.splice(moonIdx>=0 ? moonIdx+1 : Math.min(2, R_signPick.length), 0, ascP);
+    }
+  }
   R_$('reading').classList.toggle('no-time', !R_hasTime);
 
   const allPanels=[...document.querySelectorAll('#reading .panel')];
@@ -3589,7 +3622,7 @@ function initReading(dataArr, meta, hasTime, payload){
         return `<div class="b3 b3-off"><div class="b3-k">${label}</div><div class="b3-g gl">—</div><div class="b3-s">Needs a birth time</div><button class="b3-add" onclick="B_addTime()">Add time</button></div>`;
       const p=R_find(key); if(!p) return "";
       const kw=(R_SIGN_KW[p.sign]||[]).join(" · ");
-      return `<div class="b3"><div class="b3-k">${label}</div><div class="b3-g gl">${R_SIGN[p.sign]||"✦"}</div><div class="b3-s">${p.sign}</div><div class="b3-d">${kw||gloss}</div></div>`;
+      return `<div class="b3 b3-click" role="button" tabindex="0" onclick="R_openBig3('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();R_openBig3('${key}');}"><div class="b3-k">${label}</div><div class="b3-g gl">${R_SIGN[p.sign]||"✦"}</div><div class="b3-s">${p.sign}</div><div class="b3-d">${kw||gloss}</div></div>`;
     }).join("");
   }catch(e){ console.error('big3',e); }
   try{
@@ -3601,8 +3634,10 @@ function initReading(dataArr, meta, hasTime, payload){
     R_$('signDetail').innerHTML=""; R_$('houseDetail').innerHTML="";
     R_buildPicker('signPicker','signDetail','sign');
     R_buildPicker('housePicker','houseDetail','house');
-    const s=R_pick.findIndex(p=>p.planet==="Sun");
-    if(s>=0){ R_select('signPicker','signDetail','sign',s); if(R_hasTime) R_select('housePicker','houseDetail','house',s); }
+    const sSign=R_list('sign').findIndex(p=>p.planet==="Sun");
+    const sHouse=R_list('house').findIndex(p=>p.planet==="Sun");
+    if(sSign>=0) R_select('signPicker','signDetail','sign',sSign);
+    if(R_hasTime && sHouse>=0) R_select('housePicker','houseDetail','house',sHouse);
   }catch(e){ console.error('pickers',e); }
 
   // ---- live endpoints & Step 5 Big Three Edit ----
@@ -3612,6 +3647,21 @@ function initReading(dataArr, meta, hasTime, payload){
   zndRenderBigThreeEdit();
 
   R_showPanel(0);
+}
+/* Jump from top Big Three cards directly into Step 1 Sign Placements reading */
+function R_openBig3(key){
+  if(R_idx !== 0) R_showPanel(0);
+  const idx = R_list('sign').findIndex(p=>p.planet===key);
+  if(idx >= 0){
+    R_select('signPicker','signDetail','sign',idx,true);
+    requestAnimationFrame(()=>{
+      const target = R_$('signPicker') || R_$('signDetail');
+      if(target){
+        const y = target.getBoundingClientRect().top + window.scrollY - 22;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
+  }
 }
 /* "Add my birth time": back to the form with the time fields ready */
 function B_addTime(){
@@ -3648,9 +3698,10 @@ function R_esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 async function R_loadPersonality(){
   const body=R_$('R-pers-body'); if(body) body.innerHTML='<p class="pers-p" style="color:var(--muted)">Reading…</p>';
   try{
-    const d=await R_fetch('/ascendant');
+    const d=R_ascCache || await R_fetch('/ascendant');
     const a=(d&&d.data)?d.data:null;
     if(a && a.analysis){
+      R_ascCache = d;
       R_$('R-pers-sign').innerHTML=`<span class="signicon">${R_SIGN[a.sign]||"✦"}</span>${a.sign||""}`;
       R_$('R-pers-deg').textContent=R_deg(a.longitude||"");
       const rhythmText = R_DAILY_RHYTHM[a.sign] || R_DAILY_RHYTHM._default;
@@ -3967,11 +4018,11 @@ function cmShowPopup(items, label, kindWord){
 }
 function cmClosePopup(){ const ov=document.getElementById("xtalOverlay"); if(ov) ov.classList.remove("show"); }
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") cmClosePopup(); });
-/* sign/house: called from the "Go deeper" button (uses R_pick[i]) */
+/* sign/house: called from the "Go deeper" button (uses R_list(kind)[i]) */
 function cmPlaceClick(kind, i){
-  const _pk=(typeof R_pick!=="undefined"?R_pick:[]);
+  const _pk=typeof R_list==="function" ? R_list(kind) : (typeof R_pick!=="undefined"?R_pick:[]);
   const p=_pk[i]; if(!p) return;
-  if(kind==="sign"){ cmOpen(cmLookupSign(p.planet,p.sign), p.planet+" in "+p.sign, "placement"); }
+  if(kind==="sign"){ cmOpen(p.planet==="Ascendant" ? cmLookupSign("Sun",p.sign) : cmLookupSign(p.planet,p.sign), p.planet==="Ascendant" ? (p.sign+" Rising") : (p.planet+" in "+p.sign), "placement"); }
   else { cmOpen(cmLookupHouse(p.planet,p.house), p.planet+" in the "+R_ord(p.house)+" House", "placement"); }
 }
 /* transit: called from a clickable row */
@@ -4112,12 +4163,13 @@ function zndBuildSoftGateHTML(previewText, triggerPoint, planetOrStep){
   + `</div>`;
 }
 function zndBuildPlacementNavHTML(pickerId, detailId, kind, curIdx){
-  if(!Array.isArray(R_pick) || R_pick.length <= 1) return "";
-  const nextIdx = (curIdx + 1) % R_pick.length;
-  const nextP = R_pick[nextIdx];
+  const list = R_list(kind);
+  if(!Array.isArray(list) || list.length <= 1) return "";
+  const nextIdx = (curIdx + 1) % list.length;
+  const nextP = list[nextIdx];
   const nextGlyph = (nextP && nextP.planet !== "MC") ? (R_GLYPH[nextP.planet] || "") : "";
   const nextLabel = nextP ? R_name(nextP.planet) : "";
-  const others = R_pick.map((p, idx)=>({p, idx})).filter(x => x.idx !== curIdx && x.idx !== nextIdx);
+  const others = list.map((p, idx)=>({p, idx})).filter(x => x.idx !== curIdx && x.idx !== nextIdx);
   return `<div class="znd-pnav" aria-label="Explore other placements">`
     + `<div class="znd-pnav-label">Continue Reading Placements</div>`
     + `<button type="button" class="znd-pnav-next" onclick="zndJumpPlanet('${pickerId}','${detailId}','${kind}',${nextIdx})">`
