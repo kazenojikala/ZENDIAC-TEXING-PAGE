@@ -1205,14 +1205,16 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 .znd-role-head{position:relative;z-index:1;padding:14px 12px 2px;text-align:center;font-family:var(--sans);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .znd-card-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1 1 auto;padding:8px 16px 16px}
 .znd-name{font-family:var(--serif);font-size:16.5px;line-height:1.25;color:var(--ink);margin:0 0 6px;font-weight:400}
+.znd-name-link{color:inherit;text-decoration:none;transition:color .2s}
+.znd-name-link:hover{color:#ffffff}
 .znd-price{position:relative;margin-top:auto;padding:2px 0 9px;margin-bottom:13px;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:.04em;color:#b8b2a7;white-space:nowrap}
 .znd-price::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,231,225,.42),transparent)}
 .znd-divider{display:block;width:46px;height:1px;margin:auto auto 14px;background:linear-gradient(90deg,transparent,rgba(233,231,225,.42),transparent)}
 .znd-reason{font-family:var(--sans);font-style:normal;font-size:11.5px;line-height:1.5;color:var(--label);margin:0 auto 12px;max-width:26ch}
 .znd-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:34px;padding:6px 10px;
-  border-radius:3px;background:transparent;border:1px solid rgba(255,255,255,.16);color:#e6e2da;font-family:var(--sans);font-size:10px;font-weight:400;
+  border-radius:3px;background:transparent;border:1px solid rgba(255,255,255,.24);color:#f0ece4;font-family:var(--sans);font-size:10px;font-weight:400;
   letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.znd-cta:hover{border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.05);color:#ffffff}
+.znd-cta:hover{border-color:rgba(255,255,255,.52);background:rgba(255,255,255,.06);color:#ffffff}
 .znd-pair-ctrl{width:100%;display:flex;flex-direction:column;gap:8px}
 .znd-sizewrap{position:relative;width:100%}
 .znd-sizebtn{width:100%;height:34px;padding:0 10px 0 11px;border-radius:3px;border:1px solid rgba(255,255,255,.16);
@@ -1246,8 +1248,8 @@ body.has-stepper #reading .big3-note{margin:-14px auto 26px}
 .znd-qty-btn{width:36px;height:100%;border:0;background:transparent;color:#ede9e0;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
 .znd-qty-btn:hover{background:rgba(255,255,255,.1)}
 .znd-qty-val{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#f3efe6}
-.znd-detail-link{margin-top:9px;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
-.znd-detail-link:hover{color:var(--body)}
+.znd-detail-link{margin-top:10px;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b8b2a7;text-decoration:none;border-bottom:1px solid rgba(184,178,167,.28);padding-bottom:1px;transition:color .2s,border-color .2s}
+.znd-detail-link:hover{color:#ffffff;border-bottom-color:rgba(255,255,255,.65)}
 .znd-trust{margin:22px 0 0;text-align:center;
   font-family:var(--sans);font-size:10.5px;letter-spacing:.04em;color:var(--muted);line-height:1.45}
 .znd-trust a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(138,130,120,.32);padding-bottom:1px;transition:color .2s,border-color .2s}
@@ -4374,6 +4376,10 @@ function zndItemVariants(item){
     ? item.variants
     : [{ label: "", variantId: item.variant_id, price: item.price }];
 }
+function zndCleanVarLabel(lbl){
+  const s = String(lbl || "").trim();
+  return s.replace(/^(?:Dimensions?|Size|Length)\s*:\s*/i, "").trim() || s;
+}
 function zndBuildActionHTML(idx, item, st){
   const variants = zndItemVariants(item);
   const activeV = variants[st.vi] || variants[0];
@@ -4387,8 +4393,9 @@ function zndBuildActionHTML(idx, item, st){
       + `<button type="button" class="znd-qty-btn" aria-label="Increase quantity" onclick="zndBig3Qty(${idx},1)">+</button>`
       + `</div>`;
   }
-  const addLabel = (variants.length > 1 && totalQty > 0 && activeV.label)
-    ? ("+ Add " + R_esc(activeV.label))
+  const cleanLbl = zndCleanVarLabel(activeV.label);
+  const addLabel = (variants.length > 1 && totalQty > 0 && cleanLbl)
+    ? ("+ Add " + R_esc(cleanLbl))
     : "+ Add to Pairing";
   return `<button type="button" class="znd-cta" onclick="zndBig3Qty(${idx},1)">${addLabel}</button>`;
 }
@@ -4400,7 +4407,7 @@ function zndBuildPickedSummary(item, st){
   const picked = [];
   variants.forEach((v, vi)=>{
     const q = qtys[vi] || 0;
-    if(q > 0) picked.push((v.label || ("Option " + (vi+1))) + " ×" + q);
+    if(q > 0) picked.push((zndCleanVarLabel(v.label) || ("Option " + (vi+1))) + " ×" + q);
   });
   if(!picked.length) return "";
   if(picked.length > 1 || activeQty === 0){
@@ -4431,7 +4438,7 @@ function zndRenderCardHTML(item, stepKey, opts){
     const varHTML = variants.length > 1
       ? `<div class="znd-sizewrap" data-size-wrap="${opts.idx}">`
         + `<button type="button" class="znd-sizebtn" aria-haspopup="listbox" aria-expanded="false" onclick="zndBig3ToggleMenu(${opts.idx},this)">`
-          + `<span class="znd-sizelbl">${R_esc(optPrefix + (activeV.label || "Option 1"))}</span>`
+          + `<span class="znd-sizelbl">${R_esc(optPrefix + (zndCleanVarLabel(activeV.label) || "Option 1"))}</span>`
           + `<span class="znd-sizeright">`
             + `<span class="znd-sizeqty${activeQty>0?" is-on":""}">${activeQty>0?("× " + activeQty):"0"}</span>`
             + `<svg class="znd-chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`
@@ -4441,7 +4448,7 @@ function zndRenderCardHTML(item, stepKey, opts){
           + variants.map((v, vi)=>{
               const q = qtys[vi] || 0;
               return `<button type="button" class="znd-sizeopt${vi===st.vi?" is-active":""}" data-vi="${vi}" onclick="zndBig3Var(${opts.idx},${vi},this)">`
-                + `<span class="znd-sizeopt-txt">${R_esc(v.label || ("Option " + (vi+1)))}${pricesDiffer ? (" · " + zndFmtPrice(v.price)) : ""}</span>`
+                + `<span class="znd-sizeopt-txt">${R_esc(zndCleanVarLabel(v.label) || ("Option " + (vi+1)))}${pricesDiffer ? (" · " + zndFmtPrice(v.price)) : ""}</span>`
                 + `<span class="znd-sizeopt-qty${q>0?" is-on":""}">${q>0?("× " + q):""}</span>`
                 + `</button>`;
             }).join("")
@@ -4459,7 +4466,7 @@ function zndRenderCardHTML(item, stepKey, opts){
       + `<img src="${R_esc(item.img)}" alt="${R_esc(titleTxt)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${R_esc(item.cdn_image)}';}">`
       + `</a>`
       + `<div class="znd-card-body">`
-      + `<h4 class="znd-name">${R_esc(titleTxt)}</h4>`
+      + `<h4 class="znd-name"><a class="znd-name-link" href="${R_esc(href)}"${tgt} onclick="${trackClick}">${R_esc(titleTxt)}</a></h4>`
       + `<p class="znd-reason">${R_esc(copyTxt)}</p>`
       + `<div class="znd-price" data-znd-price>${priceTxt}</div>`
       + ctrlHTML
@@ -4467,15 +4474,16 @@ function zndRenderCardHTML(item, stepKey, opts){
       + `</div></article>`;
   }
 
+  const priceTxt = zndFmtPrice(item.price);
   return `<article class="znd-card" data-znd-card="${R_esc(item.stone_name)}" data-znd-title="${R_esc(item.product_title)}" data-znd-step="${R_esc(stepKey)}">`
     + `<a class="znd-img-link" href="${R_esc(href)}"${tgt} onclick="${trackClick}">`
     + `<img src="${R_esc(item.img)}" alt="${R_esc(titleTxt)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${R_esc(item.cdn_image)}';}">`
     + `</a>`
     + `<div class="znd-card-body">`
-    + `<h4 class="znd-name">${R_esc(titleTxt)}</h4>`
+    + `<h4 class="znd-name"><a class="znd-name-link" href="${R_esc(href)}"${tgt} onclick="${trackClick}">${R_esc(titleTxt)}</a></h4>`
     + `<p class="znd-reason">${R_esc(copyTxt)}</p>`
-    + `<span class="znd-divider" aria-hidden="true"></span>`
-    + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">View Details ↗</a>`
+    + (priceTxt ? `<div class="znd-price">${priceTxt}</div>` : `<span class="znd-divider" aria-hidden="true"></span>`)
+    + `<a class="znd-cta" href="${R_esc(href)}"${tgt} onclick="${trackClick}">View Piece ↗</a>`
     + `</div></article>`;
 }
 function zndBuildCarouselNav(cards, isBig3, states){
@@ -4488,7 +4496,7 @@ function zndBuildCarouselNav(cards, isBig3, states){
       + cards.map((c, i)=>{
           const st = (states && states[i]) || { qtys: [] };
           const totalQty = (Array.isArray(st.qtys) ? st.qtys : []).reduce((s,q)=>s+(q||0), 0);
-          const lbl = String(c.role || ("Piece " + (i+1))).split("·")[0].trim();
+          const lbl = String(c.tabRole || c.role || ("Piece " + (i+1))).split("·")[0].trim();
           return `<button type="button" class="znd-role-tab${i===0?" is-active":""}${totalQty>0?" is-picked":""}" data-slide="${i}" aria-label="${R_esc(lbl)}">`
             + `<span class="znd-role-pip" aria-hidden="true"></span><span>${R_esc(lbl)}</span>`
             + `</button>`;
@@ -4640,29 +4648,29 @@ function zndComputeBigThreeEdit(){
   const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
   const sunSign=sunP?sunP.sign:"", moonSign=moonP?moonP.sign:"", risingSign=(R_hasTime&&ascP)?ascP.sign:"";
   const picks=[], usedStones={}, usedCats={}, usedTitles={};
-  const pickFrom=(names, pref, roleLabel)=>{
+  const pickFrom=(names, pref, roleLabel, tabLabel)=>{
     const list=(names||[]).filter(n=>!!zndCat()[n]);
     if(!list.length) return null;
     const stone = list.find(n=>!usedStones[n]) || list[0];
     usedStones[stone]=1;
     const ordered = pref.filter(c=>!usedCats[c]).concat(pref.filter(c=>usedCats[c]));
     const it = zndPickBestProduct(stone, ordered, usedTitles);
-    if(it){ usedCats[it.category]=1; it.role=roleLabel; }
+    if(it){ usedCats[it.category]=1; it.role=roleLabel; it.tabRole=tabLabel; }
     return it;
   };
   if(sunSign){
-    const s1 = pickFrom(cmLookupSign("Sun", sunSign).map(x=>x.en), ["necklace","pendant","ring","bracelet","earrings"], "SUN · CORE IDENTITY");
+    const s1 = pickFrom(cmLookupSign("Sun", sunSign).map(x=>x.en), ["necklace","pendant","ring","bracelet","earrings"], sunSign.toUpperCase() + " SUN · CORE IDENTITY", "SUN");
     if(s1) picks.push(s1);
   }
   if(moonSign){
     const mNames = cmLookupSign("Moon", moonSign).map(x=>x.en);
     const sNames = sunSign ? cmLookupSign("Sun", sunSign).map(x=>x.en) : [];
-    const s2 = pickFrom(mNames.concat(sNames), ["earrings","bracelet","ring","necklace","pendant"], "MOON · INNER RHYTHM");
+    const s2 = pickFrom(mNames.concat(sNames), ["earrings","bracelet","ring","necklace","pendant"], moonSign.toUpperCase() + " MOON · INNER RHYTHM", "MOON");
     if(s2) picks.push(s2);
   }
   if(risingSign){
     const rNames = cmLookupSign("Sun", risingSign).map(x=>x.en);
-    const s3 = pickFrom(rNames, ["ring","earrings","bracelet","necklace","pendant"], "RISING · AURA");
+    const s3 = pickFrom(rNames, ["ring","earrings","bracelet","necklace","pendant"], risingSign.toUpperCase() + " RISING · AURA", "RISING");
     if(s3) picks.push(s3);
   }
   window.ZND_BIG3_PICKS = picks;
@@ -4802,7 +4810,7 @@ function zndSyncBig3DOM(){
     const lblEl = card.querySelector(".znd-sizelbl");
     if(lblEl){
       const optPrefix = item.option_label ? (item.option_label + ": ") : "";
-      lblEl.textContent = optPrefix + (activeV.label || "Option 1");
+      lblEl.textContent = optPrefix + (zndCleanVarLabel(activeV.label) || "Option 1");
     }
     const sqEl = card.querySelector(".znd-sizeqty");
     if(sqEl){
@@ -4858,7 +4866,17 @@ function zndBig3Qty(idx, delta){
   const st = window.ZND_BIG3_STATE[idx];
   const vi = st.vi || 0;
   if(!Array.isArray(st.qtys)) st.qtys = [0];
-  st.qtys[vi] = Math.max(0, Math.min(10, (st.qtys[vi] || 0) + delta));
+  const prev = st.qtys[vi] || 0;
+  st.qtys[vi] = Math.max(0, Math.min(10, prev + delta));
+  if(st.qtys[vi] !== prev){
+    const pick = (window.ZND_BIG3_PICKS || [])[idx];
+    zTrack("big_three_pair_change", {
+      action: delta > 0 ? "add" : "remove",
+      stone_name: pick ? pick.stone_name : "",
+      product_title: pick ? pick.product_title : "",
+      qty: st.qtys[vi]
+    });
+  }
   zndSyncBig3DOM();
 }
 function zndBig3Var(idx, val){
@@ -4876,7 +4894,8 @@ function zndOnBundleClick(e){
   zTrack("big_three_bundle_click",{
     sun_sign: sunP?sunP.sign:"", moon_sign: moonP?moonP.sign:"", rising_sign:(R_hasTime&&ascP)?ascP.sign:"",
     pieces: cnt, subtotal: sub, discounted_total: cnt>=2 ? Math.round(sub*90)/100 : sub,
-    stones: chosen.map(x=>x.stone_name).join(", ")
+    stones: chosen.map(x=>x.stone_name).join(", "),
+    transport_type: "beacon"
   });
 }
 function zndFireImpression(recEl){
