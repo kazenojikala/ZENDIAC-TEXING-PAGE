@@ -5399,7 +5399,9 @@ function zndTxBuildReading(natal, trans, asp){
   const stoneUrl = (typeof zndBuildUrl === "function")
     ? zndBuildUrl(resolved.url, "transit_guide", resolved.slug, null, "transit_result")
     : resolved.url;
-  const stoneWhy = `${fb.trait.charAt(0).toUpperCase() + fb.trait.slice(1)}, echoing ${trans}’s ${tInfo.echo}.`;
+  const sameStone = String(chosenKey||"").toLowerCase() === String(fb.key||"").toLowerCase();
+  const leadTrait = sameStone ? (fb.trait.charAt(0).toUpperCase() + fb.trait.slice(1)) : "Natural gemstone craft";
+  const stoneWhy = `${leadTrait}, echoing ${trans}’s ${tInfo.echo}.`;
   return { reading, authLabel: auth.label, quote: auth.quote, bridge: auth.bridge, stoneName, stoneWhy, stoneUrl, useModal: false };
 }
 
@@ -5529,7 +5531,21 @@ function zndTxOpenScoreModal(idx){
     // Best-effort highlight of matching planet glyphs inside API SVG text nodes
     const slot = document.getElementById("znd-tx-mwheel-slot");
     if(slot){
-      if(typeof txNormalizeWheel === "function") txNormalizeWheel(slot);
+      const svgEl = slot.querySelector("svg");
+      if(svgEl){
+        if(!svgEl.getAttribute("viewBox")){
+          const wd = parseFloat(svgEl.getAttribute("width")) || 0;
+          const ht = parseFloat(svgEl.getAttribute("height")) || 0;
+          if(wd > 0 && ht > 0) svgEl.setAttribute("viewBox", "0 0 " + wd + " " + ht);
+          else { try{ const bb = svgEl.getBBox(); if(bb && bb.width > 0) svgEl.setAttribute("viewBox", bb.x + " " + bb.y + " " + bb.width + " " + bb.height); }catch(e){} }
+        }
+        svgEl.removeAttribute("width");
+        svgEl.removeAttribute("height");
+        svgEl.style.display = "block";
+        svgEl.style.width = "100%";
+        svgEl.style.height = "auto";
+        svgEl.style.margin = "0 auto";
+      }
       const targets = [gMap[trans], gMap[natal], trans.slice(0,2), natal.slice(0,2)].filter(Boolean);
       slot.querySelectorAll("text, tspan").forEach(el => {
         const txt = (el.textContent || "").trim();
