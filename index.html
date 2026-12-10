@@ -1519,7 +1519,7 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-qbtn.is-on{background:#F3F1EC;color:#080808;border-color:#F3F1EC;font-weight:500}
 .znd-tx-pickwrap{display:none;margin-top:10px}
 .znd-tx-pickwrap.is-open{display:block}
-#natal-transit #transit-go{width:100%;max-width:none;margin-top:20px;min-height:46px;font-size:11.5px;letter-spacing:.18em}
+#natal-transit #transit-go{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;max-width:none;margin-top:20px;min-height:46px;font-size:11.5px;letter-spacing:.18em}
 .znd-tx-head{text-align:center;margin:28px 0 28px}
 .znd-tx-head h3{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:22px;font-weight:500;letter-spacing:-.01em;color:#F3F1EC;margin:0 0 6px}
 .znd-tx-head p{font-family:var(--sans);font-size:12.5px;color:#8A857D;margin:0}
@@ -1527,8 +1527,8 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-group{display:flex;flex-direction:column}
 .znd-tx-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px 2px;max-width:100%}
 .znd-tx-sq{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:16px;height:16px;border:1px solid rgba(138,133,125,.55);font-family:var(--sans);font-size:9.5px;font-variant-numeric:tabular-nums;line-height:1;padding-top:1px;text-align:center;color:#8A857D;flex-shrink:0}
-.znd-tx-rank{font-family:var(--sans);font-size:10.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#8A857D}
-.znd-tx-ibtn{background:transparent;border:0;border-bottom:1px solid rgba(138,133,125,.55);padding:2px 0 1px;color:#8A857D;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1;cursor:pointer;transition:color .2s ease,border-color .2s ease;flex-shrink:0}
+.znd-tx-rank{font-family:var(--sans);font-size:12px;line-height:1;letter-spacing:0;text-transform:none;color:#8A857D}
+.znd-tx-ibtn{background:transparent;border:0;border-bottom:1px solid rgba(138,133,125,.55);padding:2px 0 1px;color:#8A857D;font-family:var(--sans);font-size:12px;letter-spacing:0;text-transform:none;line-height:1;cursor:pointer;transition:color .2s ease,border-color .2s ease;flex-shrink:0}
 .znd-tx-ibtn:hover{color:#F3F1EC;border-bottom-color:#F3F1EC}
 .znd-tx-itip{font-family:var(--sans);font-size:11.5px;line-height:1.4;color:#8A857D;opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transform:translateX(-4px);transition:opacity .32s ease,transform .32s ease,max-width .38s ease;pointer-events:none}
 .znd-tx-itip.is-open{opacity:1;max-width:460px;transform:translateX(0);pointer-events:auto}
@@ -1539,7 +1539,7 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-card-t{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:17.5px;font-weight:500;letter-spacing:.01em;color:var(--gold-mute,#C8AF70);margin:0}
 .znd-tx-card-d{font-family:var(--sans);font-size:11.5px;color:var(--gold-mute,#C8AF70);opacity:.88}
 .znd-tx-sec{margin-bottom:16px}
-.znd-tx-lbl{font-family:var(--sans);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#8A857D;margin-bottom:6px}
+.znd-tx-lbl{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:#8A857D;margin-bottom:6px}
 .znd-tx-p{font-family:var(--sans);font-size:13.5px;line-height:1.78;color:#F3F1EC;margin:0}
 .znd-tx-auth{margin-bottom:16px;padding-left:14px;border-left:1px solid rgba(138,133,125,.38)}
 .znd-tx-q{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:13.5px;line-height:1.65;color:#F3F1EC;margin:0 0 6px}.znd-tx-qnote{font-family:var(--sans);font-size:12.5px;line-height:1.68;color:#8A857D;margin:0}
@@ -1579,7 +1579,114 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-mpts{font-family:var(--sans);font-size:13px;color:#F3F1EC;font-variant-numeric:tabular-nums;flex-shrink:0}
 .znd-tx-mdesc{font-family:var(--sans);font-size:11.5px;line-height:1.55;color:#8A857D;margin:0}
 .znd-tx-mtot{padding-top:16px;margin-top:4px;font-family:var(--sans);font-size:13.5px;font-variant-numeric:tabular-nums;color:#F3F1EC;line-height:1.45;text-align:center}
-.znd-tx-mwheel{margin:0 auto 14px;text-align:center}.znd-tx-mwheel-svg{width:190px;max-width:100%;margin:0 auto;filter:invert(1) hue-rotate(180deg)}.znd-tx-mwheel-svg svg{display:block;width:100%;height:auto}.znd-tx-mfocus{font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:#8A857D;margin-top:8px}.znd-tx-mfocus b{color:#8A857D;font-weight:400}
+.znd-tx-mwheel{margin:0 auto 14px;text-align:center}.znd-tx-mwheel-svg{width:240px;max-width:100%;margin:0 auto;filter:invert(1) hue-rotate(180deg)}.znd-tx-mwheel-svg svg{display:block;width:100%;height:auto}.znd-tx-mfocus{font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:#8A857D;margin-top:8px}.znd-tx-mfocus b{color:#8A857D;font-weight:400}
+
+
+/* Center PERSONAL DETAILS & ASTROLOGICAL DETAILS cards */
+.tx-info .tx-box,.tx-info .tx-box-h,.tx-info .tx-h,.tx-info h4{text-align:center}
+.tx-info .tx-row{justify-content:center;text-align:center}
+.tx-info .tx-item{align-items:center;text-align:center}
+.tx-info .tx-v{justify-content:center}
+
+
+/* === ZENDIAC Transit Global Typography System (Scheme 1: Strictly 2 Fonts: var(--serif) Cormorant Garamond + var(--sans) Inter) === */
+/* Font 1: var(--serif) exclusively for major headings */
+#natal-transit .module-head h2,
+#natal-transit .tx-chart-title,
+#natal-transit .znd-tx-head h3,
+#natal-transit .znd-tx-all-head h3,
+#natal-transit .znd-tx-card-t,
+#natal-transit .znd-tx-rname {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+}
+#natal-transit .module-head h2 { font-size: 30px !important; font-weight: 300 !important; }
+#natal-transit .znd-tx-head h3 { font-size: 27px !important; font-weight: 300 !important; }
+#natal-transit .znd-tx-all-head h3 { font-size: 22px !important; font-weight: 300 !important; }
+#natal-transit .znd-tx-card-t { font-size: 21px !important; }
+#natal-transit .znd-tx-rname { font-size: 18px !important; }
+
+/* Font 2: var(--sans) exclusively for all body, details values, quotes, stones, buttons, and score modal */
+#natal-transit .module-head .module-sub,
+#natal-transit .tx-info .tx-v,
+#natal-transit .tx-info .tx-k,
+#natal-transit .znd-tx-lbl,
+#natal-transit .znd-tx-p,
+#natal-transit .znd-tx-q,
+#natal-transit .znd-tx-qnote,
+#natal-transit .znd-tx-shead,
+#natal-transit .znd-tx-swhy,
+#natal-transit .znd-tx-slink,
+#natal-transit .znd-tx-rank,
+#natal-transit .znd-tx-ibtn,
+#natal-transit .znd-tx-card-d,
+#natal-transit .znd-tx-rmeta,
+.znd-tx-mbox,
+.znd-tx-mbox .znd-tx-card-t,
+.znd-tx-mbox .znd-tx-mname,
+.znd-tx-mbox .znd-tx-mpts,
+.znd-tx-mbox .znd-tx-mdesc,
+.znd-tx-mbox .znd-tx-mtot,
+.znd-tx-mbox .znd-tx-mfocus {
+  font-family: var(--sans) !important;
+}
+#natal-transit .tx-info .tx-v { font-size: 14px !important; font-weight: 400 !important; }
+#natal-transit .znd-tx-shead { font-size: 13.5px !important; font-weight: 500 !important; }
+
+
+/* === ZENDIAC Basic & Reading Global Typography Alignment (Same Strict 2-Font System: Cormorant Garamond Headings + Inter Body/UI) === */
+/* Major headings -> var(--serif) */
+#natal-basic .module-head h2.znd-entry-lead,
+#reading h2,
+#reading .nav-title,
+#reading .panel-num,
+#reading .panel-title,
+#reading .ms-title,
+#reading .znd-title,
+.znd-studio-note-title {
+  font-family: var(--serif) !important;
+}
+
+/* All subheadings, descriptions, body copy, accordion headers, and product card text -> var(--sans) */
+#reading .lead,
+#reading .nav-desc,
+#reading .nav-group-sub,
+#reading .ipart-p,
+#reading .ms-p,
+#reading .d-p,
+#reading .d-h,
+#reading .acc-h,
+#reading .acc-teaser,
+#reading .bal-p,
+#reading .ck-row,
+#reading .big3-note,
+#reading .chart-tap,
+#reading .chart-note,
+#reading .time-note p,
+#reading .znd-card-title,
+#reading .znd-card-sub,
+#reading .znd-card-desc,
+#reading .znd-card-quote,
+#reading .znd-trust,
+.res-intro,
+.tr-note,
+.foot {
+  font-family: var(--sans) !important;
+  font-style: normal !important;
+}
+#reading .d-p,
+#reading .ms-p,
+#reading .ipart-p,
+#reading .bal-p {
+  font-size: 14px !important;
+  line-height: 1.78 !important;
+}
+#reading .lead,
+#reading .nav-desc {
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
 
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
@@ -5422,6 +5529,7 @@ function zndTxOpenScoreModal(idx){
     // Best-effort highlight of matching planet glyphs inside API SVG text nodes
     const slot = document.getElementById("znd-tx-mwheel-slot");
     if(slot){
+      if(typeof txNormalizeWheel === "function") txNormalizeWheel(slot);
       const targets = [gMap[trans], gMap[natal], trans.slice(0,2), natal.slice(0,2)].filter(Boolean);
       slot.querySelectorAll("text, tspan").forEach(el => {
         const txt = (el.textContent || "").trim();
