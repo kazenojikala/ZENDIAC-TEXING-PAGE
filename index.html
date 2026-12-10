@@ -1688,6 +1688,20 @@ body.is-subscribed #R-email{display:none !important}
   line-height: 1.65 !important;
 }
 
+
+.znd-tx-mwheel-svg{cursor:zoom-in;transition:opacity .2s ease}
+.znd-tx-mwheel-svg:hover{opacity:.9}
+.znd-tx-mtap{font-family:var(--sans);font-size:10.5px;color:#8A857D;margin-top:6px;opacity:.75}
+.znd-tx-mtags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.znd-tx-mtag{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(138,133,125,.28);background:#141413;padding:4px 9px;font-family:var(--sans);font-size:11px;color:#F3F1EC;line-height:1.2}
+.znd-tx-mtag span{color:#8A857D}
+.znd-tx-msym{display:inline-block;width:18px;text-align:center;color:#8A857D;margin-right:4px}
+.znd-tx-zoombd{position:fixed;inset:0;z-index:1100;background:rgba(4,4,4,.92);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;cursor:zoom-out}
+.znd-tx-zoombd.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.znd-tx-zoombox{width:min(90vw,640px);max-height:84vh;filter:invert(1) hue-rotate(180deg)}
+.znd-tx-zoombox svg{display:block;width:100%;height:auto;max-height:84vh}
+.znd-tx-zoomcap{font-family:var(--sans);font-size:12px;color:#8A857D;margin-top:14px;text-align:center}
+
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
      Used only in LIVE mode to derive DivineAPI's tzone from Photon's coordinates.
@@ -5498,10 +5512,16 @@ function zndTxOpenScoreModal(idx){
   if(wData){
     rawSvg = (wData.natal && wData.natal.svg) || wData.svg || wData.chart_svg || (wData.transit && wData.transit.svg) || "";
   }
+  const degShort = ({Conjunction:"0°",Sextile:"60°",Square:"90°",Trine:"120°",Opposition:"180°"})[asp] || "";
   const wheelHtml = rawSvg ? `
     <div class="znd-tx-mwheel">
-      <div class="znd-tx-mwheel-svg" id="znd-tx-mwheel-slot">${rawSvg}</div>
-      <div class="znd-tx-mfocus">Focus in wheel: <b>${esc(gMap[trans]||"")} ${esc(trans)}</b> &middot; <b>${esc(asp)}</b> &middot; <b>${esc(gMap[natal]||"")} ${esc(natal)}</b></div>
+      <div class="znd-tx-mwheel-svg" id="znd-tx-mwheel-slot" title="Tap to enlarge" onclick="zndTxZoomWheel()">${rawSvg}</div>
+      <div class="znd-tx-mtap">Tap chart to enlarge</div>
+      <div class="znd-tx-mtags">
+        <span class="znd-tx-mtag">${esc(gMap[natal]||"")} Natal ${esc(natal)} <span>+${b.nScore}%</span></span>
+        <span class="znd-tx-mtag">${esc(gMap[trans]||"")} Transit ${esc(trans)} <span>+${b.pScore}%</span></span>
+        <span class="znd-tx-mtag">${esc(degShort)} ${esc(asp)} <span>+${b.aScore}%</span></span>
+      </div>
     </div>
   ` : "";
 
@@ -5513,15 +5533,15 @@ function zndTxOpenScoreModal(idx){
       </div>
       ${wheelHtml}
       <div class="znd-tx-mrow">
-        <div class="znd-tx-mrow-top"><span class="znd-tx-mname">${esc(b.nLabel)}</span><span class="znd-tx-mpts">+${b.nScore}% <span style="color:#8A857D">/ 40%</span></span></div>
+        <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(gMap[natal]||"")}</span>${esc(b.nLabel)}</span><span class="znd-tx-mpts">+${b.nScore}% <span style="color:#8A857D">/ 40%</span></span></div>
         <p class="znd-tx-mdesc">${esc(b.nNote)}</p>
       </div>
       <div class="znd-tx-mrow">
-        <div class="znd-tx-mrow-top"><span class="znd-tx-mname">${esc(b.pLabel)}</span><span class="znd-tx-mpts">+${b.pScore}% <span style="color:#8A857D">/ 35%</span></span></div>
+        <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(gMap[trans]||"")}</span>${esc(b.pLabel)}</span><span class="znd-tx-mpts">+${b.pScore}% <span style="color:#8A857D">/ 35%</span></span></div>
         <p class="znd-tx-mdesc">${esc(b.pNote)}</p>
       </div>
       <div class="znd-tx-mrow">
-        <div class="znd-tx-mrow-top"><span class="znd-tx-mname">${esc(b.aLabel)}</span><span class="znd-tx-mpts">+${b.aScore}% <span style="color:#8A857D">/ 25%</span></span></div>
+        <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(degShort||"∠")}</span>${esc(b.aLabel)}</span><span class="znd-tx-mpts">+${b.aScore}% <span style="color:#8A857D">/ 25%</span></span></div>
         <p class="znd-tx-mdesc">${esc(b.aNote)}</p>
       </div>
       <div class="znd-tx-mtot">
@@ -5562,6 +5582,23 @@ function zndTxOpenScoreModal(idx){
 function zndTxCloseScoreModal(){
   const bd = document.getElementById("znd-tx-mbd");
   if(bd) bd.classList.remove("is-open");
+}
+
+function zndTxZoomWheel(){
+  const slot = document.getElementById("znd-tx-mwheel-slot");
+  if(!slot) return;
+  let zb = document.getElementById("znd-tx-zoombd");
+  if(!zb){
+    zb = document.createElement("div");
+    zb.id = "znd-tx-zoombd";
+    zb.className = "znd-tx-zoombd";
+    zb.onclick = function(){ zb.classList.remove("is-open"); };
+    zb.innerHTML = '<div class="znd-tx-zoombox" id="znd-tx-zoombox"></div><div class="znd-tx-zoomcap">Tap anywhere to close</div>';
+    document.body.appendChild(zb);
+  }
+  const box = document.getElementById("znd-tx-zoombox");
+  if(box) box.innerHTML = slot.innerHTML;
+  requestAnimationFrame(() => zb.classList.add("is-open"));
 }
 
 renderTransits = function(list, when, opts){
