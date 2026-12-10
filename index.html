@@ -1487,7 +1487,9 @@ body.is-subscribed #R-email{display:none !important}
 .znd-studio-note-inner{max-width:460px;margin:0 auto;padding:26px 28px 24px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.018)}
 .znd-studio-note-title{font-family:var(--serif,Georgia,"Times New Roman",serif);font-size:18px;line-height:1.45;font-weight:400;letter-spacing:.01em;color:#F3F1EC;margin:0 0 16px}
 .znd-studio-note-input{width:100%;box-sizing:border-box;background:transparent;border:none;border-bottom:1px solid #4E4B46;border-radius:0;color:#F3F1EC;font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:14px;line-height:1.65;padding:8px 4px 6px;text-align:center;resize:none;outline:none;transition:border-color .25s ease}
-.znd-studio-note-input::placeholder{color:#A6A198;font-style:normal;opacity:1}
+.znd-studio-note-input{caret-color:#F3F1EC}
+.znd-studio-note-input::placeholder{color:#A6A198;font-style:normal;opacity:1;transition:opacity .28s ease}
+.znd-studio-note-input:hover::placeholder,.znd-studio-note-input:focus::placeholder{opacity:0}
 .znd-studio-note-input:focus{border-bottom-color:#F3F1EC}
 .znd-studio-note-msg{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:11.5px;color:#D4A5A5;min-height:16px;margin-top:6px}
 .znd-studio-note-actions{margin-top:12px}
@@ -1532,7 +1534,7 @@ body.is-subscribed #R-email{display:none !important}
       <div class="znd-entry-split">
         <div class="znd-entry-main">
           <div class="module-head">
-            <h2 class="znd-entry-lead">Generate your full natal chart and get your reading by email, free.</h2>
+            <h2 class="znd-entry-lead">Your Personal Birth Chart, Delivered by Email.</h2>
           </div>
           <div class="form-grid">
             <div class="field" id="bf-date"><label id="bl-date">Birth date</label>
