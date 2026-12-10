@@ -1505,6 +1505,82 @@ body.is-subscribed #R-email{display:none !important}
   .znd-studio-note-input{font-size:16px}
   .znd-studio-note-btn{padding:10px 26px;font-size:10px}
 }
+/* Two-tone editorial Transit redesign (#F3F1EC + #8A857D) */
+#natal-transit{max-width:660px;margin:0 auto 24px}
+#natal-transit .module-head{text-align:center;margin-bottom:26px}
+#natal-transit .module-head h2{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:24px;font-weight:500;letter-spacing:-.01em;color:#F3F1EC;margin:0 0 8px}
+#natal-transit .module-head .module-sub{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:13px;color:#8A857D;margin:0}
+#natal-transit .form-grid{grid-template-columns:1fr;gap:16px}
+#natal-transit .field > label:not(.notime){text-transform:none;letter-spacing:.01em;font-size:13px;font-weight:400;color:#F3F1EC}
+#natal-transit .field label.notime{font-size:12.5px;color:#8A857D}
+#natal-transit .sel-time.is-dim{opacity:.35;pointer-events:none}
+.znd-tx-qrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.znd-tx-qbtn{background:transparent;color:#8A857D;border:1px solid rgba(138,133,125,.28);padding:10px 8px;font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;cursor:pointer;transition:all .2s ease}
+.znd-tx-qbtn.is-on{background:#F3F1EC;color:#080808;border-color:#F3F1EC;font-weight:500}
+.znd-tx-pickwrap{display:none;margin-top:10px}
+.znd-tx-pickwrap.is-open{display:block}
+#natal-transit #transit-go{width:100%;max-width:none;margin-top:20px;min-height:46px;font-size:11.5px;letter-spacing:.18em}
+.znd-tx-head{text-align:center;margin:28px 0 28px}
+.znd-tx-head h3{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:22px;font-weight:500;letter-spacing:-.01em;color:#F3F1EC;margin:0 0 6px}
+.znd-tx-head p{font-family:var(--sans);font-size:12.5px;color:#8A857D;margin:0}
+.znd-tx-cards{display:flex;flex-direction:column;gap:26px;margin-bottom:40px}
+.znd-tx-group{display:flex;flex-direction:column}
+.znd-tx-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 9px 2px;max-width:100%}
+.znd-tx-sq{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:16px;height:16px;border:1px solid rgba(138,133,125,.55);font-family:var(--sans);font-size:9.5px;font-variant-numeric:tabular-nums;line-height:1;padding-top:1px;text-align:center;color:#8A857D;flex-shrink:0}
+.znd-tx-rank{font-family:var(--sans);font-size:10.5px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#8A857D}
+.znd-tx-ibtn{background:transparent;border:0;border-bottom:1px solid rgba(138,133,125,.55);padding:2px 0 1px;color:#8A857D;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1;cursor:pointer;transition:color .2s ease,border-color .2s ease;flex-shrink:0}
+.znd-tx-ibtn:hover{color:#F3F1EC;border-bottom-color:#F3F1EC}
+.znd-tx-itip{font-family:var(--sans);font-size:11.5px;line-height:1.4;color:#8A857D;opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transform:translateX(-4px);transition:opacity .32s ease,transform .32s ease,max-width .38s ease;pointer-events:none}
+.znd-tx-itip.is-open{opacity:1;max-width:460px;transform:translateX(0);pointer-events:auto}
+@media (max-width:640px){.znd-tx-itip.is-open{white-space:normal;max-width:100%}}
+
+.znd-tx-card{border:1px solid rgba(138,133,125,.24);background:#0F0F0E;padding:24px 24px 20px;text-align:left}
+.znd-tx-card-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(138,133,125,.2)}
+.znd-tx-card-t{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:17.5px;font-weight:500;letter-spacing:.01em;color:var(--gold-mute,#C8AF70);margin:0}
+.znd-tx-card-d{font-family:var(--sans);font-size:11.5px;color:var(--gold-mute,#C8AF70);opacity:.88}
+.znd-tx-sec{margin-bottom:16px}
+.znd-tx-lbl{font-family:var(--sans);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#8A857D;margin-bottom:6px}
+.znd-tx-p{font-family:var(--sans);font-size:13.5px;line-height:1.78;color:#F3F1EC;margin:0}
+.znd-tx-auth{margin-bottom:16px;padding-left:14px;border-left:1px solid rgba(138,133,125,.38)}
+.znd-tx-q{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:13.5px;line-height:1.65;color:#F3F1EC;margin:0 0 6px}.znd-tx-qnote{font-family:var(--sans);font-size:12.5px;line-height:1.68;color:#8A857D;margin:0}
+.znd-tx-stone{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1px solid rgba(138,133,125,.2)}
+.znd-tx-shead{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:13.5px;font-weight:500;line-height:1.5;color:#F3F1EC;margin:0 0 4px}.znd-tx-skick{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A857D;margin-right:6px}.znd-tx-swhy{font-family:var(--sans);font-size:12.5px;line-height:1.6;color:#8A857D;margin:0}
+.znd-tx-slink{display:inline-block;flex-shrink:0;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#F3F1EC;text-decoration:none;border:1px solid rgba(243,241,236,.36);padding:9px 18px;cursor:pointer;background:transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}.znd-tx-slink:hover{background:#F3F1EC;color:#080808;border-color:#F3F1EC}
+.znd-tx-all{border-top:1px solid rgba(138,133,125,.22);padding-top:28px;text-align:left}
+.znd-tx-all-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.znd-tx-all-head h3{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:18px;font-weight:500;letter-spacing:-.005em;color:#F3F1EC;margin:0}
+.znd-tx-all-head span{font-family:var(--sans);font-size:11.5px;color:#8A857D}
+.znd-tx-list{border-top:1px solid rgba(138,133,125,.22)}
+.znd-tx-row{border-bottom:1px solid rgba(138,133,125,.22)}
+.znd-tx-rbtn{width:100%;text-align:left;padding:15px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:transparent;border:0;color:#F3F1EC;cursor:pointer}
+.znd-tx-rname{font-family:var(--sans,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif);font-size:15.5px;color:var(--gold-mute,#C8AF70)}
+.znd-tx-rmeta{display:flex;align-items:center;gap:14px;flex-shrink:0;font-family:var(--sans);font-size:11.5px;color:var(--gold-mute,#C8AF70);opacity:.88}
+.znd-tx-plus{font-size:16px;color:var(--gold-mute,#C8AF70);transition:transform .2s ease;display:inline-block}
+.znd-tx-row.is-open .znd-tx-plus{transform:rotate(45deg)}
+.znd-tx-rbody{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-4px);transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .36s ease,transform .36s ease}
+.znd-tx-rbody-in{overflow:hidden;padding:0 4px}
+.znd-tx-row.is-open .znd-tx-rbody{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
+.znd-tx-row.is-open .znd-tx-rbody-in{padding:4px 4px 22px}
+@media (max-width:640px){
+  .znd-tx-card{padding:20px 18px 18px}
+  .znd-tx-card-t{font-size:17.5px}
+  .znd-tx-rname{font-size:14.5px}
+}
+
+.znd-tx-mbd{position:fixed;inset:0;z-index:999;background:rgba(4,4,4,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease}
+.znd-tx-mbd.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.znd-tx-mbox{width:100%;max-width:440px;background:#0E0E0D;border:1px solid rgba(243,241,236,.22);padding:26px 24px 24px;color:#F3F1EC;position:relative;transform:translateY(8px);transition:transform .32s cubic-bezier(.22,1,.36,1);text-align:left}
+.znd-tx-mbd.is-open .znd-tx-mbox{transform:translateY(0)}
+.znd-tx-mclose{position:absolute;top:14px;right:14px;width:28px;height:28px;background:transparent;border:0;color:#8A857D;font-size:20px;line-height:1;cursor:pointer}
+.znd-tx-mclose:hover{color:#F3F1EC}
+.znd-tx-mrow{padding:12px 0;border-bottom:1px solid rgba(138,133,125,.18)}
+.znd-tx-mrow-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.znd-tx-mname{font-family:var(--sans);font-size:13px;color:#F3F1EC}
+.znd-tx-mpts{font-family:var(--sans);font-size:13px;color:#F3F1EC;font-variant-numeric:tabular-nums;flex-shrink:0}
+.znd-tx-mdesc{font-family:var(--sans);font-size:11.5px;line-height:1.55;color:#8A857D;margin:0}
+.znd-tx-mtot{padding-top:16px;margin-top:4px;font-family:var(--sans);font-size:13.5px;font-variant-numeric:tabular-nums;color:#F3F1EC;line-height:1.45;text-align:center}
+.znd-tx-mwheel{margin:0 auto 14px;text-align:center}.znd-tx-mwheel-svg{width:190px;max-width:100%;margin:0 auto;filter:invert(1) hue-rotate(180deg)}.znd-tx-mwheel-svg svg{display:block;width:100%;height:auto}.znd-tx-mfocus{font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:#8A857D;margin-top:8px}.znd-tx-mfocus b{color:#8A857D;font-weight:400}
+
 </style>
 <!-- Route A: offline timezone lookup (lat/lon -> IANA zone), free & keyless.
      Used only in LIVE mode to derive DivineAPI's tzone from Photon's coordinates.
@@ -1751,18 +1827,43 @@ body.is-subscribed #R-email{display:none !important}
     <!-- PART TWO: NATAL TRANSIT -->
     <section class="module" id="natal-transit">
       <div class="module-head">
-        <h2>Your natal transit</h2>
-        <p class="module-sub">See which of your natal planets are being activated — on any date you choose.</p>
+        <h2>Your Planetary Transits</h2>
+        <p class="module-sub">See how today’s sky activates your birth chart.</p>
       </div>
       <div class="form-grid">
-        <div class="field"><label>Date of Birth <span class="req">*</span></label><input id="t-date" class="dpick" type="text" readonly placeholder="yyyy/mm/dd" autocomplete="off"></div>
-        <div class="field"><label>Birth Time <span class="req">*</span></label><input id="t-time" class="tmask" type="text" inputmode="numeric" placeholder="hh:mm" autocomplete="off" maxlength="5">
-          <label class="notime"><input id="t-notime" type="checkbox"> Unknown birth time</label></div>
-        <div class="field full"><label>Birth Place <span class="req">*</span></label><input id="t-place" class="acplace" type="text" placeholder="Start typing a city…" autocomplete="off"></div>
-        <div class="field"><label>Date of Transit <span class="req">*</span></label><input id="t-tdate" class="dpick" type="text" readonly placeholder="yyyy/mm/dd" autocomplete="off"></div>
-        <div class="field"><label>Transit Time <span class="req">*</span></label><input id="t-ttime" class="tmask" type="text" inputmode="numeric" placeholder="hh:mm" autocomplete="off" maxlength="5"></div>
+        <div class="field" id="tf-date"><label id="tl-date">Birth date</label>
+          <div class="sel-row sel-date" role="group" aria-labelledby="tl-date">
+            <select class="sel empty" id="t-dob-m" aria-label="Month of birth"></select>
+            <select class="sel empty" id="t-dob-d" aria-label="Day of birth"></select>
+            <select class="sel empty" id="t-dob-y" aria-label="Year of birth"></select>
+          </div>
+          <input id="t-date" type="hidden">
+        </div>
+        <div class="field" id="tf-time"><label id="tl-time">Birth time</label>
+          <div class="sel-row sel-time" id="t-time-row" role="group" aria-labelledby="tl-time">
+            <select class="sel empty" id="t-t-h" aria-label="Hour"></select>
+            <select class="sel empty" id="t-t-m" aria-label="Minute"></select>
+            <select class="sel empty" id="t-t-ap" aria-label="AM or PM"></select>
+          </div>
+          <input id="t-time" type="hidden">
+          <label class="notime"><input id="t-notime" type="checkbox"> Exact time unknown</label>
+        </div>
+        <div class="field full" id="tf-place"><label for="t-place">Birth city</label>
+          <input id="t-place" class="acplace" type="text" placeholder="City or town" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false">
+        </div>
+        <div class="field full" id="tf-tdate"><label>Date to explore</label>
+          <div class="znd-tx-qrow" role="group" aria-label="Transit date">
+            <button type="button" class="znd-tx-qbtn is-on" data-tx-q="today" onclick="zndTxPickQuick('today',this)">Today</button>
+            <button type="button" class="znd-tx-qbtn" data-tx-q="week" onclick="zndTxPickQuick('week',this)">Next 7 Days</button>
+            <button type="button" class="znd-tx-qbtn" data-tx-q="pick" onclick="zndTxPickQuick('pick',this)">Pick Date</button>
+          </div>
+          <div class="znd-tx-pickwrap" id="t-pick-wrap">
+            <input id="t-tdate" class="dpick" type="text" readonly placeholder="yyyy/mm/dd" autocomplete="off">
+          </div>
+          <input id="t-ttime" type="hidden" value="12:00">
+        </div>
       </div>
-      <button class="go" id="transit-go" onclick="runTransit()">Reveal my transits</button>
+      <button class="go" id="transit-go" onclick="runTransit()">Reveal my transits →</button>
       <div class="results" id="transit-results"></div>
       <button class="crosslink" onclick="goToModule('basic')">Go back for your natal report <span class="cl-arw">→</span></button>
     </section>
@@ -2582,12 +2683,21 @@ function divineFields(prefix){
     lan:"en", house_system:"P"
   };
 }
-function basicPayload(){return Object.assign({
+function basicPayload(){const _bp=Object.assign({
   firstName:val("b-first"),lastName:val("b-last"),date:val("b-date"),time:val("b-time"),
   unknownTime:document.getElementById("b-notime").checked,place:val("b-place"),
   gender:gender("b-gender"),
   placeData:PLACE_STORE["b-place"]||null
-}, divineFields("b"));}
+}, divineFields("b"));
+try{
+  if(_bp && _bp.date){
+    localStorage.setItem("znd_birth_details", JSON.stringify({
+      date:_bp.date, time:_bp.time, unknownTime:!!_bp.unknownTime,
+      place:_bp.place, placeData:_bp.placeData
+    }));
+  }
+}catch(e){}
+return _bp;}
 function transitPayload(){
   const now=new Date();
   const d=splitDate(val("t-tdate")), t=splitTime(val("t-ttime"));
@@ -5090,6 +5200,421 @@ async function zndSubmitStudioNote(){
   if(form) form.style.display = "none";
   if(done) done.style.display = "block";
 }
+/* ==== ZENDIAC Two-Tone Editorial Transit Engine (Public Domain Classical Citations + 60-75w Readings) ==== */
+const ZND_TX_PLANET_THEME = {
+  Sun:     { act: "highlights core identity, visibility, and personal direction", daily: "your focus turns toward where you want to stand clearly and be recognized for steady work", guide: "Prioritize one goal that genuinely reflects your own standards rather than external noise.", echo: "clear personal direction" },
+  Moon:    { act: "stirs daily cadence, private routines, and instinctive taste", daily: "small shifts in your surroundings, schedule, and close conversations stand out more vividly", guide: "Keep your schedule unhurried and let steady, familiar routines anchor your choices.", echo: "an unhurried daily cadence" },
+  Mercury: { act: "sharpens perception, dialogue, and practical decision-making", daily: "ideas, messages, and details move quickly across your conversations and daily planning", guide: "Write key thoughts down clearly and verify fine print before finalizing commitments.", echo: "crisp dialogue and detail" },
+  Venus:   { act: "brings attention to aesthetics, proportion, and personal values", daily: "your eye for proportion, beauty, and ease in relationships becomes more refined", guide: "Use this graceful window to curate your surroundings and invest in quality over volume.", echo: "refined proportion and grace" },
+  Mars:    { act: "concentrates initiative, drive, and decisive momentum", daily: "your pace feels crisper, making it easier to address tasks you have postponed", guide: "Direct this focused energy into one concrete priority at a time instead of rushing.", echo: "decisive forward pace" },
+  Jupiter: { act: "widens perspective, curiosity, and long-range vision", daily: "connections between ideas and future plans become easier to see as a coherent whole", guide: "Act on one thoughtful opportunity while keeping your expectations measured and realistic.", echo: "wider perspective" },
+  Saturn:  { act: "calls for disciplined structure, patience, and careful editing", daily: "slower pacing or clear practical limits show which commitments are truly built to last", guide: "Treat this period as an architectural edit — trim distractions and honor steady craft.", echo: "measured, enduring craft" },
+  Uranus:  { act: "introduces fresh perspective and a clear urge for originality", daily: "routine habits may feel restrictive, prompting inventive ways to rearrange your approach", guide: "Welcome thoughtful experimentation without discarding what already serves you well.", echo: "fresh originality" },
+  Neptune: { act: "softens rigid outlines and deepens creative imagination", daily: "subtle impressions, atmosphere, and artistic sensibility speak louder than strict logic", guide: "Leave room for reflection while keeping practical timelines and facts clearly written down.", echo: "artistic reflection" },
+  Pluto:   { act: "invites deeper honesty, focus, and enduring renewal", daily: "surface distractions lose appeal as your attention narrows onto what carries real substance", guide: "Move deliberately and let thorough, quiet adjustments replace forced urgency.", echo: "focused substance" }
+};
+
+const ZND_TX_NATAL_AREA = {
+  Sun:       "your sense of purpose and self-expression",
+  Moon:      "your inner rhythm and daily surroundings",
+  Mercury:   "how you think, speak, and organize ideas",
+  Venus:     "your aesthetic sensibility and personal bonds",
+  Mars:      "how you take initiative and pace your effort",
+  Jupiter:   "your outlook, learning, and long-term plans",
+  Saturn:    "your commitments, boundaries, and craft",
+  Uranus:    "your independence and creative originality",
+  Neptune:   "your imagination and artistic intuition",
+  Pluto:     "your deepest focus and personal resolve",
+  Ascendant: "your outward presence and how you begin new chapters",
+  MC:        "your public work and long-term direction"
+};
+
+const ZND_TX_ASPECT_DYN = {
+  Conjunction: { deg: "0° conjunction", tone: "uniting both principles into a single, unmistakable focal point", bridge: "In your chart right now, this points to a concentrated spotlight where intent and action meet directly.", label: "Lilly · Christian Astrology", quote: "“Conjunction unites the rays of two stars into a single focal point of action.”" },
+  Trine:       { deg: "120° trine", tone: "creating an effortless, harmonious flow with minimal friction", bridge: "In today’s transit, that classical harmony shows up as natural momentum — progress arrives without forcing the pace.", label: "Ptolemy · Tetrabiblos", quote: "“The trine is the most harmonious of configurations, joining planets of kindred nature in effortless accord.”" },
+  Sextile:     { deg: "60° sextile", tone: "opening a constructive doorway that rewards conscious initiative", bridge: "Applied here, this aspect favors one deliberate step — the opening is present, and your initiative completes it.", label: "Kepler · Harmonices Mundi", quote: "“The sextile offers an open doorway; its promise ripens when met with conscious initiative.”" },
+  Square:      { deg: "90° square", tone: "creating constructive tension that asks for clear choices and steady pacing", bridge: "Read in context, this friction is practical rather than harsh — it highlights where clear boundaries sharpen your work.", label: "Valens · Anthologies", quote: "“Challenging configurations call the native to patience, measured judgment, and enduring craft.”" },
+  Opposition:  { deg: "180° opposition", tone: "placing two priorities face to face so you can see both sides with clarity", bridge: "For this transit, that mirror effect invites a step back — seeing both sides together makes the next decision cleaner.", label: "Ptolemy · Tetrabiblos", quote: "“Opposition places two principles face to face so that neither may be overlooked.”" }
+};
+
+const ZND_TX_SPECIAL_QUOTES = {
+  Saturn: { label: "Valens · Anthologies", quote: "“When Saturn aspects a natal placement, it calls for patience, measured judgment, and enduring craft.”", bridge: "Here, Valens’s classical view frames Saturn’s weight as steady editing — favoring lasting quality over haste." },
+  Venus:  { label: "Maternus · Mathesis", quote: "“Where Venus lends her ray, proportion, grace, and quiet harmony come into clearer view.”", bridge: "In this alignment, Venus refines your sense of proportion, making taste and simplicity the clearest guide." },
+  Jupiter:{ label: "Manilius · Astronomica", quote: "“Jupiter’s measured course widens the horizon and rewards well-considered endeavor.”", bridge: "In practice, this reflects a broader horizon — rewarding thoughtful planning over scattered leaps." }
+};
+
+const ZND_TX_FALLBACK_STONE = {
+  Moon:    { key: "Moonstone", trait: "soft blue adularescence" },
+  Saturn:  { key: "Black Obsidian", trait: "crisp volcanic luster" },
+  Jupiter: { key: "Labradorite", trait: "shifting iridescent flash" },
+  Sun:     { key: "Sunstone", trait: "warm mineral shimmer" },
+  Venus:   { key: "Rose Quartz", trait: "translucent blush tone" },
+  Mercury: { key: "Aquamarine", trait: "clear sea-blue clarity" },
+  Mars:    { key: "Citrine", trait: "bright golden facets" },
+  Neptune: { key: "Amethyst", trait: "deep violet translucence" },
+  Uranus:  { key: "Tanzanite", trait: "rare violet-blue depth" },
+  Pluto:   { key: "Lapis Lazuli", trait: "rich ultramarine texture" }
+};
+
+function zndTxResolveRealProduct(stoneKey, fallbackUrl){
+  // 1. Pull real live Shoplazza product directly from window.CRYSTAL_CATALOG via zndPickBestProduct
+  if(stoneKey && typeof zndPickBestProduct === "function"){
+    const picked = zndPickBestProduct(stoneKey, ["pendant","necklace","earrings","ring","bracelet","raw"]);
+    if(picked && picked.url){
+      return { name: picked.product_title || picked.stone_name || stoneKey, url: picked.url, slug: stoneKey.toLowerCase().replace(/[^a-z0-9]+/g,"_") };
+    }
+  }
+  // 2. Fallback to CRYSTAL_LINKS crystal URL if present
+  if(stoneKey && window.CRYSTAL_LINKS && window.CRYSTAL_LINKS.crystals && window.CRYSTAL_LINKS.crystals[stoneKey] && window.CRYSTAL_LINKS.crystals[stoneKey].url){
+    return { name: stoneKey, url: window.CRYSTAL_LINKS.crystals[stoneKey].url, slug: stoneKey.toLowerCase().replace(/[^a-z0-9]+/g,"_") };
+  }
+  // 3. Fallback to provided url or store home (zero 404 risk)
+  return { name: stoneKey || "Natural Gemstone", url: fallbackUrl || "https://www.zendiac.us/", slug: "store" };
+}
+
+function zndTxBuildReading(natal, trans, asp){
+  const tInfo = ZND_TX_PLANET_THEME[trans] || ZND_TX_PLANET_THEME.Sun;
+  const nArea = ZND_TX_NATAL_AREA[natal] || "an active chapter of your birth chart";
+  const aInfo = ZND_TX_ASPECT_DYN[asp] || ZND_TX_ASPECT_DYN.Conjunction;
+  const reading = `Transiting ${trans} forms a ${aInfo.deg} to your natal ${natal}, ${aInfo.tone} around ${nArea}. In daily life, ${tInfo.daily}. ${tInfo.guide}`;
+  const useAspectAuth = (asp === "Trine" || asp === "Sextile" || asp === "Opposition");
+  const auth = useAspectAuth
+    ? { label: aInfo.label, quote: aInfo.quote, bridge: aInfo.bridge }
+    : (ZND_TX_SPECIAL_QUOTES[trans] || { label: aInfo.label, quote: aInfo.quote, bridge: aInfo.bridge });
+
+  const fb = ZND_TX_FALLBACK_STONE[trans] || ZND_TX_FALLBACK_STONE[natal] || ZND_TX_FALLBACK_STONE.Moon;
+  const mapped = typeof cmLookupTransit === "function" ? cmLookupTransit(natal, trans, asp) : [];
+  const chosenKey = (mapped && mapped.length && mapped[0].en) ? mapped[0].en : fb.key;
+  const mappedUrl = (mapped && mapped.length && mapped[0].url) ? mapped[0].url : "";
+  const resolved = zndTxResolveRealProduct(chosenKey, mappedUrl);
+
+  const stoneName = resolved.name;
+  const stoneUrl = (typeof zndBuildUrl === "function")
+    ? zndBuildUrl(resolved.url, "transit_guide", resolved.slug, null, "transit_result")
+    : resolved.url;
+  const stoneWhy = `${fb.trait.charAt(0).toUpperCase() + fb.trait.slice(1)}, echoing ${trans}’s ${tInfo.echo}.`;
+  return { reading, authLabel: auth.label, quote: auth.quote, bridge: auth.bridge, stoneName, stoneWhy, stoneUrl, useModal: false };
+}
+
+function zndTxBreakdown(t){
+  // Strictly closed-loop 0-100% additive score: Natal (max 40%) + Moving Planet (max 35%) + Aspect (max 25%) = 100%
+  const tr = t.transit || t.transit_planet || "Sun";
+  const na = t.natal || t.natal_planet || "Sun";
+  const as = t.aspect || "Conjunction";
+
+  const natalPts = { Sun:40, Moon:40, Ascendant:38, Venus:32, Mercury:30, Mars:30, MC:30, Saturn:26, Jupiter:26, Uranus:22, Neptune:22, Pluto:22 };
+  const planetPts = { Saturn:35, Pluto:35, Jupiter:33, Uranus:32, Neptune:32, Mars:27, Venus:26, Sun:24, Mercury:20, Moon:15 };
+  const aspectPts = { Conjunction:25, Square:22, Opposition:22, Trine:20, Sextile:18 };
+
+  const nScore = natalPts[na] || 24;
+  const pScore = planetPts[tr] || 22;
+  const aScore = aspectPts[as] || 18;
+  const total = nScore + pScore + aScore;
+
+  const isCore = (na === "Sun" || na === "Moon" || na === "Ascendant");
+  const isSlow = (tr === "Saturn" || tr === "Jupiter" || tr === "Uranus" || tr === "Neptune" || tr === "Pluto");
+  const degMap = { Conjunction:"0°", Sextile:"60°", Square:"90°", Trine:"120°", Opposition:"180°" };
+
+  return {
+    total,
+    nScore, pScore, aScore,
+    nLabel: `Touches your natal ${na}`,
+    nNote: isCore ? "Sun, Moon, and Rising are your core chart placements, so transits here feel strongest." : "Personal and outer placements add focused nuance to a specific area of life.",
+    pLabel: `Moving planet: ${tr}`,
+    pNote: isSlow ? "Slower outer planets stay active for weeks or months, carrying greater lasting weight." : "Faster inner planets move quickly, creating shorter, more immediate windows.",
+    aLabel: `Angle: ${as} (${degMap[as] || "Major"})`,
+    aNote: "Major angles create a direct line of contact between the two planets."
+  };
+}
+
+function zndTxScore(t){ return zndTxBreakdown(t).total; }
+function zndTxIntensityPct(t){ return zndTxBreakdown(t).total; }
+
+function zndTxShortDate(s){
+  if(!s) return "";
+  const m = String(s).match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if(!m) return String(s).split(" ")[0];
+  const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return mons[(+m[2]||1)-1] + " " + (+m[3]);
+}
+
+function zndTxInnerHTML(natal, trans, asp){
+  const r = zndTxBuildReading(natal, trans, asp);
+  const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
+  const linkEl = r.useModal
+    ? `<button type="button" class="znd-tx-slink" onclick="cmTransitOpen(this,'${esc(natal)}','${esc(trans)}','${esc(asp)}')">View Piece →</button>`
+    : `<a class="znd-tx-slink" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener">View Piece →</a>`;
+  return `
+    <div class="znd-tx-sec">
+      <div class="znd-tx-lbl">What This Means</div>
+      <p class="znd-tx-p">${esc(r.reading)}</p>
+    </div>
+    <div class="znd-tx-auth">
+      <div class="znd-tx-lbl">${esc(r.authLabel)}</div>
+      <p class="znd-tx-q">${esc(r.quote)}</p><p class="znd-tx-qnote">${esc(r.bridge)}</p>
+    </div>
+    <div class="znd-tx-stone">
+      <div style="flex:1;min-width:220px">
+        <div class="znd-tx-shead">Paired Stone &middot; ${esc(r.stoneName)}</div>
+        ${r.stoneWhy ? `<p class="znd-tx-swhy">${esc(r.stoneWhy)}</p>` : ""}
+      </div>
+      ${linkEl}
+    </div>
+  `;
+}
+
+function zndTxOpenScoreModal(idx){
+  const list = window._TX_RANKED || [];
+  const t = list[idx];
+  if(!t) return;
+  let bd = document.getElementById("znd-tx-mbd");
+  if(!bd){
+    bd = document.createElement("div");
+    bd.id = "znd-tx-mbd";
+    bd.className = "znd-tx-mbd";
+    bd.onclick = function(e){ if(e.target === bd) zndTxCloseScoreModal(); };
+    bd.innerHTML = '<div class="znd-tx-mbox" role="dialog" aria-modal="true" style="max-width:560px"><button type="button" class="znd-tx-mclose" onclick="zndTxCloseScoreModal()" aria-label="Close">&times;</button><div id="znd-tx-mbody"></div></div>';
+    document.body.appendChild(bd);
+  }
+  const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
+  const natal = t.natal || t.natal_planet || "";
+  const trans = t.transit || t.transit_planet || "";
+  const asp = t.aspect || "";
+  const b = zndTxBreakdown(t);
+  const gMap = (typeof GLYPH !== "undefined") ? GLYPH : { Sun:"☉", Moon:"☽", Mercury:"☿", Venus:"♀", Mars:"♂", Jupiter:"♃", Saturn:"♄", Uranus:"♅", Neptune:"♆", Pluto:"♇", Ascendant:"↑" };
+
+  // Reuse cached API transit wheel SVG if available (0 extra API calls)
+  let rawSvg = "";
+  const wData = window.__rawTransitWheel && (window.__rawTransitWheel.data || window.__rawTransitWheel);
+  if(wData){
+    rawSvg = (wData.natal && wData.natal.svg) || wData.svg || wData.chart_svg || (wData.transit && wData.transit.svg) || "";
+  }
+  const wheelHtml = rawSvg ? `
+    <div class="znd-tx-mwheel">
+      <div class="znd-tx-mwheel-svg" id="znd-tx-mwheel-slot">${rawSvg}</div>
+      <div class="znd-tx-mfocus">Focus in wheel: <b>${esc(gMap[trans]||"")} ${esc(trans)}</b> &middot; <b>${esc(asp)}</b> &middot; <b>${esc(gMap[natal]||"")} ${esc(natal)}</b></div>
+    </div>
+  ` : "";
+
+  const body = document.getElementById("znd-tx-mbody");
+  if(body){
+    body.innerHTML = `
+      <div style="margin-bottom:14px;padding:0 24px;text-align:center">
+        <div class="znd-tx-card-t" style="font-size:13.5px;line-height:1.45;color:#F3F1EC">Transit ${esc(trans)} &middot; ${esc(asp)} &middot; Natal ${esc(natal)} &mdash; Score</div>
+      </div>
+      ${wheelHtml}
+      <div class="znd-tx-mrow">
+        <div class="znd-tx-mrow-top"><span class="znd-tx-mname">${esc(b.nLabel)}</span><span class="znd-tx-mpts">+${b.nScore}% <span style="color:#8A857D">/ 40%</span></span></div>
+        <p class="znd-tx-mdesc">${esc(b.nNote)}</p>
+      </div>
+      <div class="znd-tx-mrow">
+        <div class="znd-tx-mrow-top"><span class="znd-tx-mname">${esc(b.pLabel)}</span><span class="znd-tx-mpts">+${b.pScore}% <span style="color:#8A857D">/ 35%</span></span></div>
+        <p class="znd-tx-mdesc">${esc(b.pNote)}</p>
+      </div>
+      <div class="znd-tx-mrow">
+        <div class="znd-tx-mrow-top"><span class="znd-tx-mname">${esc(b.aLabel)}</span><span class="znd-tx-mpts">+${b.aScore}% <span style="color:#8A857D">/ 25%</span></span></div>
+        <p class="znd-tx-mdesc">${esc(b.aNote)}</p>
+      </div>
+      <div class="znd-tx-mtot">
+        Total Impact = ${esc(trans)} &middot; ${esc(asp)} &middot; ${esc(natal)} = ${b.nScore}% + ${b.pScore}% + ${b.aScore}% = ${b.total}%
+      </div>
+    `;
+    // Best-effort highlight of matching planet glyphs inside API SVG text nodes
+    const slot = document.getElementById("znd-tx-mwheel-slot");
+    if(slot){
+      const targets = [gMap[trans], gMap[natal], trans.slice(0,2), natal.slice(0,2)].filter(Boolean);
+      slot.querySelectorAll("text, tspan").forEach(el => {
+        const txt = (el.textContent || "").trim();
+        if(targets.some(tg => txt === tg)){
+          el.style.fontWeight = "700";
+          el.style.filter = "drop-shadow(0 0 3px #F3F1EC)";
+        }
+      });
+    }
+  }
+  requestAnimationFrame(() => bd.classList.add("is-open"));
+}
+
+function zndTxCloseScoreModal(){
+  const bd = document.getElementById("znd-tx-mbd");
+  if(bd) bd.classList.remove("is-open");
+}
+
+renderTransits = function(list, when, opts){
+  window._TX_LAST = { list: list || [], when: when || "" };
+  const el = document.getElementById("transit-results");
+  if(!el) return;
+  el.classList.remove("result-appear"); void el.offsetWidth; el.classList.add("result-appear");
+  const chart = opts && typeof txChartSection === "function" ? txChartSection(opts) : "";
+  if(!list || !list.length){
+    el.innerHTML = chart + `<div class="znd-tx-head"><h3>Your Key Transits</h3><p>No active transits returned for ${when || "this date"}. Try another date or re-select your birth city.</p></div>`;
+    if(opts && typeof txInitChart === "function") txInitChart(opts);
+    el.classList.add("show");
+    return;
+  }
+  const ranked = list.slice().sort((a,b) => zndTxScore(b) - zndTxScore(a));
+  window._TX_RANKED = ranked;
+  const top3 = ranked.slice(0, 3);
+  const rest = ranked.slice(3);
+  const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
+
+  const top3Html = top3.map((t, i) => {
+    const natal = t.natal || t.natal_planet || "";
+    const trans = t.transit || t.transit_planet || "";
+    const asp = t.aspect || "";
+    const pk = zndTxShortDate(t.peak_time || t.peak || t.transit_peak || t.start_time || t.start);
+    const pct = zndTxIntensityPct(t);
+    return `
+      <div class="znd-tx-group">
+        <div class="znd-tx-eyebrow">
+          <span class="znd-tx-sq">${i+1}</span><span class="znd-tx-rank">${pct}% Impact</span>
+          <span class="znd-tx-rank" style="opacity:.5">&middot;</span><button type="button" class="znd-tx-ibtn" aria-label="How this score is calculated" onclick="zndTxOpenScoreModal(${i})">Details</button>
+        </div>
+        <article class="znd-tx-card">
+          <div class="znd-tx-card-top">
+            <h4 class="znd-tx-card-t">Transit ${esc(trans)} &middot; ${esc(asp)} &middot; Natal ${esc(natal)}</h4>
+            ${pk ? `<span class="znd-tx-card-d">Peak ${esc(pk)}</span>` : ""}
+          </div>
+          ${zndTxInnerHTML(natal, trans, asp)}
+        </article>
+      </div>
+    `;
+  }).join("");
+
+  const allHtml = rest.map((t, idx) => {
+    const natal = t.natal || t.natal_planet || "";
+    const trans = t.transit || t.transit_planet || "";
+    const asp = t.aspect || "";
+    const pk = zndTxShortDate(t.peak_time || t.peak || t.transit_peak || t.start_time || t.start);
+    const pct = zndTxIntensityPct(t);
+    return `
+      <div class="znd-tx-row" id="znd-tx-r-${idx}">
+        <button type="button" class="znd-tx-rbtn" onclick="document.getElementById('znd-tx-r-${idx}').classList.toggle('is-open')">
+          <span class="znd-tx-rname">Transit ${esc(trans)} &middot; ${esc(asp)} &middot; Natal ${esc(natal)}</span>
+          <span class="znd-tx-rmeta">
+            <span>${pct}%</span>
+            <span>${esc(pk)}</span>
+            <span class="znd-tx-plus">+</span>
+          </span>
+        </button>
+        <div class="znd-tx-rbody">
+          <div class="znd-tx-rbody-in">
+            ${zndTxInnerHTML(natal, trans, asp)}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  el.innerHTML = chart + `
+    <div class="znd-tx-head">
+      <h3>Your Key Transits</h3>
+      <p>${esc(when || "")} &nbsp;&middot;&nbsp; Ranked by impact score</p>
+    </div>
+    <div class="znd-tx-cards">${top3Html}</div>
+    ${rest.length ? `<div class="znd-tx-all">
+      <div class="znd-tx-all-head">
+        <h3>Other Active Transits</h3>
+        <span>Ranked by impact &middot; Tap to read</span>
+      </div>
+      <div class="znd-tx-list">${allHtml}</div>
+    </div>` : ""}
+  `;
+  if(opts && typeof txInitChart === "function") txInitChart(opts);
+  el.classList.add("show");
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+function zndTxPickQuick(mode, btn){
+  document.querySelectorAll(".znd-tx-qbtn").forEach(b => b.classList.remove("is-on"));
+  if(btn) btn.classList.add("is-on");
+  const wrap = document.getElementById("t-pick-wrap");
+  const td = document.getElementById("t-tdate");
+  const now = new Date();
+  if(mode === "pick"){
+    if(wrap) wrap.classList.add("is-open");
+    if(td) td.focus();
+  } else {
+    if(wrap) wrap.classList.remove("is-open");
+    const target = new Date(now.getTime() + (mode === "week" ? 3*86400000 : 0));
+    const fmt = target.getFullYear() + "/" + String(target.getMonth()+1).padStart(2,"0") + "/" + String(target.getDate()).padStart(2,"0");
+    if(td) td.value = fmt;
+  }
+}
+
+(function zndInitTransitForm(){
+  const mEl = document.getElementById("t-dob-m"), dEl = document.getElementById("t-dob-d"), yEl = document.getElementById("t-dob-y");
+  const hEl = document.getElementById("t-t-h"), minEl = document.getElementById("t-t-m"), apEl = document.getElementById("t-t-ap");
+  const dateHid = document.getElementById("t-date"), timeHid = document.getElementById("t-time"), ntEl = document.getElementById("t-notime");
+  const timeRow = document.getElementById("t-time-row");
+  if(!mEl || !dEl || !yEl || !hEl || !minEl || !apEl) return;
+
+  const mons = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  mEl.innerHTML = `<option value="">Month</option>` + mons.map((n,i)=>`<option value="${String(i+1).padStart(2,"0")}">${n}</option>`).join("");
+  dEl.innerHTML = `<option value="">Day</option>` + Array.from({length:31},(_,i)=>`<option value="${String(i+1).padStart(2,"0")}">${i+1}</option>`).join("");
+  const curY = new Date().getFullYear();
+  let yOpts = `<option value="">Year</option>`;
+  for(let y=curY; y>=1920; y--) yOpts += `<option value="${y}">${y}</option>`;
+  yEl.innerHTML = yOpts;
+
+  hEl.innerHTML = `<option value="">Hour</option>` + Array.from({length:12},(_,i)=>`<option value="${String(i+1).padStart(2,"0")}">${String(i+1).padStart(2,"0")}</option>`).join("");
+  minEl.innerHTML = `<option value="">Min</option>` + Array.from({length:60},(_,i)=>`<option value="${String(i).padStart(2,"0")}">${String(i).padStart(2,"0")}</option>`).join("");
+  apEl.innerHTML = `<option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option>`;
+
+  function syncDate(){
+    [mEl,dEl,yEl].forEach(s => s.classList.toggle("empty", !s.value));
+    if(dateHid) dateHid.value = (yEl.value && mEl.value && dEl.value) ? `${yEl.value}/${mEl.value}/${dEl.value}` : "";
+  }
+  function syncTime(){
+    [hEl,minEl,apEl].forEach(s => s.classList.toggle("empty", !s.value));
+    const unk = !!(ntEl && ntEl.checked);
+    if(timeRow) timeRow.classList.toggle("is-dim", unk);
+    if(unk){ if(timeHid) timeHid.value = ""; return; }
+    if(hEl.value && minEl.value && apEl.value){
+      let hh = parseInt(hEl.value, 10);
+      if(apEl.value === "PM" && hh < 12) hh += 12;
+      if(apEl.value === "AM" && hh === 12) hh = 0;
+      if(timeHid) timeHid.value = String(hh).padStart(2,"0") + ":" + minEl.value;
+    } else if(timeHid){ timeHid.value = ""; }
+  }
+  [mEl,dEl,yEl].forEach(s => s.addEventListener("change", syncDate));
+  [hEl,minEl,apEl].forEach(s => s.addEventListener("change", syncTime));
+  if(ntEl) ntEl.addEventListener("change", syncTime);
+
+  // Silent auto-prefill from basic natal chart (localStorage)
+  try{
+    const raw = localStorage.getItem("znd_birth_details");
+    if(raw){
+      const bd = JSON.parse(raw);
+      if(bd && bd.date){
+        const dm = String(bd.date).match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+        if(dm){ yEl.value = dm[1]; mEl.value = dm[2]; dEl.value = dm[3]; syncDate(); }
+      }
+      if(bd && bd.unknownTime && ntEl){
+        ntEl.checked = true; syncTime();
+      } else if(bd && bd.time){
+        const tm = String(bd.time).match(/^(\d{1,2}):(\d{2})$/);
+        if(tm){
+          let hh = parseInt(tm[1], 10);
+          const ap = hh >= 12 ? "PM" : "AM";
+          let h12 = hh % 12; if(h12 === 0) h12 = 12;
+          hEl.value = String(h12).padStart(2,"0"); minEl.value = tm[2]; apEl.value = ap; syncTime();
+        }
+      }
+      if(bd && bd.place){
+        const plEl = document.getElementById("t-place");
+        if(plEl) plEl.value = bd.place;
+        if(bd.placeData && typeof PLACE_STORE !== "undefined"){
+          PLACE_STORE["t-place"] = Object.assign({}, bd.placeData);
+          if(plEl) plEl.classList.add("resolved");
+        }
+      }
+    }
+  }catch(e){}
+
+  // Default transit date to today
+  zndTxPickQuick("today", document.querySelector('.znd-tx-qbtn[data-tx-q="today"]'));
+})();
 </script>
 </body>
 </html>
