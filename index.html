@@ -5524,7 +5524,7 @@ function zndTxInnerHTML(natal, trans, asp){
   const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
   const linkEl = r.useModal
     ? `<button type="button" class="znd-tx-slink" onclick="cmTransitOpen(this,'${esc(natal)}','${esc(trans)}','${esc(asp)}')">View Piece →</button>`
-    : `<a class="znd-tx-slink" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener">View Piece →</a>`;
+    : `<a class="znd-tx-slink" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="if(typeof zTrack==='function')zTrack('transit_view_piece_click',{natal:'${esc(natal)}',transit:'${esc(trans)}',aspect:'${esc(asp)}',stone:'${esc(r.stoneName)}',transport_type:'beacon'})">View Piece →</a>`;
   return `
     <div class="znd-tx-sec">
       <div class="znd-tx-lbl">What This Means</div>
@@ -5548,6 +5548,14 @@ function zndTxOpenScoreModal(idx){
   const list = window._TX_RANKED || [];
   const t = list[idx];
   if(!t) return;
+  if(typeof zTrack === "function"){
+    zTrack("transit_score_details_open", {
+      natal: t.natal || t.natal_planet || "",
+      transit: t.transit || t.transit_planet || "",
+      aspect: t.aspect || "",
+      rank: idx + 1
+    });
+  }
   let bd = document.getElementById("znd-tx-mbd");
   if(!bd){
     bd = document.createElement("div");
