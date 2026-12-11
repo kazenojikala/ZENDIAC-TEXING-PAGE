@@ -1412,6 +1412,7 @@ body:not(.is-collector) .znd-teaser{display:none !important}
 
 /* ===== ZENDIAC Co-Star-Inspired Minimalist Upfront-Email Entry + Mobile Polish ===== */
 body.is-subscribed #bf-email,
+body.is-subscribed #tf-email,
 body.is-subscribed #R-email{display:none !important}
 #natal-basic .field input[type=email]{font-size:16px;min-height:48px;padding:11px 13px;border-radius:2px;
   background:#0a0a0b;border:1px solid rgba(233,231,225,.16);color:var(--body);font-family:var(--sans);width:100%;color-scheme:dark;
@@ -1505,6 +1506,23 @@ body.is-subscribed #R-email{display:none !important}
   .znd-studio-note-input{font-size:16px}
   .znd-studio-note-btn{padding:10px 26px;font-size:10px}
 }
+/* Basic -> Transit bridge card */
+.znd-tx-bridge{margin:28px 0 18px;padding:0 16px;text-align:center}
+.znd-tx-bridge-inner{max-width:560px;margin:0 auto;padding:30px 28px 28px;border:1px solid rgba(138,133,125,.24);background:#0E0E0D}
+.znd-tx-bridge-title{font-family:var(--serif,Georgia,"Times New Roman",serif);font-size:21px;line-height:1.35;font-weight:400;letter-spacing:.01em;color:#F3F1EC;margin:0 0 8px}
+.znd-tx-bridge-sub{font-family:var(--sans);font-size:13px;line-height:1.65;color:#9B968E;margin:0 auto 22px;max-width:460px}
+.znd-tx-bridge-btn{display:inline-block;background:transparent;color:#F3F1EC;border:1px solid rgba(243,241,236,.36);border-radius:0;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:11px 24px;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.znd-tx-bridge-btn:hover{background:#F3F1EC;color:#080808;border-color:#F3F1EC}
+@media (max-width:640px){
+  .znd-tx-bridge{margin:22px 0 16px;padding:0 12px}
+  .znd-tx-bridge-inner{padding:24px 18px 22px}
+  .znd-tx-bridge-title{font-size:19px}
+}
+#natal-transit .field input[type=email]{font-size:15px;min-height:44px;padding:10px 13px;border-radius:2px;background:#0a0a0b;border:1px solid rgba(233,231,225,.16);color:var(--body);font-family:var(--sans);width:100%;color-scheme:dark;transition:border-color .2s}
+#natal-transit .field input[type=email]::placeholder{color:#5e5850;transition:opacity .22s ease}
+#natal-transit .field input[type=email]:hover::placeholder,#natal-transit .field input[type=email]:focus::placeholder{opacity:0}
+#natal-transit .field input[type=email]:focus{outline:none;border-color:var(--gold-deep)}
+#natal-transit .field.has-err input[type=email]{border-color:var(--req)}
 /* Two-tone editorial Transit redesign (#F3F1EC + #8A857D) */
 #natal-transit{max-width:660px;margin:0 auto 24px}
 #natal-transit .module-head{text-align:center;margin-bottom:26px}
@@ -1983,6 +2001,10 @@ body.is-subscribed #R-email{display:none !important}
           </div>
           <input id="t-ttime" type="hidden" value="12:00">
         </div>
+        <div class="field full" id="tf-email"><label for="t-email">Email address</label>
+          <input id="t-email" type="email" inputmode="email" autocomplete="email" placeholder="For your saved reading &amp; weekly timing note" aria-label="Email address">
+          <div class="field-err" id="te-email" role="alert"></div>
+        </div>
       </div>
       <button class="go" id="transit-go" onclick="runTransit()">Reveal my transits →</button>
       <div class="results" id="transit-results"></div>
@@ -2085,6 +2107,13 @@ body.is-subscribed #R-email{display:none !important}
     </div>
   </div>
   <div class="stones-row" id="R-stones" hidden></div>
+    <div class="znd-tx-bridge" id="R-tx-bridge">
+      <div class="znd-tx-bridge-inner">
+        <h3 class="znd-tx-bridge-title">What’s Shifting in Your Chart Today</h3>
+        <p class="znd-tx-bridge-sub">See where today’s planets activate your birth chart &mdash; and which life themes matter most right now.</p>
+        <button type="button" class="znd-tx-bridge-btn" onclick="zndJumpToTransits()">View My Transits &rarr;</button>
+      </div>
+    </div>
     <div class="znd-studio-note" id="R-studio-note">
       <div class="znd-studio-note-inner">
         <div id="R-sn-form">
@@ -2962,9 +2991,41 @@ function renderPlacements(list, hasTime){
 
 async function runTransit(){
   const p=transitPayload();
+  const teErr=document.getElementById("te-email"), tfEmail=document.getElementById("tf-email");
+  if(teErr) teErr.textContent="";
+  if(tfEmail) tfEmail.classList.remove("has-err");
   if(!CONFIG.demoMode && !p.date){ toast("Add your birth date first (or pull it from Part One)."); return; }
   if(!CONFIG.demoMode && !(p.placeData&&p.placeData.lat!=null)){ toast("Pick your birth place from the dropdown so we get the exact coordinates."); return; }
-  zTrack("reading_start",{module:"transit",via:"form"});
+  let savedEmail="";
+  try{ savedEmail=(localStorage.getItem("znd_lead_email")||"").trim(); }catch(e){}
+  const alreadySub = !!savedEmail || document.body.classList.contains("is-subscribed") || (typeof zndIsSubscribed==="function" && zndIsSubscribed()) || !!window._ZND_TX_AUTO;
+  const tEmailEl=document.getElementById("t-email");
+  const tEmail=(tEmailEl&&tEmailEl.value||"").trim();
+  if(!CONFIG.demoMode && !alreadySub){
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(tEmail)){
+      if(teErr) teErr.textContent = tEmail ? "Please enter a valid email address." : "Enter your email address to unlock your transit reading.";
+      if(tfEmail){ tfEmail.classList.add("has-err"); tfEmail.scrollIntoView({behavior:"smooth",block:"center"}); }
+      return;
+    }
+    try{ localStorage.setItem("znd_lead_email", tEmail); }catch(e){}
+    document.body.classList.add("is-subscribed");
+    if(typeof zndSyncBirthToKlaviyo==="function") zndSyncBirthToKlaviyo(tEmail, p, "Viewed Personal Transits");
+    try{
+      const txLink = location.origin + "/?start=transit&bd=" + encodeURIComponent((p.date||"").replace(/\//g,"-")) + "&bt=" + encodeURIComponent(p.unknownTime?"":(p.time||"")) + "&bc=" + encodeURIComponent(p.place||"") + "&auto=1";
+      fetch((CONFIG.proxyBase||"")+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:tEmail,link:txLink,name:""})}).catch(()=>{});
+    }catch(e){}
+    zTrack("email_signup",{method:"transit_form"});
+  } else if(savedEmail && typeof zndSyncBirthToKlaviyo==="function"){
+    zndSyncBirthToKlaviyo(savedEmail, p, "Viewed Personal Transits");
+  }
+  try{
+    if(p && p.date){
+      localStorage.setItem("znd_birth_details", JSON.stringify({
+        date:p.date, time:p.time, unknownTime:!!p.unknownTime, place:p.place, placeData:p.placeData
+      }));
+    }
+  }catch(e){}
+  zTrack("reading_start",{module:"transit",via:window._ZND_TX_AUTO?"auto_link":"form"});
   const btn=document.getElementById("transit-go"); btn.disabled=true; btn.textContent="Reading the sky…";
   try{
     const [list, wheel, natal] = await Promise.all([
@@ -2974,11 +3035,11 @@ async function runTransit(){
     ]);
     const meta={ name:(p.firstName+" "+p.lastName).trim()||"—", dob:p.date||"—", time:(p.unknownTime?"—":(p.time||"—")), place:p.place||"—" };
     renderTransits(list, p.transitDate, {wheel, natal, meta, payload:p});
-    if(list&&list.length) zTrack("reading_complete",{module:"transit",via:"form"}); else zTrack("reading_error",{module:"transit",reason:"empty_result"});
+    if(list&&list.length) zTrack("reading_complete",{module:"transit",via:window._ZND_TX_AUTO?"auto_link":"form"}); else zTrack("reading_error",{module:"transit",reason:"empty_result"});
     if(CONFIG.debugRaw){ showRaw("transit-results", window.__rawTransit); if(window.__rawTransitWheel) showRaw("transit-results", window.__rawTransitWheel); }
   }
   catch(e){ zTrack("reading_error",{module:"transit",reason:"request_failed"}); toast("Couldn't reach the transit service. Check your proxy and try again."); }
-  btn.disabled=false; btn.textContent="Reveal my transits";
+  btn.disabled=false; btn.textContent="Reveal my transits →";
 }
 const TMON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function txDateCell(s){
@@ -3801,6 +3862,7 @@ async function zndSubmitLeadEmail(email, source, ui){
     return false;
   }
   try{ localStorage.setItem("znd_lead_email", email); }catch(e){}
+  if(typeof zndSyncBirthToKlaviyo==="function") zndSyncBirthToKlaviyo(email, R_payload, "");
   const link=R_buildViewLink();
   const name=(((R_payload&&R_payload.firstName)||"")+" "+((R_payload&&R_payload.lastName)||"")).trim();
   const sunP=R_find("Sun"), moonP=R_find("Moon"), ascP=R_find("Ascendant");
@@ -5742,36 +5804,136 @@ function zndTxPickQuick(mode, btn){
   [hEl,minEl,apEl].forEach(s => s.addEventListener("change", syncTime));
   if(ntEl) ntEl.addEventListener("change", syncTime);
 
-  // Silent auto-prefill from basic natal chart (localStorage)
-  try{
-    const raw = localStorage.getItem("znd_birth_details");
-    if(raw){
-      const bd = JSON.parse(raw);
-      if(bd && bd.date){
-        const dm = String(bd.date).match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
-        if(dm){ yEl.value = dm[1]; mEl.value = dm[2]; dEl.value = dm[3]; syncDate(); }
+  // Sync birth details to Klaviyo profile properties (enables 1-click Weekly Transit auto-fill links)
+  window.zndSyncBirthToKlaviyo = function(email, payload, eventName){
+    if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+    const bd = (payload && payload.date) ? String(payload.date).replace(/\//g, "-") : "";
+    const bt = (payload && !payload.unknownTime && payload.time) ? String(payload.time) : "";
+    const bc = (payload && payload.place) ? String(payload.place) : "";
+    const profileProps = {};
+    if(bd) profileProps.birth_date = bd;
+    if(bt) profileProps.birth_time = bt;
+    if(bc) profileProps.birth_city = bc;
+    try{
+      fetch("https://a.klaviyo.com/client/profiles/?company_id=UyPZwJ", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "revision": "2024-10-15" },
+        body: JSON.stringify({ data: { type: "profile", attributes: { email: email, properties: profileProps } } })
+      }).catch(()=>{});
+      if(eventName){
+        fetch("https://a.klaviyo.com/client/events/?company_id=UyPZwJ", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "revision": "2024-10-15" },
+          body: JSON.stringify({
+            data: {
+              type: "event",
+              attributes: {
+                properties: Object.assign({ page_url: window.location.href }, profileProps),
+                metric: { data: { type: "metric", attributes: { name: eventName } } },
+                profile: { data: { type: "profile", attributes: { email: email, properties: profileProps } } }
+              }
+            }
+          })
+        }).catch(()=>{});
       }
-      if(bd && bd.unknownTime && ntEl){
-        ntEl.checked = true; syncTime();
-      } else if(bd && bd.time){
-        const tm = String(bd.time).match(/^(\d{1,2}):(\d{2})$/);
-        if(tm){
-          let hh = parseInt(tm[1], 10);
-          const ap = hh >= 12 ? "PM" : "AM";
-          let h12 = hh % 12; if(h12 === 0) h12 = 12;
-          hEl.value = String(h12).padStart(2,"0"); minEl.value = tm[2]; apEl.value = ap; syncTime();
-        }
-      }
-      if(bd && bd.place){
-        const plEl = document.getElementById("t-place");
-        if(plEl) plEl.value = bd.place;
-        if(bd.placeData && typeof PLACE_STORE !== "undefined"){
-          PLACE_STORE["t-place"] = Object.assign({}, bd.placeData);
-          if(plEl) plEl.classList.add("resolved");
-        }
+    }catch(e){}
+  };
+
+  function applyBirthToTransit(bd){
+    if(!bd) return;
+    if(bd.date){
+      const dm = String(bd.date).match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+      if(dm){ yEl.value = dm[1]; mEl.value = String(+dm[2]).padStart(2,"0"); dEl.value = String(+dm[3]).padStart(2,"0"); syncDate(); }
+    }
+    if(bd.unknownTime && ntEl){
+      ntEl.checked = true; syncTime();
+    } else if(bd.time){
+      if(ntEl) ntEl.checked = false;
+      const tm = String(bd.time).match(/^(\d{1,2}):(\d{2})$/);
+      if(tm){
+        let hh = parseInt(tm[1], 10);
+        const ap = hh >= 12 ? "PM" : "AM";
+        let h12 = hh % 12; if(h12 === 0) h12 = 12;
+        hEl.value = String(h12).padStart(2,"0"); minEl.value = tm[2]; apEl.value = ap; syncTime();
       }
     }
+    if(bd.place){
+      const plEl = document.getElementById("t-place");
+      if(plEl) plEl.value = bd.place;
+      if(bd.placeData && typeof PLACE_STORE !== "undefined"){
+        PLACE_STORE["t-place"] = Object.assign({}, bd.placeData);
+        if(plEl) plEl.classList.add("resolved");
+      }
+    }
+  }
+
+  // Seamless jump from Basic reading footer -> /transit (auto-fill + auto-run, zero re-entry)
+  window.zndJumpToTransits = function(){
+    if(typeof zTrack === "function") zTrack("basic_to_transit_click", { from_section: "basic_footer_bridge" });
+    let bd = null;
+    if(typeof R_payload !== "undefined" && R_payload && R_payload.date){
+      bd = { date: R_payload.date, time: R_payload.time, unknownTime: !!R_payload.unknownTime, place: R_payload.place, placeData: R_payload.placeData };
+    } else {
+      try{ bd = JSON.parse(localStorage.getItem("znd_birth_details") || "null"); }catch(e){}
+    }
+    if(typeof goToModule === "function") goToModule("transit");
+    if(bd) applyBirthToTransit(bd);
+    window._ZND_TX_AUTO = true;
+    setTimeout(()=>{
+      const p = typeof transitPayload === "function" ? transitPayload() : null;
+      if(p && p.date && p.placeData && p.placeData.lat != null && typeof runTransit === "function"){
+        runTransit();
+      }
+    }, 220);
+  };
+
+  // Hide transit email field immediately for returning subscribers
+  try{
+    if(localStorage.getItem("znd_lead_email")) document.body.classList.add("is-subscribed");
   }catch(e){}
+
+  // Clear inline error when typing email
+  const tEmailInput = document.getElementById("t-email");
+  if(tEmailInput){
+    tEmailInput.addEventListener("input", ()=>{
+      const er = document.getElementById("te-email"), fw = document.getElementById("tf-email");
+      if(er) er.textContent = "";
+      if(fw) fw.classList.remove("has-err");
+    });
+  }
+
+  // 1. Silent auto-prefill from basic natal chart (localStorage)
+  try{
+    const raw = localStorage.getItem("znd_birth_details");
+    if(raw) applyBirthToTransit(JSON.parse(raw));
+  }catch(e){}
+
+  // 2. URL parameter auto-fill & auto-run (?start=transit&bd=YYYY-MM-DD&bt=HH:MM&bc=City&auto=1)
+  (async function zndCheckTransitUrlAuto(){
+    try{
+      const q = new URLSearchParams(window.location.search);
+      const uBd = (q.get("bd") || "").trim();
+      const uBt = (q.get("bt") || "").trim();
+      const uBc = (q.get("bc") || "").trim();
+      const uAuto = q.get("auto") === "1";
+      if(uAuto) { window._ZND_TX_AUTO = true; document.body.classList.add("is-subscribed"); }
+      if(uBd || uBt || uBc){
+        applyBirthToTransit({ date: uBd, time: uBt, unknownTime: !!(uBd && !uBt), place: uBc });
+        if(uBc && (!PLACE_STORE["t-place"] || PLACE_STORE["t-place"].place !== uBc) && typeof geocodePlace === "function"){
+          const list = dedupePlaces(await geocodePlace(uBc));
+          const pick0 = list && list[0];
+          const plEl = document.getElementById("t-place");
+          if(pick0 && plEl && plEl._acPick) plEl._acPick(pick0);
+        }
+      }
+      if(uAuto){
+        setTimeout(()=>{
+          const p = typeof transitPayload === "function" ? transitPayload() : null;
+          if(p && p.date && p.placeData && p.placeData.lat != null && typeof runTransit === "function") runTransit();
+        }, 380);
+      }
+    }catch(e){}
+  })();
 
   // Default transit date to today
   zndTxPickQuick("today", document.querySelector('.znd-tx-qbtn[data-tx-q="today"]'));
