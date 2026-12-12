@@ -1714,11 +1714,11 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-mtot-sub{font-size:11.5px;color:#8A857D;margin-bottom:4px;letter-spacing:.02em;font-weight:400}
 .znd-tx-mtot-eq{color:#F3F1EC;white-space:nowrap}
 /* === Transit V2 Upgrades: Precision Wheel, Two-Layer Methodology, Classical Emblem, Option 4A Product Card === */
-html,body,.znd-tx-mbox{scrollbar-width:thin;scrollbar-color:rgba(200,175,112,.26) #080807}
-html::-webkit-scrollbar,body::-webkit-scrollbar,.znd-tx-mbox::-webkit-scrollbar{width:6px;height:6px}
+html,body,.znd-tx-mbox{scrollbar-width:thin;scrollbar-color:rgba(138,133,125,.24) #080807}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.znd-tx-mbox::-webkit-scrollbar{width:5px;height:5px}
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,.znd-tx-mbox::-webkit-scrollbar-track{background:#080807}
-html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,.znd-tx-mbox::-webkit-scrollbar-thumb{background:rgba(200,175,112,.26);border-radius:3px}
-html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-mbox::-webkit-scrollbar-thumb:hover{background:rgba(200,175,112,.5)}
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,.znd-tx-mbox::-webkit-scrollbar-thumb{background:rgba(138,133,125,.24);border-radius:3px}
+html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-mbox::-webkit-scrollbar-thumb:hover{background:rgba(138,133,125,.44)}
 .znd-tx-mbox{max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .znd-tx-vtabs{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
 .znd-tx-vtab{background:transparent;border:1px solid rgba(255,255,255,.12);color:#8A857D;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;cursor:pointer;transition:all .2s ease}
@@ -1744,23 +1744,33 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 .znd-tx-cite{color:#C8AF70 !important;text-decoration:none !important;border-bottom:1px solid rgba(200,175,112,.45);padding-bottom:1px;transition:opacity .2s,border-color .2s}
 .znd-tx-cite:hover{opacity:.85;border-bottom-color:#C8AF70}
 .znd-tx-auth{padding-left:0 !important;border-left:0 !important}
-.znd-tx-auth-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:stretch}
-.znd-tx-emb{box-sizing:border-box;width:100%;min-height:104px;border:1px solid rgba(200,175,112,.32);background:#0D0D0B;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0}
-.znd-tx-emb-img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:grayscale(100%) contrast(1.12) brightness(0.84) sepia(10%);transition:filter .25s ease}
-.znd-tx-emb:hover .znd-tx-emb-img{filter:grayscale(100%) contrast(1.16) brightness(0.92) sepia(12%)}
-.znd-tx-emb-yr{position:absolute;bottom:0;left:0;right:0;padding:12px 4px 4px;background:linear-gradient(to top,rgba(8,8,7,.92) 35%,rgba(8,8,7,0) 100%);text-align:center;font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:rgba(200,175,112,.88);text-transform:uppercase;pointer-events:none}
-.znd-tx-auth-body{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.znd-tx-auth-row{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-areas:"img head" "img copy";column-gap:16px;row-gap:6px;align-items:start}
+.znd-tx-emb{grid-area:img;align-self:stretch;box-sizing:border-box;width:100%;min-height:104px;border:1px solid rgba(243,241,236,.26);background:#0D0D0B;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0}
+.znd-tx-emb-img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;filter:grayscale(100%) contrast(1.12) brightness(0.86) sepia(8%);transition:filter .25s ease}
+.znd-tx-emb:hover .znd-tx-emb-img{filter:grayscale(100%) contrast(1.16) brightness(0.92) sepia(10%)}
+.znd-tx-emb-yr{position:absolute;bottom:0;left:0;right:0;padding:12px 4px 4px;background:linear-gradient(to top,rgba(8,8,7,.92) 35%,rgba(8,8,7,0) 100%);text-align:center;font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:rgba(243,241,236,.78);text-transform:uppercase;pointer-events:none}
+.znd-tx-auth-head{grid-area:head;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px}
+.znd-tx-auth-head .znd-tx-lbl{margin-bottom:0}
+.znd-tx-auth-head .znd-tx-lbl::after{content:" ·"}
+.znd-tx-auth-meta{font-family:var(--sans);font-size:12.5px;line-height:1.4}
+.znd-tx-auth-era{display:none;color:#8A857D;font-size:11px;letter-spacing:.03em}
+.znd-tx-auth-copy{grid-area:copy;min-width:0}
 .znd-tx-sprice{font-family:var(--sans);font-size:11.5px;color:#C8AF70;margin-top:5px;letter-spacing:.02em}
-.znd-tx-sqcta{width:112px;height:112px;flex-shrink:0;border:1px solid rgba(200,175,112,.38);display:flex;flex-direction:column;text-decoration:none !important;overflow:hidden;background:#141413;transition:border-color .2s,transform .2s}
-.znd-tx-sqcta:hover{border-color:#C8AF70;transform:translateY(-1px)}
+.znd-tx-sqcta{width:112px;height:112px;flex-shrink:0;border:1px solid rgba(243,241,236,.26);display:flex;flex-direction:column;text-decoration:none !important;overflow:hidden;background:#141413;transition:border-color .2s,transform .2s}
+.znd-tx-sqcta:hover{border-color:rgba(243,241,236,.62);transform:translateY(-1px)}
 .znd-tx-sqimg{height:80%;width:100%;overflow:hidden;background:#121210;display:flex;align-items:center;justify-content:center}
 .znd-tx-sqimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.znd-tx-sqlbl{height:20%;background:rgba(12,12,11,.95);border-top:1px solid rgba(200,175,112,.24);color:#F3F1EC;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.znd-tx-sqlbl{height:20%;background:rgba(12,12,11,.95);border-top:1px solid rgba(243,241,236,.16);color:#F3F1EC;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 @media (max-width:640px){
   .znd-tx-fwheel{width:220px;height:214px}
-  .znd-tx-auth-row{grid-template-columns:64px minmax(0,1fr);gap:12px}
-  .znd-tx-emb{min-height:92px;padding:8px 4px 16px}
-  .znd-tx-emb svg{width:40px;height:44px}
+  .znd-tx-auth-row{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"img head" "copy copy";column-gap:12px;row-gap:12px;align-items:center}
+  .znd-tx-emb{width:48px;height:48px;min-height:48px;align-self:center}
+  .znd-tx-emb-yr{display:none}
+  .znd-tx-auth-head{display:block}
+  .znd-tx-auth-head .znd-tx-lbl::after{content:""}
+  .znd-tx-auth-meta{margin-top:2px;font-size:12px}
+  .znd-tx-auth-era{display:inline}
+  .znd-tx-auth-copy{padding-left:12px;border-left:1px solid rgba(243,241,236,.18)}
   .znd-tx-sqcta{width:96px;height:96px}
   .znd-tx-sqlbl{font-size:8.5px;letter-spacing:.09em}
 }
@@ -5490,7 +5500,13 @@ const ZND_TX_ASPECT_DYN = {
   Trine:       { deg: "120° trine", tone: "creating an effortless, harmonious flow with minimal friction", bridge: "In today’s transit, that classical harmony shows up as natural momentum — progress arrives without forcing the pace.", label: "Ptolemy · Tetrabiblos", quote: "“The trine is the most harmonious of configurations, joining planets of kindred nature in effortless accord.”" },
   Sextile:     { deg: "60° sextile", tone: "opening a constructive doorway that rewards conscious initiative", bridge: "Applied here, this aspect favors one deliberate step — the opening is present, and your initiative completes it.", label: "Kepler · Harmonices Mundi", quote: "“The sextile offers an open doorway; its promise ripens when met with conscious initiative.”" },
   Square:      { deg: "90° square", tone: "creating constructive tension that asks for clear choices and steady pacing", bridge: "Read in context, this friction is practical rather than harsh — it highlights where clear boundaries sharpen your work.", label: "Valens · Anthologies", quote: "“Challenging configurations call the native to patience, measured judgment, and enduring craft.”" },
-  Opposition:  { deg: "180° opposition", tone: "placing two priorities face to face so you can see both sides with clarity", bridge: "For this transit, that mirror effect invites a step back — seeing both sides together makes the next decision cleaner.", label: "Ptolemy · Tetrabiblos", quote: "“Opposition places two principles face to face so that neither may be overlooked.”" }
+  Opposition:  { deg: "180° opposition", tone: "placing two priorities face to face so you can see both sides with clarity", bridge: "For this transit, that mirror effect invites a step back — seeing both sides together makes the next decision cleaner.", label: "Ptolemy · Tetrabiblos", quote: "“Opposition places two principles face to face so that neither may be overlooked.”" },
+  Semisquare:  { deg: "45° semisquare", tone: "introducing subtle creative friction that invites small, deliberate refinements", bridge: "As a minor harmonic angle, this acts as a quiet nudge — small practical edits keep your pace steady.", label: "Kepler · Harmonices Mundi", quote: "“Subtle harmonic divisions stir quiet adjustments that refine the larger pattern.”" },
+  Sesquisquare:{ deg: "135° sesquisquare", tone: "creating a subtle edge of tension that rewards thoughtful course-correction", bridge: "As a minor harmonic angle, this invites quiet recalibration rather than sweeping changes.", label: "Kepler · Harmonices Mundi", quote: "“Subtle harmonic divisions stir quiet adjustments that refine the larger pattern.”" },
+  Sesquiquadrate:{ deg: "135° sesquiquadrate", tone: "creating a subtle edge of tension that rewards thoughtful course-correction", bridge: "As a minor harmonic angle, this invites quiet recalibration rather than sweeping changes.", label: "Kepler · Harmonices Mundi", quote: "“Subtle harmonic divisions stir quiet adjustments that refine the larger pattern.”" },
+  Quincunx:    { deg: "150° quincunx", tone: "highlighting two themes that require gentle rebalancing to work together", bridge: "This subtle angle asks for flexible pacing — adjusting small habits brings both areas into alignment.", label: "Kepler · Harmonices Mundi", quote: "“Subtle harmonic divisions stir quiet adjustments that refine the larger pattern.”" },
+  Inconjunct:  { deg: "150° inconjunct", tone: "highlighting two themes that require gentle rebalancing to work together", bridge: "This subtle angle asks for flexible pacing — adjusting small habits brings both areas into alignment.", label: "Kepler · Harmonices Mundi", quote: "“Subtle harmonic divisions stir quiet adjustments that refine the larger pattern.”" },
+  Semisextile: { deg: "30° semisextile", tone: "linking two neighboring themes through a quiet, understated shift", bridge: "As a minor harmonic angle, this works subtly in the background — rewarding calm observation.", label: "Kepler · Harmonices Mundi", quote: "“Subtle harmonic divisions stir quiet adjustments that refine the larger pattern.”" }
 };
 
 const ZND_TX_SPECIAL_QUOTES = {
@@ -5749,8 +5765,11 @@ function zndTxInnerHTML(natal, trans, asp, opts){
           <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;padding-bottom:14px">${authMeta.svg}</div>
           <span class="znd-tx-emb-yr">${esc(authMeta.era)}</span>
         </div>
-        <div class="znd-tx-auth-body">
-          <div class="znd-tx-lbl">Classical Principle &middot; <a class="znd-tx-cite" href="${esc(authMeta.url)}" target="_blank" rel="noopener">${esc(authMeta.display)}</a></div>
+        <div class="znd-tx-auth-head">
+          <div class="znd-tx-lbl">Classical Principle</div>
+          <div class="znd-tx-auth-meta"><a class="znd-tx-cite" href="${esc(authMeta.url)}" target="_blank" rel="noopener">${esc(authMeta.display)}</a> <span class="znd-tx-auth-era">&middot; ${esc(authMeta.era)}</span></div>
+        </div>
+        <div class="znd-tx-auth-copy">
           <p class="znd-tx-q">${esc(r.quote)}</p>
           <p class="znd-tx-qnote">${esc(r.bridge)}</p>
         </div>
