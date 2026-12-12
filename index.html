@@ -1713,6 +1713,47 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-msym{display:inline-block;min-width:24px;text-align:center;color:#8A857D;margin-right:6px}
 .znd-tx-mtot-sub{font-size:11.5px;color:#8A857D;margin-bottom:4px;letter-spacing:.02em;font-weight:400}
 .znd-tx-mtot-eq{color:#F3F1EC;white-space:nowrap}
+/* === Transit V2 Upgrades: Precision Wheel, Two-Layer Methodology, Classical Emblem, Option 4A Product Card === */
+.znd-tx-mbox{max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.znd-tx-vtabs{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.znd-tx-vtab{background:transparent;border:1px solid rgba(255,255,255,.12);color:#8A857D;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;cursor:pointer;transition:all .2s ease}
+.znd-tx-vtab.is-active{border-color:#C8AF70;color:#C8AF70;background:rgba(200,175,112,.08)}
+.znd-tx-fwheel{width:246px;height:246px;margin:0 auto;display:block}
+.znd-tx-fwheel svg{display:block;width:100%;height:100%}
+.znd-tx-pane{transition:opacity .24s ease,transform .24s ease;opacity:1;transform:translateY(0)}
+.znd-tx-pane.is-fading{opacity:0;transform:translateY(6px)}
+.znd-tx-mview{display:none}
+.znd-tx-mview.is-open{display:block}
+.znd-tx-meth-wrap{text-align:center;margin-top:10px}
+.znd-tx-meth-btn{background:transparent;border:none;color:#C8AF70;font-family:var(--sans);font-size:11.5px;letter-spacing:.03em;cursor:pointer;border-bottom:1px solid rgba(200,175,112,.45);padding:2px 0;transition:opacity .2s,border-color .2s}
+.znd-tx-meth-btn:hover{opacity:.85;border-bottom-color:#C8AF70}
+.znd-tx-mback{background:transparent;border:none;color:#C8AF70;font-family:var(--sans);font-size:11.5px;cursor:pointer;margin-bottom:12px;padding:0;display:inline-flex;align-items:center;gap:5px}
+.znd-tx-mh{font-family:var(--serif);font-size:18px;color:#F3F1EC;font-weight:400;margin-bottom:8px}
+.znd-tx-msec{border-top:1px solid rgba(255,255,255,.07);padding:11px 0}
+.znd-tx-msec-t{font-size:12.5px;color:#F3F1EC;font-weight:500;margin-bottom:4px}
+.znd-tx-msec-p{font-size:11.5px;color:#B4AEA4;line-height:1.6;margin:0}
+.znd-tx-mgrid{margin-top:7px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:11px;color:#8A857D;background:#131311;border:1px solid rgba(255,255,255,.06);padding:8px 10px}
+.znd-tx-mgrid b{color:#F3F1EC;font-weight:500}
+.znd-tx-cite{color:#C8AF70 !important;text-decoration:none !important;border-bottom:1px solid rgba(200,175,112,.45);padding-bottom:1px;transition:opacity .2s,border-color .2s}
+.znd-tx-cite:hover{opacity:.85;border-bottom-color:#C8AF70}
+.znd-tx-auth-row{display:flex;gap:15px;align-items:stretch}
+.znd-tx-emb{width:84px;min-height:104px;flex-shrink:0;border:1px solid rgba(200,175,112,.30);background:radial-gradient(circle at 50% 44%,#211F1A 0%,#0D0D0B 88%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:10px 6px 18px}
+.znd-tx-emb-yr{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:rgba(200,175,112,.72);text-transform:uppercase}
+.znd-tx-auth-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.znd-tx-sprice{font-family:var(--sans);font-size:11.5px;color:#C8AF70;margin-top:5px;letter-spacing:.02em}
+.znd-tx-sqcta{width:112px;height:112px;flex-shrink:0;border:1px solid rgba(200,175,112,.38);display:flex;flex-direction:column;text-decoration:none !important;overflow:hidden;background:#141413;transition:border-color .2s,transform .2s}
+.znd-tx-sqcta:hover{border-color:#C8AF70;transform:translateY(-1px)}
+.znd-tx-sqimg{height:80%;width:100%;overflow:hidden;background:#121210;display:flex;align-items:center;justify-content:center}
+.znd-tx-sqimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.znd-tx-sqlbl{height:20%;background:rgba(12,12,11,.95);border-top:1px solid rgba(200,175,112,.24);color:#F3F1EC;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+@media (max-width:640px){
+  .znd-tx-fwheel{width:214px;height:214px}
+  .znd-tx-auth-row{gap:12px}
+  .znd-tx-emb{width:64px;min-height:92px;padding:8px 4px 16px}
+  .znd-tx-emb svg{width:40px;height:44px}
+  .znd-tx-sqcta{width:96px;height:96px}
+  .znd-tx-sqlbl{font-size:8.5px;letter-spacing:.09em}
+}
 @media (max-width:640px){
   .tx-info .tx-card:nth-child(2) .tx-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;align-items:start}
   .tx-info .tx-card:nth-child(2) .tx-item{min-width:0}
@@ -5461,23 +5502,85 @@ const ZND_TX_FALLBACK_STONE = {
   Pluto:   { key: "Lapis Lazuli", trait: "rich ultramarine texture" }
 };
 
-function zndTxResolveRealProduct(stoneKey, fallbackUrl){
-  // 1. Pull real live Shoplazza product directly from window.CRYSTAL_CATALOG via zndPickBestProduct
-  if(stoneKey && typeof zndPickBestProduct === "function"){
-    const picked = zndPickBestProduct(stoneKey, ["pendant","necklace","earrings","ring","bracelet","raw"]);
-    if(picked && picked.url){
-      return { name: picked.product_title || picked.stone_name || stoneKey, url: picked.url, slug: stoneKey.toLowerCase().replace(/[^a-z0-9]+/g,"_") };
+const ZND_TX_AUTH_META = {
+  "Ptolemy · Tetrabiblos": {
+    display: "Ptolemy, Tetrabiblos",
+    url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/home.html",
+    era: "c. 150 CE",
+    svg: '<svg width="50" height="54" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="22" stroke="rgba(200,175,112,0.55)" stroke-width="0.9"/><circle cx="28" cy="28" r="16" stroke="rgba(200,175,112,0.28)" stroke-width="0.7" stroke-dasharray="1.5 2"/><ellipse cx="28" cy="28" rx="22" ry="8" transform="rotate(-24 28 28)" stroke="#C8AF70" stroke-width="0.9"/><ellipse cx="28" cy="28" rx="22" ry="8" transform="rotate(24 28 28)" stroke="rgba(200,175,112,0.45)" stroke-width="0.8"/><line x1="28" y1="3" x2="28" y2="53" stroke="rgba(200,175,112,0.32)" stroke-width="0.7"/><line x1="3" y1="28" x2="53" y2="28" stroke="rgba(200,175,112,0.32)" stroke-width="0.7"/><circle cx="28" cy="28" r="2.8" fill="#C8AF70"/></svg>'
+  },
+  "Lilly · Christian Astrology": {
+    display: "William Lilly, Christian Astrology",
+    url: "https://archive.org/details/b30338724",
+    era: "1647",
+    svg: '<svg width="50" height="54" viewBox="0 0 56 62" fill="none"><rect x="10" y="10" width="36" height="36" stroke="rgba(200,175,112,0.52)" stroke-width="0.9"/><rect x="10" y="10" width="36" height="36" transform="rotate(45 28 28)" stroke="rgba(200,175,112,0.36)" stroke-width="0.8"/><circle cx="28" cy="28" r="10" stroke="#C8AF70" stroke-width="0.9"/><circle cx="28" cy="28" r="2.5" fill="#C8AF70"/></svg>'
+  },
+  "Kepler · Harmonices Mundi": {
+    display: "Johannes Kepler, Harmonices Mundi",
+    url: "https://archive.org/details/sil.135810.39088002800316",
+    era: "1619",
+    svg: '<svg width="50" height="54" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.45)" stroke-width="0.8"/><polygon points="28,7 46,39 10,39" stroke="#C8AF70" stroke-width="0.9"/><polygon points="28,49 10,17 46,17" stroke="rgba(200,175,112,0.42)" stroke-width="0.8"/><circle cx="28" cy="28" r="3" fill="#C8AF70"/></svg>'
+  },
+  "Valens · Anthologies": {
+    display: "Vettius Valens, Anthologies",
+    url: "https://en.wikipedia.org/wiki/Vettius_Valens",
+    era: "c. 160 CE",
+    svg: '<svg width="50" height="54" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.52)" stroke-width="0.9"/><circle cx="28" cy="28" r="13" stroke="rgba(200,175,112,0.32)" stroke-width="0.8"/><line x1="7" y1="28" x2="49" y2="28" stroke="#C8AF70" stroke-width="0.9"/><line x1="28" y1="7" x2="28" y2="49" stroke="rgba(200,175,112,0.4)" stroke-width="0.8"/><circle cx="28" cy="28" r="2.6" fill="#C8AF70"/></svg>'
+  },
+  "Maternus · Mathesis": {
+    display: "Firmicus Maternus, Mathesis",
+    url: "https://en.wikipedia.org/wiki/Firmicus_Maternus",
+    era: "c. 335 CE",
+    svg: '<svg width="50" height="54" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.48)" stroke-width="0.9"/><path d="M28 7 A21 21 0 0 1 28 49 A13 13 0 0 0 28 7 Z" fill="rgba(200,175,112,0.14)" stroke="#C8AF70" stroke-width="0.9"/><circle cx="20" cy="28" r="3" stroke="#C8AF70" stroke-width="0.9"/></svg>'
+  },
+  "Manilius · Astronomica": {
+    display: "Marcus Manilius, Astronomica",
+    url: "https://en.wikipedia.org/wiki/Marcus_Manilius",
+    era: "c. 15 CE",
+    svg: '<svg width="50" height="54" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.45)" stroke-width="0.8" stroke-dasharray="2 2"/><ellipse cx="28" cy="28" rx="21" ry="10" stroke="#C8AF70" stroke-width="0.9"/><ellipse cx="28" cy="28" rx="10" ry="21" stroke="rgba(200,175,112,0.45)" stroke-width="0.8"/><circle cx="28" cy="28" r="2.8" fill="#C8AF70"/></svg>'
+  }
+};
+
+function zndTxResolveRealProduct(stoneKey, fallbackUrl, rotateOffset, usedTitles){
+  const slug = String(stoneKey || "store").toLowerCase().replace(/[^a-z0-9]+/g,"_");
+  // 1. Pull real live Shoplazza products directly from window.CRYSTAL_CATALOG with SKU rotation
+  if(stoneKey && typeof zndCat === "function"){
+    const entry = zndCat()[stoneKey];
+    if(entry && Array.isArray(entry.products) && entry.products.length){
+      const order = ["pendant","necklace","earrings","ring","bracelet","raw"];
+      const sorted = entry.products.slice().sort((a,b)=>{
+        const ia = order.indexOf(a.category), ib = order.indexOf(b.category);
+        return (ia<0?99:ia) - (ib<0?99:ib);
+      });
+      const off = (Number(rotateOffset) || 0) % sorted.length;
+      const rotated = sorted.slice(off).concat(sorted.slice(0, off));
+      let chosen = rotated.find(p => p && p.url && (!usedTitles || !usedTitles[p.title]));
+      if(!chosen) chosen = rotated[0];
+      if(chosen && chosen.url){
+        if(usedTitles) usedTitles[chosen.title] = 1;
+        const pTxt = (chosen.price != null && typeof zndFmtPrice === "function") ? zndFmtPrice(chosen.price) : "";
+        const cLbl = typeof zndCatLabel === "function" ? zndCatLabel(chosen.category) : "925 Sterling Silver";
+        return {
+          name: chosen.title || chosen.shortTitle || stoneKey,
+          url: chosen.url,
+          slug,
+          img: chosen.img || chosen.cdnImg || "",
+          cdnImg: chosen.cdnImg || chosen.img || "",
+          price: pTxt,
+          catLabel: cLbl
+        };
+      }
     }
   }
   // 2. Fallback to CRYSTAL_LINKS crystal URL if present
   if(stoneKey && window.CRYSTAL_LINKS && window.CRYSTAL_LINKS.crystals && window.CRYSTAL_LINKS.crystals[stoneKey] && window.CRYSTAL_LINKS.crystals[stoneKey].url){
-    return { name: stoneKey, url: window.CRYSTAL_LINKS.crystals[stoneKey].url, slug: stoneKey.toLowerCase().replace(/[^a-z0-9]+/g,"_") };
+    return { name: stoneKey, url: window.CRYSTAL_LINKS.crystals[stoneKey].url, slug, img: "", cdnImg: "", price: "", catLabel: "" };
   }
   // 3. Fallback to provided url or store home (zero 404 risk)
-  return { name: stoneKey || "Natural Gemstone", url: fallbackUrl || "https://www.zendiac.us/", slug: "store" };
+  return { name: stoneKey || "Natural Gemstone", url: fallbackUrl || "https://www.zendiac.us/", slug: "store", img: "", cdnImg: "", price: "", catLabel: "" };
 }
 
-function zndTxBuildReading(natal, trans, asp){
+function zndTxBuildReading(natal, trans, asp, opts){
   const tInfo = ZND_TX_PLANET_THEME[trans] || ZND_TX_PLANET_THEME.Sun;
   const nArea = ZND_TX_NATAL_AREA[natal] || "an active chapter of your birth chart";
   const aInfo = ZND_TX_ASPECT_DYN[asp] || ZND_TX_ASPECT_DYN.Conjunction;
@@ -5491,7 +5594,7 @@ function zndTxBuildReading(natal, trans, asp){
   const mapped = typeof cmLookupTransit === "function" ? cmLookupTransit(natal, trans, asp) : [];
   const chosenKey = (mapped && mapped.length && mapped[0].en) ? mapped[0].en : fb.key;
   const mappedUrl = (mapped && mapped.length && mapped[0].url) ? mapped[0].url : "";
-  const resolved = zndTxResolveRealProduct(chosenKey, mappedUrl);
+  const resolved = zndTxResolveRealProduct(chosenKey, mappedUrl, opts && opts.rotateOffset, opts && opts.usedTitles);
 
   const stoneName = resolved.name;
   const stoneUrl = (typeof zndBuildUrl === "function")
@@ -5500,37 +5603,93 @@ function zndTxBuildReading(natal, trans, asp){
   const sameStone = String(chosenKey||"").toLowerCase() === String(fb.key||"").toLowerCase();
   const leadTrait = sameStone ? (fb.trait.charAt(0).toUpperCase() + fb.trait.slice(1)) : "Natural gemstone craft";
   const stoneWhy = `${leadTrait}, echoing ${trans}’s ${tInfo.echo}.`;
-  return { reading, authLabel: auth.label, quote: auth.quote, bridge: auth.bridge, stoneName, stoneWhy, stoneUrl, useModal: false };
+  return {
+    reading, authLabel: auth.label, quote: auth.quote, bridge: auth.bridge,
+    stoneName, stoneWhy, stoneUrl, stoneImg: resolved.img, stoneCdnImg: resolved.cdnImg,
+    stonePrice: resolved.price, stoneCatLabel: resolved.catLabel, useModal: false
+  };
 }
 
 function zndTxBreakdown(t){
-  // Strictly closed-loop 0-100% additive score: Natal (max 40%) + Moving Planet (max 35%) + Aspect (max 25%) = 100%
+  // Strictly closed-loop 0-100% additive score:
+  // Natal Sensitivity (max 40%, 5-tier classical hierarchy) + Orbital Duration (max 35%, strict NASA sidereal orbital order) + Aspect Geometry (max 25%, Ptolemaic major & Keplerian minor)
   const tr = t.transit || t.transit_planet || "Sun";
   const na = t.natal || t.natal_planet || "Sun";
   const as = t.aspect || "Conjunction";
 
-  const natalPts = { Sun:40, Moon:40, Ascendant:38, Venus:32, Mercury:30, Mars:30, MC:30, Saturn:26, Jupiter:26, Uranus:22, Neptune:22, Pluto:22 };
-  const planetPts = { Saturn:35, Pluto:35, Jupiter:33, Uranus:32, Neptune:32, Mars:27, Venus:26, Sun:24, Mercury:20, Moon:15 };
-  const aspectPts = { Conjunction:25, Square:22, Opposition:22, Trine:20, Sextile:18 };
+  const natalPts = { Sun:40, Moon:40, Ascendant:38, MC:36, Mercury:30, Venus:30, Mars:30, Jupiter:26, Saturn:26, Uranus:22, Neptune:22, Pluto:22 };
+  const planetPts = { Pluto:35, Neptune:34, Uranus:33, Saturn:32, Jupiter:30, Mars:27, Sun:24, Venus:22, Mercury:20, Moon:15 };
+  const aspectPts = { Conjunction:25, Square:22, Opposition:22, Trine:20, Sextile:18, Semisquare:14, Sesquisquare:14, Sesquiquadrate:14, Quincunx:14, Inconjunct:14, Semisextile:14 };
 
-  const nScore = natalPts[na] || 24;
-  const pScore = planetPts[tr] || 22;
-  const aScore = aspectPts[as] || 18;
+  const nScore = natalPts[na] || 26;
+  const pScore = planetPts[tr] || 24;
+  const aScore = aspectPts[as] || 14;
   const total = nScore + pScore + aScore;
 
-  const isCore = (na === "Sun" || na === "Moon" || na === "Ascendant");
-  const isSlow = (tr === "Saturn" || tr === "Jupiter" || tr === "Uranus" || tr === "Neptune" || tr === "Pluto");
-  const degMap = { Conjunction:"0°", Sextile:"60°", Square:"90°", Trine:"120°", Opposition:"180°" };
+  // Dynamic formal natal explanation (mathematically unambiguous)
+  let nNote = "";
+  if(na === "Sun" || na === "Moon"){
+    const otherLum = na === "Sun" ? "Moon" : "Sun";
+    nNote = `Natal sensitivity represents 40% of the total impact index. Ranked in the highest tier alongside the ${otherLum} as one of the two primary Luminaries, your natal ${na} receives the full 40% out of 40%.`;
+  } else if(na === "Ascendant"){
+    nNote = `Natal sensitivity represents 40% of the total impact index. Ranked in the second tier as your primary rising chart axis (just below the Sun and Moon), your Ascendant receives 38% out of the maximum 40%.`;
+  } else if(na === "MC"){
+    nNote = `Natal sensitivity represents 40% of the total impact index. Ranked in the primary chart-angle tier (following the Luminaries and Ascendant), your Midheaven (MC) receives 36% out of the maximum 40%.`;
+  } else if(na === "Mercury" || na === "Venus" || na === "Mars"){
+    nNote = `Natal sensitivity represents 40% of the total impact index. Ranked in the personal-planet tier (equally weighted with Mercury, Venus, and Mars), your natal ${na} receives 30% out of the maximum 40%.`;
+  } else if(na === "Jupiter" || na === "Saturn"){
+    nNote = `Natal sensitivity represents 40% of the total impact index. Ranked in the social-planet tier alongside Jupiter and Saturn, your natal ${na} receives 26% out of the maximum 40%.`;
+  } else {
+    nNote = `Natal sensitivity represents 40% of the total impact index. Ranked in the generational outer-planet tier (Uranus, Neptune, and Pluto), your natal ${na} receives ${nScore}% out of the maximum 40%.`;
+  }
+
+  // Dynamic formal orbital explanation (strictly ordered by NASA Planetary Fact Sheet)
+  const orbitMeta = {
+    Pluto:   { per:"248.0 years", rank:"the slowest of the 10 astrological bodies", dur:"months to over a year", phrase:"Completing one sidereal orbit in 248.0 years" },
+    Neptune: { per:"164.8 years", rank:"2nd slowest of the 10 astrological bodies, after Pluto", dur:"months to a year", phrase:"Completing one sidereal orbit in 164.8 years" },
+    Uranus:  { per:"84.0 years",  rank:"3rd slowest of the 10 astrological bodies, after Pluto and Neptune", dur:"several months", phrase:"Completing one sidereal orbit in 84.0 years" },
+    Saturn:  { per:"29.5 years",  rank:"4th slowest of the 10 astrological bodies, after Pluto, Neptune, and Uranus", dur:"weeks to months", phrase:"Completing one sidereal orbit in 29.5 years" },
+    Jupiter: { per:"11.9 years",  rank:"5th slowest of the 10 astrological bodies", dur:"several weeks", phrase:"Completing one sidereal orbit in 11.9 years" },
+    Mars:    { per:"1.88 years",  rank:"6th of the 10 astrological bodies", dur:"several days to two weeks", phrase:"Completing one sidereal orbit in 1.88 years" },
+    Sun:     { per:"1.00 year",   rank:"7th of the 10 astrological bodies", dur:"two to three days", phrase:"Completing its apparent annual cycle in 1.00 year (Earth’s orbital period)" },
+    Venus:   { per:"224.7 days",  rank:"8th of the 10 astrological bodies", dur:"one to two days", phrase:"Completing one sidereal orbit in 224.7 days" },
+    Mercury: { per:"88.0 days",   rank:"9th of the 10 astrological bodies", dur:"one to two days", phrase:"Completing one sidereal orbit in 88.0 days" },
+    Moon:    { per:"27.3 days",   rank:"the fastest of the 10 astrological bodies", dur:"several hours", phrase:"Completing one sidereal orbit in 27.3 days" }
+  };
+  const om = orbitMeta[tr] || orbitMeta.Sun;
+  const pScorePhrase = pScore === 35 ? "receives the full 35% out of 35%" : `receives ${pScore}% out of the maximum 35%`;
+  const pNote = `Orbital duration represents 35% of the total impact index. ${om.phrase} (${om.rank}), ${tr} remains within aspect orb for ${om.dur} and ${pScorePhrase}.`;
+
+  // Dynamic formal aspect explanation (Ptolemaic major + accurate Minor aspects)
+  const degMap = { Conjunction:"0°", Sextile:"60°", Square:"90°", Trine:"120°", Opposition:"180°", Semisquare:"45°", Sesquisquare:"135°", Sesquiquadrate:"135°", Quincunx:"150°", Inconjunct:"150°", Semisextile:"30°" };
+  const degNum = { Conjunction:0, Sextile:60, Square:90, Trine:120, Opposition:180, Semisquare:45, Sesquisquare:135, Sesquiquadrate:135, Quincunx:150, Inconjunct:150, Semisextile:30 };
+  const isMajor = (as === "Conjunction" || as === "Square" || as === "Opposition" || as === "Trine" || as === "Sextile");
+  const degTxt = degMap[as] || (isMajor ? "Major" : "Minor");
+  let aNote = "";
+  if(as === "Conjunction"){
+    aNote = `Aspect geometry represents 25% of the total impact index. Ranked in the highest tier among the 5 classical Ptolemaic aspects, a 0° Conjunction unites both planetary principles directly and receives the full 25% out of 25%.`;
+  } else if(as === "Square" || as === "Opposition"){
+    aNote = `Aspect geometry represents 25% of the total impact index. Ranked in the second-strongest tier among the 5 classical Ptolemaic aspects (just below the 0° Conjunction), a dynamic ${degTxt} ${as} receives 22% out of the maximum 25%.`;
+  } else if(as === "Trine"){
+    aNote = `Aspect geometry represents 25% of the total impact index. Ranked in the harmonious tier among the 5 classical Ptolemaic aspects, a 120° Trine flows with minimal friction and receives 20% out of the maximum 25%.`;
+  } else if(as === "Sextile"){
+    aNote = `Aspect geometry represents 25% of the total impact index. Ranked in the constructive-opening tier among the 5 classical Ptolemaic aspects, a 60° Sextile receives 18% out of the maximum 25%.`;
+  } else {
+    aNote = `Aspect geometry represents 25% of the total impact index. Classified as a minor (${degTxt}) harmonic aspect below the 5 classical Ptolemaic major angles, a ${as} receives 14% out of the maximum 25%.`;
+  }
 
   return {
     total,
     nScore, pScore, aScore,
+    degTxt,
+    degNum: degNum[as] != null ? degNum[as] : 90,
+    isMajor,
     nLabel: `Touches your natal ${na}`,
-    nNote: isCore ? "Sun, Moon, and Rising are your core chart placements, so transits here feel strongest." : "Personal and outer placements add focused nuance to a specific area of life.",
+    nNote,
     pLabel: `Moving planet: ${tr}`,
-    pNote: isSlow ? "Slower outer planets stay active for weeks or months, carrying greater lasting weight." : "Faster inner planets move quickly, creating shorter, more immediate windows.",
-    aLabel: `Angle: ${as} (${degMap[as] || "Major"})`,
-    aNote: "Major angles create a direct line of contact between the two planets."
+    pNote,
+    aLabel: `Angle: ${as} (${degTxt}${isMajor ? "" : " · Minor"})`,
+    aNote
   };
 }
 
@@ -5545,29 +5704,212 @@ function zndTxShortDate(s){
   return mons[(+m[2]||1)-1] + " " + (+m[3]);
 }
 
-function zndTxInnerHTML(natal, trans, asp){
-  const r = zndTxBuildReading(natal, trans, asp);
+function zndTxInnerHTML(natal, trans, asp, opts){
+  const r = zndTxBuildReading(natal, trans, asp, opts);
   const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
-  const linkEl = r.useModal
-    ? `<button type="button" class="znd-tx-slink" onclick="cmTransitOpen(this,'${esc(natal)}','${esc(trans)}','${esc(asp)}')">View Piece →</button>`
-    : `<a class="znd-tx-slink" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="if(typeof zTrack==='function')zTrack('transit_view_piece_click',{natal:'${esc(natal)}',transit:'${esc(trans)}',aspect:'${esc(asp)}',stone:'${esc(r.stoneName)}',transport_type:'beacon'})">View Piece →</a>`;
+  const authMeta = ZND_TX_AUTH_META[r.authLabel] || ZND_TX_AUTH_META["Ptolemy · Tetrabiblos"];
+  const showPhotoCard = !!(opts && opts.showPhotoCard && r.stoneImg);
+  const trackJs = `if(typeof zTrack==='function')zTrack('transit_view_piece_click',{natal:'${esc(natal)}',transit:'${esc(trans)}',aspect:'${esc(asp)}',stone:'${esc(r.stoneName)}',card_mode:'${showPhotoCard?"photo_4a":"text_btn"}',transport_type:'beacon'})`;
+
+  const linkEl = showPhotoCard
+    ? `<a class="znd-tx-sqcta" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="${trackJs}" aria-label="View ${esc(r.stoneName)}">
+        <div class="znd-tx-sqimg"><img src="${esc(r.stoneImg)}" alt="${esc(r.stoneName)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${esc(r.stoneCdnImg)}';}"></div>
+        <div class="znd-tx-sqlbl">View Piece &rarr;</div>
+      </a>`
+    : `<a class="znd-tx-slink" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="${trackJs}">View Piece &rarr;</a>`;
+
   return `
     <div class="znd-tx-sec">
       <div class="znd-tx-lbl">What This Means</div>
       <p class="znd-tx-p">${esc(r.reading)}</p>
     </div>
     <div class="znd-tx-auth">
-      <div class="znd-tx-lbl">${esc(r.authLabel)}</div>
-      <p class="znd-tx-q">${esc(r.quote)}</p><p class="znd-tx-qnote">${esc(r.bridge)}</p>
+      <div class="znd-tx-auth-row">
+        <div class="znd-tx-emb" aria-hidden="true">${authMeta.svg}<span class="znd-tx-emb-yr">${esc(authMeta.era)}</span></div>
+        <div class="znd-tx-auth-body">
+          <div class="znd-tx-lbl">Classical Principle &middot; <a class="znd-tx-cite" href="${esc(authMeta.url)}" target="_blank" rel="noopener">${esc(authMeta.display)}</a></div>
+          <p class="znd-tx-q">${esc(r.quote)}</p>
+          <p class="znd-tx-qnote">${esc(r.bridge)}</p>
+        </div>
+      </div>
     </div>
     <div class="znd-tx-stone">
-      <div style="flex:1;min-width:220px">
+      <div style="flex:1;min-width:190px">
         <div class="znd-tx-shead">Paired Stone &middot; ${esc(r.stoneName)}</div>
         ${r.stoneWhy ? `<p class="znd-tx-swhy">${esc(r.stoneWhy)}</p>` : ""}
       </div>
       ${linkEl}
     </div>
   `;
+}
+
+function zndTxRenderFocusedWheel(trDeg, naDeg, trSym, naSym, aspDeg){
+  const cx=150, cy=150, rFrame=144, rOut=138, rBezIn=112, rTickIn=103, rHouseIn=91, rTr=78, rNa=54, rCore=27;
+  const signs=["ARI","TAU","GEM","CAN","LEO","VIR","LIB","SCO","SAG","CAP","AQU","PIS"];
+  const romans=["X","XI","XII","I","II","III","IV","V","VI","VII","VIII","IX"];
+  const innerHex="#C48F78", innerSoft="rgba(196,143,120,0.11)", innerGlow="rgba(196,143,120,0.44)";
+  const toRad = d => (d - 90) * Math.PI / 180;
+  const pt = (r, d) => [cx + r*Math.cos(toRad(d)), cy + r*Math.sin(toRad(d))];
+  const norm = d => ((Number(d)||0) % 360 + 360) % 360;
+  const tD = norm(trDeg), nD = norm(naDeg);
+  const trSignIdx = Math.floor(tD / 30), naSignIdx = Math.floor(nD / 30);
+  const tDegInSign = Math.floor(tD % 30), nDegInSign = Math.floor(nD % 30);
+
+  let ticks = "", spokes = "", signLabels = "", houseNums = "";
+  for(let d=0; d<360; d+=2){
+    const isSign = d % 30 === 0, isTen = d % 10 === 0, isFive = d % 5 === 0;
+    const [x1,y1] = pt(rBezIn, d);
+    const [x2,y2] = pt(isSign ? rOut : (isTen ? rTickIn : (isFive ? rBezIn-5.5 : rBezIn-2.8)), d);
+    const col = isSign ? 'rgba(200,175,112,0.40)' : (isTen ? 'rgba(200,175,112,0.28)' : 'rgba(200,175,112,0.11)');
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${isSign?'0.85':(isTen?'0.65':'0.4')}"/>`;
+    if(isSign){
+      const isAxis = d % 90 === 0;
+      const [sx1,sy1] = pt(isAxis ? rCore : rCore, d), [sx2,sy2] = pt(rTickIn, d);
+      spokes += `<line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="${isAxis?'rgba(200,175,112,0.20)':'rgba(200,175,112,0.08)'}" stroke-width="${isAxis?'0.8':'0.55'}"/>`;
+    }
+  }
+  for(let i=0; i<12; i++){
+    const midD = i*30 + 15;
+    const [gx,gy] = pt((rOut + rBezIn)/2, midD);
+    const [hx,hy] = pt((rTickIn + rHouseIn)/2, midD);
+    const isTr = i === trSignIdx, isNa = i === naSignIdx;
+    const rot = (midD > 90 && midD < 270) ? (midD + 180) : midD;
+    const fill = isTr ? '#C8AF70' : (isNa ? innerHex : 'rgba(243,241,236,0.30)');
+    signLabels += `<text x="${gx.toFixed(1)}" y="${gy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rot.toFixed(1)} ${gx.toFixed(1)} ${gy.toFixed(1)})" fill="${fill}" font-size="${(isTr||isNa)?'8.4':'7.2'}" font-weight="${(isTr||isNa)?'600':'400'}" letter-spacing="0.16em" font-family="DM Sans, sans-serif">${signs[i]}</text>`;
+    houseNums += `<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(200,175,112,0.28)" font-size="6.4" font-family="Georgia, serif">${romans[i]}</text>`;
+  }
+  const sectorArc = (idx, color) => {
+    const a1 = idx*30, a2 = a1+30;
+    const [x1,y1] = pt(rOut, a1), [x2,y2] = pt(rOut, a2);
+    const [x3,y3] = pt(rBezIn, a2), [x4,y4] = pt(rBezIn, a1);
+    return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rBezIn} ${rBezIn} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z" fill="${color}"/>`;
+  };
+  const activeSectors = sectorArc(trSignIdx, 'rgba(200,175,112,0.11)') + (naSignIdx !== trSignIdx ? sectorArc(naSignIdx, innerSoft) : '');
+
+  const [tx,ty] = pt(rTr, tD), [nx,ny] = pt(rNa, nD);
+  const [tRimX,tRimY] = pt(rBezIn, tD), [nRimX,nRimY] = pt(rBezIn, nD);
+  const [tDegX,tDegY] = pt(rTickIn-6, tD + 6), [nDegX,nDegY] = pt(rTickIn-6, nD - 6);
+
+  let diff = ((nD - tD) % 360 + 360) % 360;
+  let aStart = tD, aEnd = nD;
+  if(diff > 180){ aStart = nD; aEnd = tD; diff = 360 - diff; }
+  const [ax1,ay1] = pt(25, aStart), [ax2,ay2] = pt(25, aEnd);
+  const midArc = aStart + diff/2;
+  const [lx,ly] = pt(25, midArc);
+
+  // Subtle etched cardinal labels (MC / IC / ASC / DSC) & center astrolabe rose
+  const axesHtml = `
+    <text x="${cx}" y="${cy-rFrame-1}" text-anchor="middle" fill="rgba(200,175,112,0.42)" font-size="5.5" letter-spacing="0.14em" font-family="DM Sans, sans-serif">MC</text>
+    <text x="${cx}" y="${cy+rFrame+5}" text-anchor="middle" fill="rgba(200,175,112,0.34)" font-size="5.5" letter-spacing="0.14em" font-family="DM Sans, sans-serif">IC</text>
+    <text x="${cx-rFrame-2}" y="${cy+2}" text-anchor="end" fill="rgba(200,175,112,0.42)" font-size="5.5" letter-spacing="0.12em" font-family="DM Sans, sans-serif">ASC</text>
+    <text x="${cx+rFrame+2}" y="${cy+2}" text-anchor="start" fill="rgba(200,175,112,0.34)" font-size="5.5" letter-spacing="0.12em" font-family="DM Sans, sans-serif">DSC</text>
+    <circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="rgba(200,175,112,0.12)" stroke-width="0.5" stroke-dasharray="1.5 2"/>
+    <polygon points="${cx},${cy-6.5} ${cx+1.5},${cy-1.5} ${cx+6.5},${cy} ${cx+1.5},${cy+1.5} ${cx},${cy+6.5} ${cx-1.5},${cy+1.5} ${cx-6.5},${cy} ${cx-1.5},${cy-1.5}" fill="rgba(200,175,112,0.58)"/>
+    <circle cx="${cx}" cy="${cy}" r="1.4" fill="#0D0D0C"/>
+  `;
+
+  return `<svg viewBox="-12 -8 324 316" aria-label="Focused Aspect Astronomical Chart">
+    <defs>
+      <radialGradient id="zTxWheelBg" cx="50%" cy="48%" r="52%">
+        <stop offset="0%" stop-color="#181612"/><stop offset="68%" stop-color="#0E0D0B"/><stop offset="100%" stop-color="#080807"/>
+      </radialGradient>
+      <linearGradient id="zTxChordG" x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#C8AF70"/><stop offset="100%" stop-color="${innerHex}"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${rFrame}" fill="none" stroke="rgba(200,175,112,0.18)" stroke-width="0.6"/>
+    <circle cx="${cx}" cy="${cy}" r="${rOut}" fill="url(#zTxWheelBg)" stroke="rgba(200,175,112,0.52)" stroke-width="0.9"/>
+    ${activeSectors}
+    <circle cx="${cx}" cy="${cy}" r="${rBezIn}" fill="none" stroke="rgba(200,175,112,0.34)" stroke-width="0.8"/>
+    <circle cx="${cx}" cy="${cy}" r="${rTickIn}" fill="none" stroke="rgba(200,175,112,0.15)" stroke-width="0.6"/>
+    <circle cx="${cx}" cy="${cy}" r="${rHouseIn}" fill="none" stroke="rgba(200,175,112,0.14)" stroke-width="0.6"/>
+    <circle cx="${cx}" cy="${cy}" r="${rTr}" fill="none" stroke="rgba(200,175,112,0.18)" stroke-width="0.7" stroke-dasharray="1.8 3.2"/>
+    <circle cx="${cx}" cy="${cy}" r="${rNa}" fill="none" stroke="${innerGlow}" stroke-width="0.75"/>
+    <circle cx="${cx}" cy="${cy}" r="${rCore}" fill="none" stroke="rgba(200,175,112,0.18)" stroke-width="0.6"/>
+    ${spokes}${ticks}${signLabels}${houseNums}${axesHtml}
+    <line x1="${cx}" y1="${cy}" x2="${tRimX.toFixed(1)}" y2="${tRimY.toFixed(1)}" stroke="rgba(200,175,112,0.36)" stroke-width="0.7" stroke-dasharray="2 2.5"/>
+    <line x1="${cx}" y1="${cy}" x2="${nRimX.toFixed(1)}" y2="${nRimY.toFixed(1)}" stroke="${innerGlow}" stroke-width="0.7" stroke-dasharray="2 2.5"/>
+    <circle cx="${tRimX.toFixed(1)}" cy="${tRimY.toFixed(1)}" r="2.2" fill="#C8AF70"/>
+    <circle cx="${nRimX.toFixed(1)}" cy="${nRimY.toFixed(1)}" r="2.2" fill="${innerHex}"/>
+    <text x="${tDegX.toFixed(1)}" y="${tDegY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(200,175,112,0.78)" font-size="6.8" font-family="DM Sans, sans-serif">${tDegInSign}°</text>
+    <text x="${nDegX.toFixed(1)}" y="${nDegY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(196,143,120,0.85)" font-size="6.8" font-family="DM Sans, sans-serif">${nDegInSign}°</text>
+    <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="url(#zTxChordG)" stroke-width="1.45"/>
+    ${diff > 4 ? `<path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A 25 25 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="rgba(200,175,112,0.75)" stroke-width="1"/>
+    <rect x="${(lx-14).toFixed(1)}" y="${(ly-7).toFixed(1)}" width="28" height="14" rx="2" fill="#0D0D0C" stroke="rgba(200,175,112,0.45)" stroke-width="0.7"/>
+    <text x="${lx.toFixed(1)}" y="${(ly+0.4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#C8AF70" font-size="8.2" font-weight="500" font-family="DM Sans, sans-serif">${aspDeg}°</text>` : ''}
+    <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="13.5" fill="#0F0E0C" stroke="rgba(200,175,112,0.38)" stroke-width="0.7"/>
+    <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="10.8" fill="#151410" stroke="#C8AF70" stroke-width="1.15"/>
+    <text x="${tx.toFixed(1)}" y="${(ty+0.8).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#C8AF70" font-size="11.5" font-family="serif">${trSym}&#xFE0E;</text>
+    <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="13.5" fill="#0F0E0C" stroke="${innerGlow}" stroke-width="0.7"/>
+    <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="10.8" fill="#161311" stroke="${innerHex}" stroke-width="1.15"/>
+    <text x="${nx.toFixed(1)}" y="${(ny+0.8).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${innerHex}" font-size="11.5" font-family="serif">${naSym}&#xFE0E;</text>
+  </svg>`;
+}
+
+function zndTxResolveLongitudes(t, natal, trans, aspDeg){
+  const fullSigns = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+  const signToBase = s => {
+    const idx = fullSigns.findIndex(x => x.toLowerCase() === String(s||"").trim().toLowerCase());
+    return idx >= 0 ? idx * 30 : null;
+  };
+  const fmtPos = deg => {
+    const n = ((deg % 360) + 360) % 360;
+    const si = Math.floor(n / 30);
+    const d = Math.floor(n % 30);
+    return `${d}° ${fullSigns[si]}`;
+  };
+  let naDeg = null, trDeg = null;
+  if(t && isFinite(Number(t.natal_longitude))) naDeg = Number(t.natal_longitude);
+  else if(t && isFinite(Number(t.natal_degree)) && signToBase(t.natal_sign) != null) naDeg = signToBase(t.natal_sign) + Number(t.natal_degree);
+  else if(typeof R_find === "function"){
+    const found = R_find(natal);
+    if(found){
+      if(isFinite(Number(found.fullDegree))) naDeg = Number(found.fullDegree);
+      else if(isFinite(Number(found.full_degree))) naDeg = Number(found.full_degree);
+      else if(signToBase(found.sign) != null) naDeg = signToBase(found.sign) + (isFinite(Number(found.normDegree)) ? Number(found.normDegree) : 15);
+    }
+  }
+  if(t && isFinite(Number(t.transit_longitude))) trDeg = Number(t.transit_longitude);
+  else if(t && isFinite(Number(t.transit_degree)) && signToBase(t.transit_sign) != null) trDeg = signToBase(t.transit_sign) + Number(t.transit_degree);
+
+  if(naDeg == null) naDeg = 254;
+  if(trDeg == null) trDeg = (naDeg + (Number(aspDeg) || 90)) % 360;
+  return { naDeg, trDeg, naPos: fmtPos(naDeg), trPos: fmtPos(trDeg) };
+}
+
+function zndTxSwitchWheelTab(mode){
+  const f = document.getElementById("znd-tx-fwheel-wrap");
+  const w = document.getElementById("znd-tx-fullwheel-wrap");
+  const bf = document.getElementById("znd-tx-vtab-f");
+  const bw = document.getElementById("znd-tx-vtab-w");
+  if(f) f.style.display = mode === "focused" ? "block" : "none";
+  if(w) w.style.display = mode === "full" ? "block" : "none";
+  if(bf) bf.classList.toggle("is-active", mode === "focused");
+  if(bw) bw.classList.toggle("is-active", mode === "full");
+}
+
+function zndTxToggleMethodView(show){
+  const main = document.getElementById("znd-tx-score-main");
+  const meth = document.getElementById("znd-tx-score-meth");
+  const box = document.querySelector("#znd-tx-mbd .znd-tx-mbox");
+  if(!main || !meth) return;
+  if(show){
+    main.classList.add("is-fading");
+    setTimeout(() => {
+      main.style.display = "none";
+      meth.classList.add("is-open");
+      if(box) box.scrollTop = 0;
+      requestAnimationFrame(() => meth.classList.remove("is-fading"));
+    }, 200);
+  } else {
+    meth.classList.add("is-fading");
+    setTimeout(() => {
+      meth.classList.remove("is-open");
+      main.style.display = "block";
+      if(box) box.scrollTop = 0;
+      requestAnimationFrame(() => main.classList.remove("is-fading"));
+    }, 200);
+  }
 }
 
 function zndTxOpenScoreModal(idx){
@@ -5591,57 +5933,117 @@ function zndTxOpenScoreModal(idx){
     bd.innerHTML = '<div class="znd-tx-mbox" role="dialog" aria-modal="true" style="max-width:560px"><button type="button" class="znd-tx-mclose" onclick="zndTxCloseScoreModal()" aria-label="Close">&times;</button><div id="znd-tx-mbody"></div></div>';
     document.body.appendChild(bd);
   }
+  const mbox = bd.querySelector(".znd-tx-mbox");
+  if(mbox) mbox.scrollTop = 0;
   const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
   const natal = t.natal || t.natal_planet || "";
   const trans = t.transit || t.transit_planet || "";
   const asp = t.aspect || "";
   const b = zndTxBreakdown(t);
-  const gMap = (typeof GLYPH !== "undefined") ? GLYPH : { Sun:"☉", Moon:"☽", Mercury:"☿", Venus:"♀", Mars:"♂", Jupiter:"♃", Saturn:"♄", Uranus:"♅", Neptune:"♆", Pluto:"♇", Ascendant:"↑" };
+  const gMap = (typeof GLYPH !== "undefined") ? GLYPH : { Sun:"☉", Moon:"☽", Mercury:"☿", Venus:"♀", Mars:"♂", Jupiter:"♃", Saturn:"♄", Uranus:"♅", Neptune:"♆", Pluto:"♇", Ascendant:"↑", MC:"MC" };
 
-  // Reuse cached API transit wheel SVG if available (0 extra API calls)
   let rawSvg = "";
   const wData = window.__rawTransitWheel && (window.__rawTransitWheel.data || window.__rawTransitWheel);
   if(wData){
     rawSvg = (wData.natal && wData.natal.svg) || wData.svg || wData.chart_svg || (wData.transit && wData.transit.svg) || "";
   }
-  const degShort = ({Conjunction:"0°",Sextile:"60°",Square:"90°",Trine:"120°",Opposition:"180°"})[asp] || "";
-  const wheelHtml = rawSvg ? `
+  const pos = zndTxResolveLongitudes(t, natal, trans, b.degNum);
+  const focusedSvg = zndTxRenderFocusedWheel(pos.trDeg, pos.naDeg, gMap[trans] || trans.slice(0,1), gMap[natal] || natal.slice(0,1), b.degNum);
+
+  const wheelHtml = `
     <div class="znd-tx-mwheel">
-      <div class="znd-tx-mwheel-svg" id="znd-tx-mwheel-slot" title="Tap to enlarge" onclick="zndTxZoomWheel()">${rawSvg}</div>
-      <div class="znd-tx-mtap">Tap chart to enlarge</div>
+      ${rawSvg ? `<div class="znd-tx-vtabs">
+        <button type="button" class="znd-tx-vtab is-active" id="znd-tx-vtab-f" onclick="zndTxSwitchWheelTab('focused')">Focused Chart</button>
+        <button type="button" class="znd-tx-vtab" id="znd-tx-vtab-w" onclick="zndTxSwitchWheelTab('full')">Full Wheel</button>
+      </div>` : ""}
+      <div id="znd-tx-fwheel-wrap">
+        <div class="znd-tx-fwheel">${focusedSvg}</div>
+        <div class="znd-tx-mtap"><span style="color:#C8AF70">&#9679;</span> Outer &middot; ${esc(trans)} ${esc(pos.trPos)} &nbsp;&nbsp;<span style="color:#C48F78">&#9679;</span> Inner &middot; ${esc(natal)} ${esc(pos.naPos)}</div>
+      </div>
+      ${rawSvg ? `<div id="znd-tx-fullwheel-wrap" style="display:none">
+        <div class="znd-tx-mwheel-svg" id="znd-tx-mwheel-slot" title="Tap to enlarge" onclick="zndTxZoomWheel()">${rawSvg}</div>
+        <div class="znd-tx-mtap">Full transit wheel &middot; Tap chart to enlarge</div>
+      </div>` : ""}
       <div class="znd-tx-mtags">
         <span class="znd-tx-mtag">${esc(gMap[natal]||"")} Natal ${esc(natal)} <span>+${b.nScore}%</span></span>
         <span class="znd-tx-mtag">${esc(gMap[trans]||"")} Transit ${esc(trans)} <span>+${b.pScore}%</span></span>
-        <span class="znd-tx-mtag">${esc(degShort)} ${esc(asp)} <span>+${b.aScore}%</span></span>
+        <span class="znd-tx-mtag">${esc(b.degTxt)} ${esc(asp)} <span>+${b.aScore}%</span></span>
       </div>
     </div>
-  ` : "";
+  `;
 
   const body = document.getElementById("znd-tx-mbody");
   if(body){
     body.innerHTML = `
-      <div style="margin-bottom:14px;padding:0 24px;text-align:center">
-        <div class="znd-tx-card-t" style="font-size:13.5px;line-height:1.45;color:#F3F1EC">Transit ${esc(trans)} &middot; ${esc(asp)} &middot; Natal ${esc(natal)} &mdash; Score</div>
+      <div id="znd-tx-score-main" class="znd-tx-pane">
+        <div style="margin-bottom:14px;padding:0 24px;text-align:center">
+          <div class="znd-tx-card-t" style="font-size:13.5px;line-height:1.45;color:#F3F1EC">Transit ${esc(trans)} &middot; ${esc(asp)} &middot; Natal ${esc(natal)} &mdash; Score</div>
+        </div>
+        ${wheelHtml}
+        <div class="znd-tx-mrow">
+          <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(gMap[natal]||"")}</span>${esc(b.nLabel)}</span><span class="znd-tx-mpts">+${b.nScore}% <span style="color:#8A857D">/ 40%</span></span></div>
+          <p class="znd-tx-mdesc">${esc(b.nNote)}</p>
+        </div>
+        <div class="znd-tx-mrow">
+          <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(gMap[trans]||"")}</span>${esc(b.pLabel)}</span><span class="znd-tx-mpts">+${b.pScore}% <span style="color:#8A857D">/ 35%</span></span></div>
+          <p class="znd-tx-mdesc">${esc(b.pNote)}</p>
+        </div>
+        <div class="znd-tx-mrow">
+          <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(b.degTxt||"∠")}</span>${esc(b.aLabel)}</span><span class="znd-tx-mpts">+${b.aScore}% <span style="color:#8A857D">/ 25%</span></span></div>
+          <p class="znd-tx-mdesc">${esc(b.aNote)}</p>
+        </div>
+        <div class="znd-tx-mtot">
+          <div class="znd-tx-mtot-sub">${esc(trans)} &middot; ${esc(asp)} &middot; ${esc(natal)}</div>
+          <div class="znd-tx-mtot-eq">Total Impact = ${b.nScore}% + ${b.pScore}% + ${b.aScore}% = ${b.total}%</div>
+          <div class="znd-tx-meth-wrap">
+            <button type="button" class="znd-tx-meth-btn" onclick="zndTxToggleMethodView(true)">View Scoring Methodology &amp; Sources &rarr;</button>
+          </div>
+        </div>
       </div>
-      ${wheelHtml}
-      <div class="znd-tx-mrow">
-        <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(gMap[natal]||"")}</span>${esc(b.nLabel)}</span><span class="znd-tx-mpts">+${b.nScore}% <span style="color:#8A857D">/ 40%</span></span></div>
-        <p class="znd-tx-mdesc">${esc(b.nNote)}</p>
-      </div>
-      <div class="znd-tx-mrow">
-        <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(gMap[trans]||"")}</span>${esc(b.pLabel)}</span><span class="znd-tx-mpts">+${b.pScore}% <span style="color:#8A857D">/ 35%</span></span></div>
-        <p class="znd-tx-mdesc">${esc(b.pNote)}</p>
-      </div>
-      <div class="znd-tx-mrow">
-        <div class="znd-tx-mrow-top"><span class="znd-tx-mname"><span class="znd-tx-msym">${esc(degShort||"∠")}</span>${esc(b.aLabel)}</span><span class="znd-tx-mpts">+${b.aScore}% <span style="color:#8A857D">/ 25%</span></span></div>
-        <p class="znd-tx-mdesc">${esc(b.aNote)}</p>
-      </div>
-      <div class="znd-tx-mtot">
-        <div class="znd-tx-mtot-sub">${esc(trans)} &middot; ${esc(asp)} &middot; ${esc(natal)}</div>
-        <div class="znd-tx-mtot-eq">Total Impact = ${b.nScore}% + ${b.pScore}% + ${b.aScore}% = ${b.total}%</div>
+
+      <div id="znd-tx-score-meth" class="znd-tx-mview znd-tx-pane is-fading">
+        <button type="button" class="znd-tx-mback" onclick="zndTxToggleMethodView(false)">&larr; Back to Score</button>
+        <div class="znd-tx-mh">Scoring Methodology &amp; Sources</div>
+        <p class="znd-tx-msec-p" style="margin-bottom:9px">Classical astrological texts establish the <strong>relative priority</strong> of transit factors rather than fixed numerical weights. Informed by <a class="znd-tx-cite" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/home.html" target="_blank" rel="noopener">Ptolemy’s Tetrabiblos</a>, <a class="znd-tx-cite" href="https://archive.org/details/b30338724" target="_blank" rel="noopener">Lilly’s Christian Astrology (1647)</a>, and <a class="znd-tx-cite" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA planetary orbital data</a>, ZENDIAC translates that established hierarchy into a standardized <strong>40% / 35% / 25%</strong> index.</p>
+        <p class="znd-tx-msec-p" style="margin-bottom:10px;color:#8A857D"><strong>Rationale for 40% / 35% / 25%:</strong> Natal sensitivity receives the largest share (<strong>40%</strong>) because the chart point contacted determines whether a transit is experienced personally; orbital duration follows closely (<strong>35%</strong>) because planetary speed governs whether an influence lasts hours or months; aspect geometry calibrates the final <strong>25%</strong> because all five major aspects constitute active contact, differing primarily in angular tension and expression.</p>
+        <div class="znd-tx-msec">
+          <div class="znd-tx-msec-t">1. Natal Sensitivity &middot; Max 40%</div>
+          <p class="znd-tx-msec-p">Following Ptolemy’s ranking of primary chart points in <a class="znd-tx-cite" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/home.html" target="_blank" rel="noopener">Tetrabiblos (Book III, Ch. 10)</a> and <a class="znd-tx-cite" href="https://archive.org/details/b30338724" target="_blank" rel="noopener">Christian Astrology (1647)</a>, contacts to the personal Luminaries and chart angles register most distinctly in daily life, whereas contacts to generational outer planets remain subtler.</p>
+          <div class="znd-tx-mgrid">
+            <span>Sun, Moon (Primary Luminaries)</span><b>40%</b>
+            <span>Ascendant (Rising Axis) / MC (Midheaven)</span><b>38% / 36%</b>
+            <span>Mercury, Venus, Mars (Personal Planets)</span><b>30%</b>
+            <span>Jupiter, Saturn (Social Planets)</span><b>26%</b>
+            <span>Uranus, Neptune, Pluto (Outer Planets)</span><b>22%</b>
+          </div>
+        </div>
+        <div class="znd-tx-msec">
+          <div class="znd-tx-msec-t">2. Orbital Duration &middot; Max 35%</div>
+          <p class="znd-tx-msec-p">Ordered strictly by sidereal orbital period from the <a class="znd-tx-cite" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener">NASA Planetary Fact Sheet</a>: slower outer planets remain within aspect orb for months to over a year, whereas faster inner bodies pass within days or hours.</p>
+          <div class="znd-tx-mgrid">
+            <span>Pluto (248.0 yrs) / Neptune (164.8 yrs)</span><b>35% / 34%</b>
+            <span>Uranus (84.0 yrs) / Saturn (29.5 yrs)</span><b>33% / 32%</b>
+            <span>Jupiter (11.9 yrs) / Mars (1.88 yrs)</span><b>30% / 27%</b>
+            <span>Sun (1.00 yr · Earth’s orbital cycle)</span><b>24%</b>
+            <span>Venus (224.7 d) / Mercury (88.0 d) / Moon (27.3 d)</span><b>22% / 20% / 15%</b>
+          </div>
+        </div>
+        <div class="znd-tx-msec">
+          <div class="znd-tx-msec-t">3. Aspect Geometry &middot; Max 25%</div>
+          <p class="znd-tx-msec-p">Derived from the five harmonic angles established in Ptolemy’s <a class="znd-tx-cite" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/home.html" target="_blank" rel="noopener">Tetrabiblos (Book I, Ch. 13)</a> and expanded in Kepler’s <a class="znd-tx-cite" href="https://archive.org/details/sil.135810.39088002800316" target="_blank" rel="noopener">Harmonices Mundi (1619)</a>, with minor aspects graded strictly below the five classical major angles.</p>
+          <div class="znd-tx-mgrid">
+            <span>0° Conjunction (Direct Union)</span><b>25%</b>
+            <span>90° Square &amp; 180° Opposition (Dynamic Tension)</span><b>22%</b>
+            <span>120° Trine (Harmonious Flow)</span><b>20%</b>
+            <span>60° Sextile (Constructive Opening)</span><b>18%</b>
+            <span>Minor Aspects (45°, 135°, 150°, 30°)</span><b>14%</b>
+          </div>
+        </div>
+        <div class="znd-tx-msec" style="padding-bottom:2px">
+          <p class="znd-tx-msec-p" style="font-size:11.2px;color:#8A857D">Astrology spans diverse classical and modern schools of interpretation. Should you hold a different view on these weightings or wish to suggest refinements, we warmly welcome your perspective — write to us anytime at <a class="znd-tx-cite" href="mailto:support@zendiac.us?subject=Transit%20Scoring%20Feedback">support@zendiac.us</a>.</p>
+        </div>
       </div>
     `;
-    // Best-effort highlight of matching planet glyphs inside API SVG text nodes
     const slot = document.getElementById("znd-tx-mwheel-slot");
     if(slot){
       const svgEl = slot.querySelector("svg");
@@ -5708,6 +6110,12 @@ renderTransits = function(list, when, opts){
   }
   const ranked = list.slice().sort((a,b) => zndTxScore(b) - zndTxScore(a));
   window._TX_RANKED = ranked;
+  let runCount = 1;
+  try {
+    runCount = (parseInt(localStorage.getItem("znd_tx_run_count") || "0", 10) || 0) + 1;
+    localStorage.setItem("znd_tx_run_count", String(runCount));
+  } catch(e){}
+  const cardOpts = { showPhotoCard: runCount >= 2, rotateOffset: Math.max(0, runCount - 1), usedTitles: {} };
   const top3 = ranked.slice(0, 3);
   const rest = ranked.slice(3);
   const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
@@ -5729,7 +6137,7 @@ renderTransits = function(list, when, opts){
             <h4 class="znd-tx-card-t">Transit ${esc(trans)} &middot; ${esc(asp)} &middot; Natal ${esc(natal)}</h4>
             ${pk ? `<span class="znd-tx-card-d">Peak ${esc(pk)}</span>` : ""}
           </div>
-          ${zndTxInnerHTML(natal, trans, asp)}
+          ${zndTxInnerHTML(natal, trans, asp, cardOpts)}
         </article>
       </div>
     `;
@@ -5753,7 +6161,7 @@ renderTransits = function(list, when, opts){
         </button>
         <div class="znd-tx-rbody">
           <div class="znd-tx-rbody-in">
-            ${zndTxInnerHTML(natal, trans, asp)}
+            ${zndTxInnerHTML(natal, trans, asp, cardOpts)}
           </div>
         </div>
       </div>
