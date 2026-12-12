@@ -6285,17 +6285,9 @@ renderTransits = function(list, when, opts){
     `;
   }).join("");
 
-  const big3Parts = [["Sun","Sun"],["Moon","Moon"],["Ascendant","Rising"]].map(([k,lbl]) => {
-    const f = (window._TX_NATAL || []).find(x => String(x && (x.planet || x.name) || "").toLowerCase() === k.toLowerCase());
-    return (f && f.sign) ? `${f.sign} ${lbl}` : "";
-  }).filter(Boolean);
-  const big3Html = big3Parts.length ? `<div class="znd-tx-big3line">${esc(big3Parts.join(" · "))}</div>` : "";
-
   el.innerHTML = chart + `
     <div class="znd-tx-head">
       <h3>Your Key Transits</h3>
-      <p>${esc(when || "")} &nbsp;&middot;&nbsp; Ranked by impact score</p>
-      ${big3Html}
     </div>
     <div class="znd-tx-cards">${top3Html}</div>
     ${rest.length ? `<div class="znd-tx-all">
