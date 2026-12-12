@@ -1745,7 +1745,8 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 .znd-tx-cite:hover{opacity:.85;border-bottom-color:#C8AF70}
 .znd-tx-auth{padding-left:0 !important;border-left:0 !important}
 .znd-tx-auth-row{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-areas:"img head" "img copy";column-gap:16px;row-gap:6px;align-items:start}
-.znd-tx-emb{grid-area:img;align-self:stretch;box-sizing:border-box;width:100%;min-height:104px;border:1px solid rgba(243,241,236,.26);background:#0D0D0B;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0}
+.znd-tx-emb{grid-area:img;align-self:stretch;box-sizing:border-box;width:100%;min-height:104px;border:1px solid rgba(243,241,236,.26);background:#0D0D0B;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:0;cursor:zoom-in;transition:border-color .2s}
+.znd-tx-emb:hover{border-color:rgba(243,241,236,.58)}
 .znd-tx-emb-img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;filter:grayscale(100%) contrast(1.12) brightness(0.86) sepia(8%);transition:filter .25s ease}
 .znd-tx-emb:hover .znd-tx-emb-img{filter:grayscale(100%) contrast(1.16) brightness(0.92) sepia(10%)}
 .znd-tx-emb-yr{position:absolute;bottom:0;left:0;right:0;padding:12px 4px 4px;background:linear-gradient(to top,rgba(8,8,7,.92) 35%,rgba(8,8,7,0) 100%);text-align:center;font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:rgba(243,241,236,.78);text-transform:uppercase;pointer-events:none}
@@ -1760,9 +1761,24 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 .znd-tx-stxt{flex:1;min-width:0}
 .znd-tx-sqcta{width:112px;height:112px;flex-shrink:0;border:1px solid rgba(243,241,236,.26);display:flex;flex-direction:column;text-decoration:none !important;overflow:hidden;background:#141413;transition:border-color .2s,transform .2s}
 .znd-tx-sqcta:hover{border-color:rgba(243,241,236,.62);transform:translateY(-1px)}
-.znd-tx-sqimg{height:80%;width:100%;overflow:hidden;background:#121210;display:flex;align-items:center;justify-content:center}
-.znd-tx-sqimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.znd-tx-sqlbl{height:20%;background:rgba(12,12,11,.95);border-top:1px solid rgba(243,241,236,.16);color:#F3F1EC;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.znd-tx-sqimg{height:80%;width:100%;overflow:hidden;background:#121210;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.znd-tx-sqimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .25s ease}
+.znd-tx-sqimg:hover img{transform:scale(1.04)}
+.znd-tx-sqlbl{height:20%;background:rgba(12,12,11,.95);border-top:1px solid rgba(243,241,236,.16);color:#F3F1EC;text-decoration:none !important;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:background-color .2s,color .2s}
+.znd-tx-sqlbl:hover{background:#F3F1EC;color:#080807}
+.znd-tx-big3line{font-family:var(--sans);font-size:11.5px;color:#8A857D;margin-top:5px;letter-spacing:.03em;opacity:.88}
+.znd-tx-imgbd{position:fixed;inset:0;z-index:1120;background:rgba(4,4,4,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility .26s ease}
+.znd-tx-imgbd.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.znd-tx-imgcard{width:min(90vw,420px);background:#0E0E0D;border:1px solid rgba(243,241,236,.24);padding:20px 20px 18px;position:relative;text-align:center;transform:translateY(8px);transition:transform .28s ease}
+.znd-tx-imgbd.is-open .znd-tx-imgcard{transform:translateY(0)}
+.znd-tx-imgclose{position:absolute;top:8px;right:10px;width:32px;height:32px;background:transparent;border:0;color:#8A857D;font-size:22px;line-height:1;cursor:pointer}
+.znd-tx-imgclose:hover{color:#F3F1EC}
+.znd-tx-imgpic{width:100%;max-height:56dvh;object-fit:contain;display:block;margin:8px auto 14px;background:#080807;border:1px solid rgba(243,241,236,.12)}
+.znd-tx-imgpic.is-portrait{filter:grayscale(100%) contrast(1.1) brightness(0.9) sepia(8%)}
+.znd-tx-imgtitle{font-family:var(--sans);font-size:13.5px;color:#F3F1EC;font-weight:500;line-height:1.45;margin:0 0 6px}
+.znd-tx-imgsub{font-family:var(--sans);font-size:11.5px;color:#8A857D;margin:0 0 14px}
+.znd-tx-imgcta{display:inline-block;padding:10px 26px;border:1px solid rgba(243,241,236,.42);color:#F3F1EC;text-decoration:none !important;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
+.znd-tx-imgcta:hover{background:#F3F1EC;color:#080807;border-color:#F3F1EC}
 @media (max-width:640px){
   .znd-tx-fwheel{width:220px;height:214px}
   .znd-tx-auth-row{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"img head" "copy copy";column-gap:12px;row-gap:12px;align-items:center}
@@ -3133,32 +3149,14 @@ function txDateCell(s){
   return `<span class="d-day">${TMON[+m[2]-1]} ${+m[3]}, ${m[1]}</span><span class="d-clock">${m[4]}:${m[5]}</span>`;
 }
 function txChartSection(opts){
-  const o=opts||{};
-  const natal=o.natal||[], meta=o.meta||{};
-  const find=n=>natal.find(x=>(x.planet||"")===n)||null;
-  const headline=[["Rising sign","Ascendant"],["Sun sign","Sun"],["Moon sign","Moon"]]
-    .map(([l,k])=>{ const p=find(k); if(!p||!p.sign) return ""; return `<div class="tx-item"><span class="tx-k">${l}</span><span class="tx-v"><span class="tx-signicon">${R_SIGN[p.sign]||"✦"}</span>${p.sign}</span></div>`; }).join("");
-  const box = `<div class="tx-chartcard">
-      <div class="tx-chart-nav">
-        <button class="tx-nav-arrow prev" onclick="txCycle(-1)" aria-label="Previous chart">&lsaquo;</button>
-        <div class="tx-chart-title" id="tx-chart-title"></div>
-        <button class="tx-nav-arrow next" onclick="txCycle(1)" aria-label="Next chart">&rsaquo;</button>
+  const box = `<div class="tx-chartcard" style="max-width:420px;margin:0 auto">
+      <div class="tx-chart-nav" style="justify-content:center">
+        <div class="tx-chart-title" id="tx-chart-title">Transit &times; Natal</div>
       </div>
-      <div class="tx-wheel-wrap" id="tx-wheel-wrap"></div>
+      <div class="tx-wheel-wrap" id="tx-wheel-wrap" style="cursor:zoom-in" title="Tap chart to enlarge" onclick="zndTxZoomWheel('top')"></div>
+      <div class="znd-tx-mtap" style="text-align:center;margin-top:8px;opacity:.6">Tap chart to enlarge</div>
     </div>`;
-  return `<div class="tx-chart">
-    ${box}
-    <div class="tx-info">
-      <div class="tx-card"><div class="tx-card-h">Personal details</div>
-        <div class="tx-row">
-          <div class="tx-item"><span class="tx-k">Date of birth</span><span class="tx-v">${meta.dob||"—"}</span></div>
-          <div class="tx-item"><span class="tx-k">Time of birth</span><span class="tx-v">${meta.time||"—"}</span></div>
-          <div class="tx-item"><span class="tx-k">Place of birth</span><span class="tx-v">${meta.place||"—"}</span></div>
-        </div>
-      </div>
-      ${headline?`<div class="tx-card"><div class="tx-card-h">Astrological details</div><div class="tx-row">${headline}</div></div>`:""}
-    </div>
-  </div>`;
+  return `<div class="tx-chart" style="display:block;margin-bottom:24px">${box}</div>`;
 }
 function txNormalizeWheel(root){
   const w=(root||document).querySelector('.tx-wheel svg');
@@ -5741,6 +5739,48 @@ function zndTxShortDate(s){
   return mons[(+m[2]||1)-1] + " " + (+m[3]);
 }
 
+function zndTxOpenImgModal(el){
+  if(!el) return;
+  const kind = el.getAttribute("data-znd-kind") || "product";
+  const src = el.getAttribute("data-znd-img") || "";
+  const fb = el.getAttribute("data-znd-fb") || "";
+  const title = el.getAttribute("data-znd-title") || "";
+  const sub = el.getAttribute("data-znd-sub") || "";
+  const url = el.getAttribute("data-znd-url") || "";
+  if(!src) return;
+
+  let bd = document.getElementById("znd-tx-imgbd");
+  if(!bd){
+    bd = document.createElement("div");
+    bd.id = "znd-tx-imgbd";
+    bd.className = "znd-tx-imgbd";
+    bd.onclick = function(e){ if(e.target === bd) zndTxCloseImgModal(); };
+    bd.innerHTML = '<div class="znd-tx-imgcard" role="dialog" aria-modal="true"><button type="button" class="znd-tx-imgclose" onclick="zndTxCloseImgModal()" aria-label="Close">&times;</button><div id="znd-tx-imgbody"></div></div>';
+    document.body.appendChild(bd);
+  }
+  const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
+  const body = document.getElementById("znd-tx-imgbody");
+  if(body){
+    const isPort = kind === "portrait";
+    const hiSrc = isPort ? src.replace(/width=\d+/i, "width=680") : src;
+    const ctaHtml = (!isPort && url)
+      ? `<a class="znd-tx-imgcta" href="${esc(url)}" target="_blank" rel="noopener" onclick="if(typeof zTrack==='function')zTrack('transit_view_piece_click',{stone:'${esc(title)}',card_mode:'photo_4a_lightbox',transport_type:'beacon'})">View Piece &rarr;</a>`
+      : (isPort && url ? `<a class="znd-tx-cite" style="font-size:11.5px" href="${esc(url)}" target="_blank" rel="noopener">Read Primary Source</a>` : "");
+    body.innerHTML = `
+      <img class="znd-tx-imgpic${isPort ? " is-portrait" : ""}" src="${esc(hiSrc)}" alt="${esc(title)}" referrerpolicy="no-referrer" onerror="if(this.dataset.fb!=='1'&&'${esc(fb)}'){this.dataset.fb='1';this.src='${esc(fb)}';}">
+      ${title ? `<div class="znd-tx-imgtitle">${esc(title)}</div>` : ""}
+      ${sub ? `<div class="znd-tx-imgsub">${esc(sub)}</div>` : ""}
+      ${ctaHtml}
+    `;
+  }
+  requestAnimationFrame(() => bd.classList.add("is-open"));
+}
+
+function zndTxCloseImgModal(){
+  const bd = document.getElementById("znd-tx-imgbd");
+  if(bd) bd.classList.remove("is-open");
+}
+
 function zndTxInnerHTML(natal, trans, asp, opts){
   const r = zndTxBuildReading(natal, trans, asp, opts);
   const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
@@ -5749,10 +5789,12 @@ function zndTxInnerHTML(natal, trans, asp, opts){
   const trackJs = `if(typeof zTrack==='function')zTrack('transit_view_piece_click',{natal:'${esc(natal)}',transit:'${esc(trans)}',aspect:'${esc(asp)}',stone:'${esc(r.stoneName)}',card_mode:'${showPhotoCard?"photo_4a":"text_btn"}',transport_type:'beacon'})`;
 
   const linkEl = showPhotoCard
-    ? `<a class="znd-tx-sqcta" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="${trackJs}" aria-label="View ${esc(r.stoneName)}">
-        <div class="znd-tx-sqimg"><img src="${esc(r.stoneImg)}" alt="${esc(r.stoneName)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${esc(r.stoneCdnImg)}';}"></div>
-        <div class="znd-tx-sqlbl">View Piece &rarr;</div>
-      </a>`
+    ? `<div class="znd-tx-sqcta">
+        <div class="znd-tx-sqimg" title="Tap to view larger photo" data-znd-kind="product" data-znd-img="${esc(r.stoneImg)}" data-znd-fb="${esc(r.stoneCdnImg)}" data-znd-title="${esc(r.stoneName)}" data-znd-sub="${esc(r.stoneWhy||"")}" data-znd-url="${esc(r.stoneUrl)}" onclick="zndTxOpenImgModal(this)">
+          <img src="${esc(r.stoneImg)}" alt="${esc(r.stoneName)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${esc(r.stoneCdnImg)}';}">
+        </div>
+        <a class="znd-tx-sqlbl" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="${trackJs}" aria-label="View ${esc(r.stoneName)}">View Piece &rarr;</a>
+      </div>`
     : `<a class="znd-tx-slink" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="${trackJs}">View Piece &rarr;</a>`;
 
   return `
@@ -5762,7 +5804,7 @@ function zndTxInnerHTML(natal, trans, asp, opts){
     </div>
     <div class="znd-tx-auth">
       <div class="znd-tx-auth-row">
-        <div class="znd-tx-emb" title="${esc(authMeta.display)} (Public Domain)">
+        <div class="znd-tx-emb" title="Tap to view larger engraving" data-znd-kind="portrait" data-znd-img="${esc(authMeta.img)}" data-znd-fb="${esc(authMeta.img)}" data-znd-title="${esc(authMeta.display)}" data-znd-sub="Public Domain Historical Engraving · ${esc(authMeta.era)}" data-znd-url="${esc(authMeta.url)}" onclick="zndTxOpenImgModal(this)">
           <img class="znd-tx-emb-img" src="${esc(authMeta.img)}" alt="${esc(authMeta.display)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
           <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;padding-bottom:14px">${authMeta.svg}</div>
           <span class="znd-tx-emb-yr">${esc(authMeta.era)}</span>
@@ -5787,8 +5829,8 @@ function zndTxInnerHTML(natal, trans, asp, opts){
   `;
 }
 
-function zndTxRenderFocusedWheel(trDeg, naDeg, trSym, naSym, aspDeg){
-  const cx=150, cy=150, rFrame=144, rOut=138, rBezIn=112, rTickIn=103, rHouseIn=91, rTr=78, rNa=54, rCore=27;
+function zndTxRenderFocusedWheel(trDeg, naDeg, trSym, naSym, aspDeg, showTrDeg, showNaDeg){
+  const cx=150, cy=150, rFrame=144, rOut=138, rBezIn=112, rTickIn=103, rHouseIn=91, rTr=82, rNa=50, rCore=25;
   const signs=["ARI","TAU","GEM","CAN","LEO","VIR","LIB","SCO","SAG","CAP","AQU","PIS"];
   const romans=["X","XI","XII","I","II","III","IV","V","VI","VII","VIII","IX"];
   const innerHex="#C48F78", innerSoft="rgba(196,143,120,0.11)", innerGlow="rgba(196,143,120,0.44)";
@@ -5875,12 +5917,12 @@ function zndTxRenderFocusedWheel(trDeg, naDeg, trSym, naSym, aspDeg){
     <line x1="${cx}" y1="${cy}" x2="${nRimX.toFixed(1)}" y2="${nRimY.toFixed(1)}" stroke="${innerGlow}" stroke-width="0.7" stroke-dasharray="2 2.5"/>
     <circle cx="${tRimX.toFixed(1)}" cy="${tRimY.toFixed(1)}" r="2.2" fill="#C8AF70"/>
     <circle cx="${nRimX.toFixed(1)}" cy="${nRimY.toFixed(1)}" r="2.2" fill="${innerHex}"/>
-    <text x="${tDegX.toFixed(1)}" y="${tDegY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(200,175,112,0.78)" font-size="6.8" font-family="DM Sans, sans-serif">${tDegInSign}°</text>
-    <text x="${nDegX.toFixed(1)}" y="${nDegY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(196,143,120,0.85)" font-size="6.8" font-family="DM Sans, sans-serif">${nDegInSign}°</text>
+    ${showTrDeg ? `<text x="${tDegX.toFixed(1)}" y="${tDegY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(200,175,112,0.78)" font-size="6.8" font-family="DM Sans, sans-serif">${tDegInSign}°</text>` : ''}
+    ${showNaDeg ? `<text x="${nDegX.toFixed(1)}" y="${nDegY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="rgba(196,143,120,0.85)" font-size="6.8" font-family="DM Sans, sans-serif">${nDegInSign}°</text>` : ''}
     <line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="url(#zTxChordG)" stroke-width="1.45"/>
     ${diff > 4 ? `<path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A 25 25 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="rgba(200,175,112,0.75)" stroke-width="1"/>
     <rect x="${(lx-14).toFixed(1)}" y="${(ly-7).toFixed(1)}" width="28" height="14" rx="2" fill="#0D0D0C" stroke="rgba(200,175,112,0.45)" stroke-width="0.7"/>
-    <text x="${lx.toFixed(1)}" y="${(ly+0.4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#C8AF70" font-size="8.2" font-weight="500" font-family="DM Sans, sans-serif">${aspDeg}°</text>` : ''}
+    <text x="${lx.toFixed(1)}" y="${(ly+0.4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#C8AF70" font-size="8.2" font-weight="500" font-family="DM Sans, sans-serif">${aspDeg}°</text>` : `<rect x="${((tx+nx)/2+12).toFixed(1)}" y="${((ty+ny)/2-7).toFixed(1)}" width="22" height="14" rx="2" fill="#0D0D0C" stroke="rgba(200,175,112,0.45)" stroke-width="0.7"/><text x="${((tx+nx)/2+23).toFixed(1)}" y="${((ty+ny)/2+0.4).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#C8AF70" font-size="8.2" font-weight="500" font-family="DM Sans, sans-serif">0°</text>`}
     <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="13.5" fill="#0F0E0C" stroke="rgba(200,175,112,0.38)" stroke-width="0.7"/>
     <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="10.8" fill="#151410" stroke="#C8AF70" stroke-width="1.15"/>
     <text x="${tx.toFixed(1)}" y="${(ty+0.8).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#C8AF70" font-size="11.5" font-family="serif">${trSym}&#xFE0E;</text>
@@ -5902,35 +5944,43 @@ function zndTxResolveLongitudes(t, natal, trans, aspDeg){
     const d = Math.floor(n % 30);
     return `${d}° ${fullSigns[si]}`;
   };
-  let naDeg = null, trDeg = null;
+  let naDeg = null, trDeg = null, naIsReal = false, trIsReal = false;
+  const normKey = s => {
+    const k = String(s||"").trim().toLowerCase();
+    if(k === "asc" || k === "rising" || k === "ascendant") return "ascendant";
+    if(k === "mc" || k === "midheaven") return "mc";
+    return k;
+  };
   const pickNatal = () => {
+    const target = normKey(natal);
     const arr = Array.isArray(window._TX_NATAL) ? window._TX_NATAL : [];
-    const hit = arr.find(x => String(x && (x.planet || x.name) || "").toLowerCase() === String(natal || "").toLowerCase());
+    const hit = arr.find(x => normKey(x && (x.planet || x.name)) === target);
     if(hit) return hit;
     return typeof R_find === "function" ? R_find(natal) : null;
   };
-  if(t && isFinite(Number(t.natal_longitude))) naDeg = Number(t.natal_longitude);
-  else if(t && isFinite(Number(t.natal_degree)) && signToBase(t.natal_sign) != null) naDeg = signToBase(t.natal_sign) + Number(t.natal_degree);
+  if(t && isFinite(Number(t.natal_longitude))){ naDeg = Number(t.natal_longitude); naIsReal = true; }
+  else if(t && isFinite(Number(t.natal_degree)) && signToBase(t.natal_sign) != null){ naDeg = signToBase(t.natal_sign) + Number(t.natal_degree); naIsReal = true; }
   else {
     const found = pickNatal();
     if(found){
-      if(isFinite(Number(found.fullDegree))) naDeg = Number(found.fullDegree);
-      else if(isFinite(Number(found.full_degree))) naDeg = Number(found.full_degree);
-      else if(isFinite(Number(found.longitude))) naDeg = Number(found.longitude);
+      if(isFinite(Number(found.fullDegree))){ naDeg = Number(found.fullDegree); naIsReal = true; }
+      else if(isFinite(Number(found.full_degree))){ naDeg = Number(found.full_degree); naIsReal = true; }
+      else if(isFinite(Number(found.longitude))){ naDeg = Number(found.longitude); naIsReal = true; }
       else if(signToBase(found.sign) != null){
         const rawD = found.normDegree != null ? found.normDegree : (found.norm_degree != null ? found.norm_degree : (found.degree != null ? found.degree : 15));
         const dNum = parseFloat(String(rawD).replace(/[^\d.]/g,""));
         naDeg = signToBase(found.sign) + (isFinite(dNum) ? (dNum % 30) : 15);
+        naIsReal = true;
       }
     }
   }
-  if(t && isFinite(Number(t.transit_longitude))) trDeg = Number(t.transit_longitude);
-  else if(t && isFinite(Number(t.transit_degree)) && signToBase(t.transit_sign) != null) trDeg = signToBase(t.transit_sign) + Number(t.transit_degree);
+  if(t && isFinite(Number(t.transit_longitude))){ trDeg = Number(t.transit_longitude); trIsReal = true; }
+  else if(t && isFinite(Number(t.transit_degree)) && signToBase(t.transit_sign) != null){ trDeg = signToBase(t.transit_sign) + Number(t.transit_degree); trIsReal = true; }
 
   const validAsp = (aspDeg != null && isFinite(Number(aspDeg))) ? Number(aspDeg) : 90;
   if(naDeg == null) naDeg = 254;
   if(trDeg == null) trDeg = (naDeg + validAsp) % 360;
-  return { naDeg, trDeg, naPos: fmtPos(naDeg), trPos: fmtPos(trDeg) };
+  return { naDeg, trDeg, naIsReal, trIsReal, naPos: naIsReal ? fmtPos(naDeg) : "", trPos: trIsReal ? fmtPos(trDeg) : "" };
 }
 
 function zndTxSwitchWheelTab(mode){
@@ -6004,7 +6054,9 @@ function zndTxOpenScoreModal(idx){
     rawSvg = (wData.natal && wData.natal.svg) || wData.svg || wData.chart_svg || (wData.transit && wData.transit.svg) || "";
   }
   const pos = zndTxResolveLongitudes(t, natal, trans, b.degNum);
-  const focusedSvg = zndTxRenderFocusedWheel(pos.trDeg, pos.naDeg, gMap[trans] || trans.slice(0,1), gMap[natal] || natal.slice(0,1), b.degNum);
+  const focusedSvg = zndTxRenderFocusedWheel(pos.trDeg, pos.naDeg, gMap[trans] || trans.slice(0,1), gMap[natal] || natal.slice(0,1), b.degNum, pos.trIsReal, pos.naIsReal);
+  const trLegend = pos.trPos ? `${trans} ${pos.trPos}` : `Transit ${trans} (${b.degTxt} ${asp})`;
+  const naLegend = pos.naPos ? `${natal} ${pos.naPos}` : `Natal ${natal}`;
 
   const wheelHtml = `
     <div class="znd-tx-mwheel">
@@ -6014,7 +6066,7 @@ function zndTxOpenScoreModal(idx){
       </div>` : ""}
       <div id="znd-tx-fwheel-wrap">
         <div class="znd-tx-fwheel" id="znd-tx-fwheel-slot" title="Tap to enlarge" onclick="zndTxZoomWheel('focused')">${focusedSvg}</div>
-        <div class="znd-tx-mtap"><span style="color:#C8AF70">&#9679;</span> Outer &middot; ${esc(trans)} ${esc(pos.trPos)} &nbsp;&nbsp;<span style="color:#C48F78">&#9679;</span> Inner &middot; ${esc(natal)} ${esc(pos.naPos)}</div>
+        <div class="znd-tx-mtap"><span style="color:#C8AF70">&#9679;</span> Outer &middot; ${esc(trLegend)} &nbsp;&nbsp;<span style="color:#C48F78">&#9679;</span> Inner &middot; ${esc(naLegend)}</div>
         <div class="znd-tx-mtap" style="margin-top:2px;font-size:9.5px;opacity:.6">Tap chart to enlarge</div>
       </div>
       ${rawSvg ? `<div id="znd-tx-fullwheel-wrap" style="display:none">
@@ -6138,7 +6190,10 @@ function zndTxCloseScoreModal(){
 
 function zndTxZoomWheel(kind){
   const isFocused = kind === "focused";
-  const slot = document.getElementById(isFocused ? "znd-tx-fwheel-slot" : "znd-tx-mwheel-slot");
+  const isTop = kind === "top";
+  const slot = isTop
+    ? document.querySelector("#tx-wheel-wrap .tx-wheel")
+    : document.getElementById(isFocused ? "znd-tx-fwheel-slot" : "znd-tx-mwheel-slot");
   if(!slot) return;
   let zb = document.getElementById("znd-tx-zoombd");
   if(!zb){
@@ -6230,10 +6285,17 @@ renderTransits = function(list, when, opts){
     `;
   }).join("");
 
+  const big3Parts = [["Sun","Sun"],["Moon","Moon"],["Ascendant","Rising"]].map(([k,lbl]) => {
+    const f = (window._TX_NATAL || []).find(x => String(x && (x.planet || x.name) || "").toLowerCase() === k.toLowerCase());
+    return (f && f.sign) ? `${f.sign} ${lbl}` : "";
+  }).filter(Boolean);
+  const big3Html = big3Parts.length ? `<div class="znd-tx-big3line">${esc(big3Parts.join(" · "))}</div>` : "";
+
   el.innerHTML = chart + `
     <div class="znd-tx-head">
       <h3>Your Key Transits</h3>
       <p>${esc(when || "")} &nbsp;&middot;&nbsp; Ranked by impact score</p>
+      ${big3Html}
     </div>
     <div class="znd-tx-cards">${top3Html}</div>
     ${rest.length ? `<div class="znd-tx-all">
