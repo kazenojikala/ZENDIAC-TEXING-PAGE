@@ -1711,6 +1711,8 @@ body.is-subscribed #R-email{display:none !important}
 .znd-tx-mtag{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(138,133,125,.28);background:#141413;padding:4px 9px;font-family:var(--sans);font-size:11px;color:#F3F1EC;line-height:1.2}
 .znd-tx-mtag span{color:#8A857D}
 .znd-tx-msym{display:inline-block;min-width:24px;text-align:center;color:#8A857D;margin-right:6px}
+.znd-tx-mtot-sub{font-size:11.5px;color:#8A857D;margin-bottom:4px;letter-spacing:.02em;font-weight:400}
+.znd-tx-mtot-eq{color:#F3F1EC;white-space:nowrap}
 @media (max-width:640px){
   .tx-info .tx-card:nth-child(2) .tx-row{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important;align-items:start}
   .tx-info .tx-card:nth-child(2) .tx-item{min-width:0}
@@ -1726,7 +1728,9 @@ body.is-subscribed #R-email{display:none !important}
   .znd-tx-mrow{padding:8px 0}
   .znd-tx-mname,.znd-tx-mpts{font-size:12px}
   .znd-tx-mdesc{font-size:11px;line-height:1.45}
-  .znd-tx-mtot{padding-top:11px;font-size:clamp(9.5px,2.9vw,12px);white-space:nowrap;letter-spacing:-.01em}
+  .znd-tx-mtot{padding-top:11px;font-size:12.5px}
+  .znd-tx-mtot-sub{font-size:11px;margin-bottom:3px}
+  .znd-tx-mtot-eq{font-size:12.5px;white-space:nowrap}
 }
 .znd-tx-zoombd{position:fixed;inset:0;z-index:1100;background:rgba(4,4,4,.92);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;cursor:zoom-out}
 .znd-tx-zoombd.is-open{opacity:1;visibility:visible;pointer-events:auto}
@@ -5633,7 +5637,8 @@ function zndTxOpenScoreModal(idx){
         <p class="znd-tx-mdesc">${esc(b.aNote)}</p>
       </div>
       <div class="znd-tx-mtot">
-        Total Impact = ${esc(trans)} &middot; ${esc(asp)} &middot; ${esc(natal)} = ${b.nScore}% + ${b.pScore}% + ${b.aScore}% = ${b.total}%
+        <div class="znd-tx-mtot-sub">${esc(trans)} &middot; ${esc(asp)} &middot; ${esc(natal)}</div>
+        <div class="znd-tx-mtot-eq">Total Impact = ${b.nScore}% + ${b.pScore}% + ${b.aScore}% = ${b.total}%</div>
       </div>
     `;
     // Best-effort highlight of matching planet glyphs inside API SVG text nodes
