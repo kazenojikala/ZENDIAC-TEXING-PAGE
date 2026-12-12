@@ -1756,6 +1756,8 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 .znd-tx-auth-era{display:none;color:#8A857D;font-size:11px;letter-spacing:.03em}
 .znd-tx-auth-copy{grid-area:copy;min-width:0}
 .znd-tx-sprice{font-family:var(--sans);font-size:11.5px;color:#C8AF70;margin-top:5px;letter-spacing:.02em}
+.znd-tx-stone{flex-wrap:nowrap !important}
+.znd-tx-stxt{flex:1;min-width:0}
 .znd-tx-sqcta{width:112px;height:112px;flex-shrink:0;border:1px solid rgba(243,241,236,.26);display:flex;flex-direction:column;text-decoration:none !important;overflow:hidden;background:#141413;transition:border-color .2s,transform .2s}
 .znd-tx-sqcta:hover{border-color:rgba(243,241,236,.62);transform:translateY(-1px)}
 .znd-tx-sqimg{height:80%;width:100%;overflow:hidden;background:#121210;display:flex;align-items:center;justify-content:center}
@@ -5776,7 +5778,7 @@ function zndTxInnerHTML(natal, trans, asp, opts){
       </div>
     </div>
     <div class="znd-tx-stone">
-      <div style="flex:1;min-width:190px">
+      <div class="znd-tx-stxt">
         <div class="znd-tx-shead">Paired Stone &middot; ${esc(r.stoneName)}</div>
         ${r.stoneWhy ? `<p class="znd-tx-swhy">${esc(r.stoneWhy)}</p>` : ""}
       </div>
@@ -5901,21 +5903,33 @@ function zndTxResolveLongitudes(t, natal, trans, aspDeg){
     return `${d}° ${fullSigns[si]}`;
   };
   let naDeg = null, trDeg = null;
+  const pickNatal = () => {
+    const arr = Array.isArray(window._TX_NATAL) ? window._TX_NATAL : [];
+    const hit = arr.find(x => String(x && (x.planet || x.name) || "").toLowerCase() === String(natal || "").toLowerCase());
+    if(hit) return hit;
+    return typeof R_find === "function" ? R_find(natal) : null;
+  };
   if(t && isFinite(Number(t.natal_longitude))) naDeg = Number(t.natal_longitude);
   else if(t && isFinite(Number(t.natal_degree)) && signToBase(t.natal_sign) != null) naDeg = signToBase(t.natal_sign) + Number(t.natal_degree);
-  else if(typeof R_find === "function"){
-    const found = R_find(natal);
+  else {
+    const found = pickNatal();
     if(found){
       if(isFinite(Number(found.fullDegree))) naDeg = Number(found.fullDegree);
       else if(isFinite(Number(found.full_degree))) naDeg = Number(found.full_degree);
-      else if(signToBase(found.sign) != null) naDeg = signToBase(found.sign) + (isFinite(Number(found.normDegree)) ? Number(found.normDegree) : 15);
+      else if(isFinite(Number(found.longitude))) naDeg = Number(found.longitude);
+      else if(signToBase(found.sign) != null){
+        const rawD = found.normDegree != null ? found.normDegree : (found.norm_degree != null ? found.norm_degree : (found.degree != null ? found.degree : 15));
+        const dNum = parseFloat(String(rawD).replace(/[^\d.]/g,""));
+        naDeg = signToBase(found.sign) + (isFinite(dNum) ? (dNum % 30) : 15);
+      }
     }
   }
   if(t && isFinite(Number(t.transit_longitude))) trDeg = Number(t.transit_longitude);
   else if(t && isFinite(Number(t.transit_degree)) && signToBase(t.transit_sign) != null) trDeg = signToBase(t.transit_sign) + Number(t.transit_degree);
 
+  const validAsp = (aspDeg != null && isFinite(Number(aspDeg))) ? Number(aspDeg) : 90;
   if(naDeg == null) naDeg = 254;
-  if(trDeg == null) trDeg = (naDeg + (Number(aspDeg) || 90)) % 360;
+  if(trDeg == null) trDeg = (naDeg + validAsp) % 360;
   return { naDeg, trDeg, naPos: fmtPos(naDeg), trPos: fmtPos(trDeg) };
 }
 
@@ -6145,6 +6159,7 @@ function zndTxZoomWheel(kind){
 
 renderTransits = function(list, when, opts){
   window._TX_LAST = { list: list || [], when: when || "" };
+  window._TX_NATAL = (opts && Array.isArray(opts.natal)) ? opts.natal : [];
   const el = document.getElementById("transit-results");
   if(!el) return;
   el.classList.remove("result-appear"); void el.offsetWidth; el.classList.add("result-appear");
