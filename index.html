@@ -1515,11 +1515,12 @@ body.is-subscribed #R-email{display:none !important}
   .znd-tx-bridge-inner{padding:24px 18px 22px}
   .znd-tx-bridge-title{font-size:19.5px}
 }
-#natal-transit .field input[type=email]{font-size:15px;min-height:44px;padding:10px 13px;border-radius:2px;background:#0a0a0b;border:1px solid rgba(233,231,225,.16);color:var(--body);font-family:var(--sans);width:100%;color-scheme:dark;transition:border-color .2s}
+#natal-transit .field input[type=email],
+#natal-transit .field input[type=date]{font-size:15px;min-height:44px;padding:10px 13px;border-radius:2px;background:#0a0a0b;border:1px solid rgba(233,231,225,.16);color:var(--body);font-family:var(--sans);width:100%;color-scheme:dark;transition:border-color .2s}
 #natal-transit .field input[type=email]::placeholder{color:#5e5850;transition:opacity .22s ease}
 #natal-transit .field input[type=email]:hover::placeholder,#natal-transit .field input[type=email]:focus::placeholder{opacity:0}
-#natal-transit .field input[type=email]:focus{outline:none;border-color:var(--gold-deep)}
-#natal-transit .field.has-err input[type=email]{border-color:var(--req)}
+#natal-transit .field input[type=email]:focus,#natal-transit .field input[type=date]:focus{outline:none;border-color:var(--gold-deep)}
+#natal-transit .field.has-err input[type=email],#natal-transit .field.has-err input[type=text],#natal-transit .field.has-err .sel{border-color:var(--req)}
 /* Two-tone editorial Transit redesign (#F3F1EC + #8A857D) */
 #natal-transit{max-width:660px;margin:0 auto 24px}
 #natal-transit .module-head{text-align:center;margin-bottom:26px}
@@ -1725,7 +1726,7 @@ body.is-subscribed #R-email{display:none !important}
   .znd-tx-mrow{padding:8px 0}
   .znd-tx-mname,.znd-tx-mpts{font-size:12px}
   .znd-tx-mdesc{font-size:11px;line-height:1.45}
-  .znd-tx-mtot{padding-top:11px;font-size:12.5px}
+  .znd-tx-mtot{padding-top:11px;font-size:clamp(9.5px,2.9vw,12px);white-space:nowrap;letter-spacing:-.01em}
 }
 .znd-tx-zoombd{position:fixed;inset:0;z-index:1100;background:rgba(4,4,4,.92);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease;cursor:zoom-out}
 .znd-tx-zoombd.is-open{opacity:1;visibility:visible;pointer-events:auto}
@@ -1990,6 +1991,7 @@ body.is-subscribed #R-email{display:none !important}
             <select class="sel empty" id="t-dob-y" aria-label="Year of birth"></select>
           </div>
           <input id="t-date" type="hidden">
+          <div class="field-err" id="te-date" role="alert"></div>
         </div>
         <div class="field" id="tf-time"><label id="tl-time">Birth time</label>
           <div class="sel-row sel-time" id="t-time-row" role="group" aria-labelledby="tl-time">
@@ -2002,6 +2004,7 @@ body.is-subscribed #R-email{display:none !important}
         </div>
         <div class="field full" id="tf-place"><label for="t-place">Birth city</label>
           <input id="t-place" class="acplace" type="text" placeholder="City or town" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false">
+          <div class="field-err" id="te-place" role="alert"></div>
         </div>
         <div class="field full" id="tf-tdate"><label>Date to explore</label>
           <div class="znd-tx-qrow" role="group" aria-label="Transit date">
@@ -2010,12 +2013,12 @@ body.is-subscribed #R-email{display:none !important}
             <button type="button" class="znd-tx-qbtn" data-tx-q="pick" onclick="zndTxPickQuick('pick',this)">Pick Date</button>
           </div>
           <div class="znd-tx-pickwrap" id="t-pick-wrap">
-            <input id="t-tdate" class="dpick" type="text" readonly placeholder="yyyy/mm/dd" autocomplete="off">
+            <input id="t-tdate" type="date" aria-label="Pick a transit date">
           </div>
           <input id="t-ttime" type="hidden" value="12:00">
         </div>
         <div class="field full" id="tf-email"><label for="t-email">Email address</label>
-          <input id="t-email" type="email" inputmode="email" autocomplete="email" placeholder="For your saved reading &amp; weekly timing note" aria-label="Email address">
+          <input id="t-email" type="email" inputmode="email" autocomplete="email" placeholder="For your reading &amp; weekly transits" aria-label="Email address">
           <div class="field-err" id="te-email" role="alert"></div>
         </div>
       </div>
@@ -2132,7 +2135,7 @@ body.is-subscribed #R-email{display:none !important}
         <div id="R-sn-form">
           <div class="znd-studio-note-title">We’d love your thoughts — every note helps us improve.</div>
           <div class="znd-studio-note-row">
-            <input type="text" id="R-sn-input" class="znd-studio-note-input" maxlength="1000" aria-label="Share your thoughts with ZENDIAC Studio" placeholder="Share feedback or a stone you’d love to see…" onkeydown="if(event.key==='Enter'){event.preventDefault();zndSubmitStudioNote();}">
+            <input type="text" id="R-sn-input" class="znd-studio-note-input" maxlength="1000" aria-label="Share your thoughts with ZENDIAC Studio" placeholder="Share feedback or a stone request…" onkeydown="if(event.key==='Enter'){event.preventDefault();zndSubmitStudioNote();}">
             <button type="button" id="R-sn-btn" class="znd-studio-note-btn" onclick="zndSubmitStudioNote()">Send</button>
           </div>
           <div id="R-sn-msg" class="znd-studio-note-msg"></div>
@@ -2863,7 +2866,7 @@ try{
 return _bp;}
 function transitPayload(){
   const now=new Date();
-  const d=splitDate(val("t-tdate")), t=splitTime(val("t-ttime"));
+  const d=splitDate(String(val("t-tdate")||"").replace(/-/g,"/")), t=splitTime(val("t-ttime"));
   // bulletproof transit moment: use what's typed; otherwise fall back to now/noon.
   const TY=(+d.year>0)?+d.year:now.getFullYear();
   const TM=(+d.month>0)?+d.month:now.getMonth()+1;
@@ -3004,11 +3007,11 @@ function renderPlacements(list, hasTime){
 
 async function runTransit(){
   const p=transitPayload();
-  const teErr=document.getElementById("te-email"), tfEmail=document.getElementById("tf-email");
-  if(teErr) teErr.textContent="";
-  if(tfEmail) tfEmail.classList.remove("has-err");
-  if(!CONFIG.demoMode && !p.date){ toast("Add your birth date first (or pull it from Part One)."); return; }
-  if(!CONFIG.demoMode && !(p.placeData&&p.placeData.lat!=null)){ toast("Pick your birth place from the dropdown so we get the exact coordinates."); return; }
+  const tErr=(k,msg)=>{ const f=document.getElementById("tf-"+k), e=document.getElementById("te-"+k); if(e) e.textContent=msg; if(f) f.classList.add("has-err"); };
+  ["date","place","email"].forEach(k=>{ const f=document.getElementById("tf-"+k), e=document.getElementById("te-"+k); if(e) e.textContent=""; if(f) f.classList.remove("has-err"); });
+  let bad=null;
+  if(!CONFIG.demoMode && !p.date){ tErr("date","Choose the month, day, and year you were born."); bad=bad||"date"; }
+  if(!CONFIG.demoMode && !(p.placeData&&p.placeData.lat!=null)){ tErr("place", val("t-place") ? "Choose your birth city from the dropdown list." : "Enter the city or town where you were born."); bad=bad||"place"; }
   let savedEmail="";
   try{ savedEmail=(localStorage.getItem("znd_lead_email")||"").trim(); }catch(e){}
   const alreadySub = !!savedEmail || document.body.classList.contains("is-subscribed") || (typeof zndIsSubscribed==="function" && zndIsSubscribed()) || !!window._ZND_TX_AUTO;
@@ -3016,10 +3019,12 @@ async function runTransit(){
   const tEmail=(tEmailEl&&tEmailEl.value||"").trim();
   if(!CONFIG.demoMode && !alreadySub){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(tEmail)){
-      if(teErr) teErr.textContent = tEmail ? "Please enter a valid email address." : "Enter your email address to unlock your transit reading.";
-      if(tfEmail){ tfEmail.classList.add("has-err"); tfEmail.scrollIntoView({behavior:"smooth",block:"center"}); }
-      return;
+      tErr("email", tEmail ? "Please enter a valid email address." : "Enter your email address to unlock your transit reading.");
+      bad=bad||"email";
     }
+  }
+  if(bad){ const f=document.getElementById("tf-"+bad); if(f) f.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(!CONFIG.demoMode && !alreadySub){
     try{ localStorage.setItem("znd_lead_email", tEmail); }catch(e){}
     document.body.classList.add("is-subscribed");
     if(typeof zndSyncBirthToKlaviyo==="function") zndSyncBirthToKlaviyo(tEmail, p, "Viewed Personal Transits");
@@ -3227,7 +3232,7 @@ function reuseBirth(){
 }
 
 /* boot */
-["t-date","t-tdate"].forEach(id=>{const el=document.getElementById(id); if(el) attachDatePicker(el);});
+["t-date"].forEach(id=>{const el=document.getElementById(id); if(el) attachDatePicker(el);});
 ["t-time","t-ttime"].forEach(id=>{const el=document.getElementById(id); if(el) attachTimeMask(el);});
 ["b-place","t-place"].forEach(id=>{const el=document.getElementById(id); if(el) attachPlaceAC(el);});
 {const td=document.getElementById("t-tdate"); if(td && td._dpSetToday) td._dpSetToday();}
@@ -5777,11 +5782,14 @@ function zndTxPickQuick(mode, btn){
   const now = new Date();
   if(mode === "pick"){
     if(wrap) wrap.classList.add("is-open");
-    if(td) td.focus();
+    if(td && !td.value){
+      td.value = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+    }
+    if(td){ try{ if(typeof td.showPicker === "function") td.showPicker(); else td.focus(); }catch(e){ td.focus(); } }
   } else {
     if(wrap) wrap.classList.remove("is-open");
     const target = new Date(now.getTime() + (mode === "week" ? 3*86400000 : 0));
-    const fmt = target.getFullYear() + "/" + String(target.getMonth()+1).padStart(2,"0") + "/" + String(target.getDate()).padStart(2,"0");
+    const fmt = target.getFullYear() + "-" + String(target.getMonth()+1).padStart(2,"0") + "-" + String(target.getDate()).padStart(2,"0");
     if(td) td.value = fmt;
   }
 }
@@ -5888,7 +5896,7 @@ function zndTxPickQuick(mode, btn){
     }
   }
 
-  // Seamless jump from Basic reading footer -> /transit (auto-fill + auto-run, zero re-entry)
+  // Seamless jump from Basic reading footer -> /transit (hide stale basic reading, scroll to top, auto-fill + auto-run)
   window.zndJumpToTransits = function(){
     if(typeof zTrack === "function") zTrack("basic_to_transit_click", { from_section: "basic_footer_bridge" });
     let bd = null;
@@ -5897,16 +5905,37 @@ function zndTxPickQuick(mode, btn){
     } else {
       try{ bd = JSON.parse(localStorage.getItem("znd_birth_details") || "null"); }catch(e){}
     }
+    const rd = document.getElementById("reading");
+    if(rd) rd.style.display = "none";
+    document.body.classList.remove("reading-on");
     if(typeof goToModule === "function") goToModule("transit");
     if(bd) applyBirthToTransit(bd);
     window._ZND_TX_AUTO = true;
+    try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(e){ window.scrollTo(0, 0); }
     setTimeout(()=>{
       const p = typeof transitPayload === "function" ? transitPayload() : null;
       if(p && p.date && p.placeData && p.placeData.lat != null && typeof runTransit === "function"){
         runTransit();
       }
-    }, 220);
+    }, 240);
   };
+
+  // Clear inline errors as user fills birth date or city
+  [mEl,dEl,yEl].forEach(s => s.addEventListener("change", ()=>{
+    if(dateHid && dateHid.value){
+      const er = document.getElementById("te-date"), fw = document.getElementById("tf-date");
+      if(er) er.textContent = "";
+      if(fw) fw.classList.remove("has-err");
+    }
+  }));
+  const tPlaceInput = document.getElementById("t-place");
+  if(tPlaceInput){
+    tPlaceInput.addEventListener("input", ()=>{
+      const er = document.getElementById("te-place"), fw = document.getElementById("tf-place");
+      if(er) er.textContent = "";
+      if(fw) fw.classList.remove("has-err");
+    });
+  }
 
   // Hide transit email field immediately for returning subscribers
   try{
