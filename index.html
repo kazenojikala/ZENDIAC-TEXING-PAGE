@@ -1767,17 +1767,24 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 .znd-tx-sqlbl{height:20%;background:rgba(12,12,11,.95);border-top:1px solid rgba(243,241,236,.16);color:#F3F1EC;text-decoration:none !important;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:background-color .2s,color .2s}
 .znd-tx-sqlbl:hover{background:#F3F1EC;color:#080807}
 .znd-tx-big3line{font-family:var(--sans);font-size:11.5px;color:#8A857D;margin-top:5px;letter-spacing:.03em;opacity:.88}
-.znd-tx-imgbd{position:fixed;inset:0;z-index:1120;background:rgba(4,4,4,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility .26s ease}
+.znd-tx-imgbd{position:fixed;inset:0;z-index:1120;background:rgba(4,4,4,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s ease,visibility .26s ease}
 .znd-tx-imgbd.is-open{opacity:1;visibility:visible;pointer-events:auto}
-.znd-tx-imgcard{width:min(90vw,420px);background:#0E0E0D;border:1px solid rgba(243,241,236,.24);padding:20px 20px 18px;position:relative;text-align:center;transform:translateY(8px);transition:transform .28s ease}
+.znd-tx-imgcard{width:min(92vw,440px);max-height:84dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;background:#0E0E0D;border:1px solid rgba(243,241,236,.24);padding:20px 20px 18px;position:relative;text-align:left;transform:translateY(8px);transition:transform .28s ease;scrollbar-width:thin;scrollbar-color:rgba(138,133,125,.24) #0E0E0D}
+.znd-tx-imgcard::-webkit-scrollbar{width:5px}
+.znd-tx-imgcard::-webkit-scrollbar-track{background:#0E0E0D}
+.znd-tx-imgcard::-webkit-scrollbar-thumb{background:rgba(138,133,125,.24);border-radius:3px}
 .znd-tx-imgbd.is-open .znd-tx-imgcard{transform:translateY(0)}
-.znd-tx-imgclose{position:absolute;top:8px;right:10px;width:32px;height:32px;background:transparent;border:0;color:#8A857D;font-size:22px;line-height:1;cursor:pointer}
+.znd-tx-imgclose{position:absolute;top:8px;right:10px;z-index:2;width:32px;height:32px;background:transparent;border:0;color:#8A857D;font-size:22px;line-height:1;cursor:pointer}
 .znd-tx-imgclose:hover{color:#F3F1EC}
-.znd-tx-imgpic{width:100%;max-height:56dvh;object-fit:contain;display:block;margin:8px auto 14px;background:#080807;border:1px solid rgba(243,241,236,.12)}
+.znd-tx-imgpic{width:100%;max-height:36dvh;object-fit:contain;display:block;margin:6px auto 14px;background:#080807;border:1px solid rgba(243,241,236,.12)}
 .znd-tx-imgpic.is-portrait{filter:grayscale(100%) contrast(1.1) brightness(0.9) sepia(8%)}
-.znd-tx-imgtitle{font-family:var(--sans);font-size:13.5px;color:#F3F1EC;font-weight:500;line-height:1.45;margin:0 0 6px}
-.znd-tx-imgsub{font-family:var(--sans);font-size:11.5px;color:#8A857D;margin:0 0 14px}
-.znd-tx-imgcta{display:inline-block;padding:10px 26px;border:1px solid rgba(243,241,236,.42);color:#F3F1EC;text-decoration:none !important;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
+.znd-tx-imgtitle{font-family:var(--serif);font-size:17px;color:#F3F1EC;font-weight:400;line-height:1.35;margin:0 0 4px;text-align:center}
+.znd-tx-imgsub{font-family:var(--sans);font-size:11px;color:#8A857D;margin:0 0 14px;text-align:center;letter-spacing:.03em}
+.znd-tx-imgsec{border-top:1px solid rgba(255,255,255,.07);padding:10px 0}
+.znd-tx-imgsec-k{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#C8AF70;margin-bottom:4px}
+.znd-tx-imgsec-p{font-family:var(--sans);font-size:12px;line-height:1.62;color:#C8C3BA;margin:0}
+.znd-tx-imgfoot{margin-top:14px;text-align:center}
+.znd-tx-imgcta{display:inline-block;padding:10px 28px;border:1px solid rgba(243,241,236,.42);color:#F3F1EC;text-decoration:none !important;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
 .znd-tx-imgcta:hover{background:#F3F1EC;color:#080807;border-color:#F3F1EC}
 @media (max-width:640px){
   .znd-tx-fwheel{width:220px;height:214px}
@@ -5530,44 +5537,56 @@ const ZND_TX_FALLBACK_STONE = {
 
 const ZND_TX_AUTH_META = {
   "Ptolemy · Tetrabiblos": {
-    display: "Ptolemy, Tetrabiblos",
+    display: "Claudius Ptolemy, Tetrabiblos",
+    shortDisplay: "Ptolemy, Tetrabiblos",
     url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ptolemy/Tetrabiblos/home.html",
     era: "c. 150 CE",
+    standing: "Written in 2nd-century Alexandria, Ptolemy’s four-book Tetrabiblos is the cornerstone treatise of Western astrology — codifying the geometric aspect and planetary hierarchy still used nearly two millennia later.",
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/Ptolemy_16century.jpg?width=260",
     svg: '<svg width="46" height="50" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="22" stroke="rgba(200,175,112,0.55)" stroke-width="0.9"/><ellipse cx="28" cy="28" rx="22" ry="8" transform="rotate(-24 28 28)" stroke="#C8AF70" stroke-width="0.9"/><circle cx="28" cy="28" r="2.8" fill="#C8AF70"/></svg>'
   },
   "Lilly · Christian Astrology": {
     display: "William Lilly, Christian Astrology",
+    shortDisplay: "William Lilly, Christian Astrology",
     url: "https://archive.org/details/b30338724",
     era: "1647",
+    standing: "Published in London in 1647, William Lilly’s Christian Astrology is the most influential English-language manual of traditional astrology, prized for its clear, practical method of reading planetary contacts.",
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/William_Lilly.jpg?width=260",
     svg: '<svg width="46" height="50" viewBox="0 0 56 62" fill="none"><rect x="10" y="10" width="36" height="36" stroke="rgba(200,175,112,0.52)" stroke-width="0.9"/><circle cx="28" cy="28" r="10" stroke="#C8AF70" stroke-width="0.9"/></svg>'
   },
   "Kepler · Harmonices Mundi": {
     display: "Johannes Kepler, Harmonices Mundi",
+    shortDisplay: "Johannes Kepler, Harmonices Mundi",
     url: "https://archive.org/details/sil.135810.39088002800316",
     era: "1619",
+    standing: "Astronomer and mathematician Johannes Kepler’s 1619 Harmonices Mundi bridged mathematical orbital laws with geometric aspect theory, refining both major and subtle harmonic angles.",
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Kepler,_portrait_by_Hans_von_Aachen.jpg?width=260",
     svg: '<svg width="46" height="50" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.45)" stroke-width="0.8"/><polygon points="28,7 46,39 10,39" stroke="#C8AF70" stroke-width="0.9"/></svg>'
   },
   "Valens · Anthologies": {
     display: "Vettius Valens, Anthologies",
+    shortDisplay: "Vettius Valens, Anthologies",
     url: "https://en.wikipedia.org/wiki/Vettius_Valens",
     era: "c. 160 CE",
+    standing: "A practicing 2nd-century Hellenistic astrologer, Vettius Valens authored the Anthologies — the richest surviving collection of real worked charts and classical timing techniques from antiquity.",
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/Hipparchus_with_his_astrolabe.jpg?width=260",
     svg: '<svg width="46" height="50" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.52)" stroke-width="0.9"/><line x1="7" y1="28" x2="49" y2="28" stroke="#C8AF70" stroke-width="0.9"/></svg>'
   },
   "Maternus · Mathesis": {
     display: "Firmicus Maternus, Mathesis",
+    shortDisplay: "Firmicus Maternus, Mathesis",
     url: "https://en.wikipedia.org/wiki/Firmicus_Maternus",
     era: "1499 Ed.",
+    standing: "Composed in the 4th century CE and printed in Venice in 1499, Firmicus Maternus’s eight-book Mathesis is the most comprehensive surviving Latin textbook of classical Roman astrology.",
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/FIRMICUS_MATERNUS,_Mathesis_(De_nativitatibus).jpg?width=260",
     svg: '<svg width="46" height="50" viewBox="0 0 56 62" fill="none"><circle cx="28" cy="28" r="21" stroke="rgba(200,175,112,0.48)" stroke-width="0.9"/><circle cx="20" cy="28" r="3" stroke="#C8AF70" stroke-width="0.9"/></svg>'
   },
   "Manilius · Astronomica": {
     display: "Marcus Manilius, Astronomica",
+    shortDisplay: "Marcus Manilius, Astronomica",
     url: "https://en.wikipedia.org/wiki/Marcus_Manilius",
     era: "c. 15 CE",
+    standing: "Written in early Imperial Rome, Marcus Manilius’s five-book Astronomica is the earliest complete surviving treatise on celestial order, zodiac symmetry, and planetary influence.",
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/Manilius.jpg?width=260",
     svg: '<svg width="46" height="50" viewBox="0 0 56 62" fill="none"><ellipse cx="28" cy="28" rx="21" ry="10" stroke="#C8AF70" stroke-width="0.9"/><circle cx="28" cy="28" r="2.8" fill="#C8AF70"/></svg>'
   }
@@ -5641,7 +5660,9 @@ function zndTxBuildReading(natal, trans, asp, opts){
   return {
     reading, authLabel: auth.label, quote: auth.quote, bridge: auth.bridge,
     stoneName, stoneWhy, stoneUrl, stoneImg: resolved.img, stoneCdnImg: resolved.cdnImg,
-    stonePrice: resolved.price, stoneCatLabel: resolved.catLabel, useModal: false
+    stonePrice: resolved.price, stoneCatLabel: resolved.catLabel,
+    stoneKey: chosenKey, natalArea: nArea, planetEcho: tInfo.echo, aspectDeg: aInfo.deg,
+    useModal: false
   };
 }
 
@@ -5747,6 +5768,12 @@ function zndTxOpenImgModal(el){
   const title = el.getAttribute("data-znd-title") || "";
   const sub = el.getAttribute("data-znd-sub") || "";
   const url = el.getAttribute("data-znd-url") || "";
+  const s1k = el.getAttribute("data-znd-s1k") || "";
+  const s1p = el.getAttribute("data-znd-s1p") || "";
+  const s2k = el.getAttribute("data-znd-s2k") || "";
+  const s2p = el.getAttribute("data-znd-s2p") || "";
+  const s3k = el.getAttribute("data-znd-s3k") || "";
+  const s3p = el.getAttribute("data-znd-s3p") || "";
   if(!src) return;
 
   let bd = document.getElementById("znd-tx-imgbd");
@@ -5758,19 +5785,25 @@ function zndTxOpenImgModal(el){
     bd.innerHTML = '<div class="znd-tx-imgcard" role="dialog" aria-modal="true"><button type="button" class="znd-tx-imgclose" onclick="zndTxCloseImgModal()" aria-label="Close">&times;</button><div id="znd-tx-imgbody"></div></div>';
     document.body.appendChild(bd);
   }
+  const card = bd.querySelector(".znd-tx-imgcard");
+  if(card) card.scrollTop = 0;
   const esc = typeof R_esc === "function" ? R_esc : (x => String(x||""));
   const body = document.getElementById("znd-tx-imgbody");
   if(body){
     const isPort = kind === "portrait";
     const hiSrc = isPort ? src.replace(/width=\d+/i, "width=680") : src;
-    const ctaHtml = (!isPort && url)
-      ? `<a class="znd-tx-imgcta" href="${esc(url)}" target="_blank" rel="noopener" onclick="if(typeof zTrack==='function')zTrack('transit_view_piece_click',{stone:'${esc(title)}',card_mode:'photo_4a_lightbox',transport_type:'beacon'})">View Piece &rarr;</a>`
-      : (isPort && url ? `<a class="znd-tx-cite" style="font-size:11.5px" href="${esc(url)}" target="_blank" rel="noopener">Read Primary Source</a>` : "");
+    const secHtml = (k, p) => (k && p) ? `<div class="znd-tx-imgsec"><div class="znd-tx-imgsec-k">${esc(k)}</div><p class="znd-tx-imgsec-p">${esc(p)}</p></div>` : "";
+    const footHtml = (!isPort && url)
+      ? `<div class="znd-tx-imgfoot"><a class="znd-tx-imgcta" href="${esc(url)}" target="_blank" rel="noopener" onclick="if(typeof zTrack==='function')zTrack('transit_view_piece_click',{stone:'${esc(title)}',card_mode:'photo_4a_lightbox',transport_type:'beacon'})">View Piece &rarr;</a></div>`
+      : (isPort && url ? `<div class="znd-tx-imgfoot"><a class="znd-tx-cite" style="font-size:11.5px" href="${esc(url)}" target="_blank" rel="noopener">Read Primary Source</a></div>` : "");
     body.innerHTML = `
       <img class="znd-tx-imgpic${isPort ? " is-portrait" : ""}" src="${esc(hiSrc)}" alt="${esc(title)}" referrerpolicy="no-referrer" onerror="if(this.dataset.fb!=='1'&&'${esc(fb)}'){this.dataset.fb='1';this.src='${esc(fb)}';}">
       ${title ? `<div class="znd-tx-imgtitle">${esc(title)}</div>` : ""}
       ${sub ? `<div class="znd-tx-imgsub">${esc(sub)}</div>` : ""}
-      ${ctaHtml}
+      ${secHtml(s1k, s1p)}
+      ${secHtml(s2k, s2p)}
+      ${secHtml(s3k, s3p)}
+      ${footHtml}
     `;
   }
   requestAnimationFrame(() => bd.classList.add("is-open"));
@@ -5788,9 +5821,34 @@ function zndTxInnerHTML(natal, trans, asp, opts){
   const showPhotoCard = !!(opts && opts.showPhotoCard && r.stoneImg);
   const trackJs = `if(typeof zTrack==='function')zTrack('transit_view_piece_click',{natal:'${esc(natal)}',transit:'${esc(trans)}',aspect:'${esc(asp)}',stone:'${esc(r.stoneName)}',card_mode:'${showPhotoCard?"photo_4a":"text_btn"}',transport_type:'beacon'})`;
 
+  // Continuous, conflict-free 3-part briefing for Portrait Lightbox (100% aligned with outer quote & bridge)
+  const txTitle = `Transit ${trans} · ${asp} · Natal ${natal}`;
+  const portS1 = authMeta.standing || "";
+  const portS2 = `For your ${txTitle}, we reference this classical principle — ${r.quote} — because it directly frames the geometry of a ${r.aspectDeg} involving ${trans}.`;
+  const portS3 = `${r.bridge} Anchoring this insight in classical tradition confirms that the shift you notice around ${r.natalArea} follows a clear, recognizable astrological pattern rather than random noise.`;
+
+  // Continuous, conflict-free, 100% compliant 3-part briefing for Product Lightbox (100% aligned with outer Paired Stone)
+  const craftDesc = r.stoneCatLabel ? `Finished in understated ${r.stoneCatLabel.toLowerCase()} craftsmanship` : "Finished in understated 925 sterling silver craftsmanship";
+  const prodS1 = `${r.stoneWhy} ${craftDesc} that highlights the natural mineral character of genuine ${r.stoneKey || "gemstone"}.`;
+  const prodS2 = `Paired specifically with your ${txTitle}: its composed natural texture echoes ${trans}’s ${r.planetEcho}, offering a quiet, tangible aesthetic counterpart to your focus around ${r.natalArea}.`;
+  const prodS3 = `Designed with restrained, unisex proportions for everyday wear — backed by complimentary U.S. shipping and 30-day returns.`;
+
   const linkEl = showPhotoCard
     ? `<div class="znd-tx-sqcta">
-        <div class="znd-tx-sqimg" title="Tap to view larger photo" data-znd-kind="product" data-znd-img="${esc(r.stoneImg)}" data-znd-fb="${esc(r.stoneCdnImg)}" data-znd-title="${esc(r.stoneName)}" data-znd-sub="${esc(r.stoneWhy||"")}" data-znd-url="${esc(r.stoneUrl)}" onclick="zndTxOpenImgModal(this)">
+        <div class="znd-tx-sqimg" title="Tap to view larger photo"
+          data-znd-kind="product"
+          data-znd-img="${esc(r.stoneImg)}"
+          data-znd-fb="${esc(r.stoneCdnImg)}"
+          data-znd-title="${esc(r.stoneName)}"
+          data-znd-sub="Paired Stone · ${esc(txTitle)}"
+          data-znd-url="${esc(r.stoneUrl)}"
+          data-znd-s1k="Material &amp; Craft"
+          data-znd-s1p="${esc(prodS1)}"
+          data-znd-s2k="Why Paired With This Transit"
+          data-znd-s2p="${esc(prodS2)}"
+          data-znd-s3k="Studio Note"
+          data-znd-s3p="${esc(prodS3)}"
+          onclick="zndTxOpenImgModal(this)">
           <img src="${esc(r.stoneImg)}" alt="${esc(r.stoneName)}" loading="lazy" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${esc(r.stoneCdnImg)}';}">
         </div>
         <a class="znd-tx-sqlbl" href="${esc(r.stoneUrl)}" target="_blank" rel="noopener" onclick="${trackJs}" aria-label="View ${esc(r.stoneName)}">View Piece &rarr;</a>
@@ -5804,14 +5862,27 @@ function zndTxInnerHTML(natal, trans, asp, opts){
     </div>
     <div class="znd-tx-auth">
       <div class="znd-tx-auth-row">
-        <div class="znd-tx-emb" title="Tap to view larger engraving" data-znd-kind="portrait" data-znd-img="${esc(authMeta.img)}" data-znd-fb="${esc(authMeta.img)}" data-znd-title="${esc(authMeta.display)}" data-znd-sub="Public Domain Historical Engraving · ${esc(authMeta.era)}" data-znd-url="${esc(authMeta.url)}" onclick="zndTxOpenImgModal(this)">
+        <div class="znd-tx-emb" title="Tap to view historical context"
+          data-znd-kind="portrait"
+          data-znd-img="${esc(authMeta.img)}"
+          data-znd-fb="${esc(authMeta.img)}"
+          data-znd-title="${esc(authMeta.display)}"
+          data-znd-sub="Public Domain Historical Engraving · ${esc(authMeta.era)}"
+          data-znd-url="${esc(authMeta.url)}"
+          data-znd-s1k="Historical Standing"
+          data-znd-s1p="${esc(portS1)}"
+          data-znd-s2k="Principle Referenced Here"
+          data-znd-s2p="${esc(portS2)}"
+          data-znd-s3k="What This Means for Your Reading"
+          data-znd-s3p="${esc(portS3)}"
+          onclick="zndTxOpenImgModal(this)">
           <img class="znd-tx-emb-img" src="${esc(authMeta.img)}" alt="${esc(authMeta.display)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
           <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;padding-bottom:14px">${authMeta.svg}</div>
           <span class="znd-tx-emb-yr">${esc(authMeta.era)}</span>
         </div>
         <div class="znd-tx-auth-head">
           <div class="znd-tx-lbl">Classical Principle</div>
-          <div class="znd-tx-auth-meta"><a class="znd-tx-cite" href="${esc(authMeta.url)}" target="_blank" rel="noopener">${esc(authMeta.display)}</a> <span class="znd-tx-auth-era">&middot; ${esc(authMeta.era)}</span></div>
+          <div class="znd-tx-auth-meta"><a class="znd-tx-cite" href="${esc(authMeta.url)}" target="_blank" rel="noopener">${esc(authMeta.shortDisplay || authMeta.display)}</a> <span class="znd-tx-auth-era">&middot; ${esc(authMeta.era)}</span></div>
         </div>
         <div class="znd-tx-auth-copy">
           <p class="znd-tx-q">${esc(r.quote)}</p>
