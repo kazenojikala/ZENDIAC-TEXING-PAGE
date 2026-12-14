@@ -1934,16 +1934,16 @@ body.znd-shoplazza-body {
 .znd-hub-bar-inner {
   max-width: 1680px;
   margin: 0 auto;
-  padding: 0 48px;
-  height: 78px;
+  padding: 0 44px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 28px;
 }
 .znd-hub-brand {
   font-family: 'Cormorant Garamond', 'Gilda Display', Georgia, serif;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 400;
   letter-spacing: 0.22em;
   color: #ffffff;
@@ -1953,7 +1953,7 @@ body.znd-shoplazza-body {
   line-height: 1;
 }
 .znd-hub-brand sup {
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 0.04em;
   opacity: 0.72;
   margin-left: 2px;
@@ -1962,7 +1962,7 @@ body.znd-shoplazza-body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 42px;
+  gap: 36px;
   flex: 1 1 auto;
   overflow-x: auto;
   scrollbar-width: none;
@@ -1970,14 +1970,14 @@ body.znd-shoplazza-body {
 .znd-hub-nav::-webkit-scrollbar { display: none; }
 .znd-hub-nav a {
   font-family: 'Montserrat', sans-serif;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
   white-space: nowrap;
-  padding: 25px 0;
+  padding: 20px 0;
   border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -1996,14 +1996,14 @@ body.znd-shoplazza-body {
   align-items: center;
   gap: 6px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #c9b98a;
   text-decoration: none;
   border: 1px solid rgba(201, 185, 138, 0.45);
-  padding: 10px 20px;
+  padding: 8px 16px;
   border-radius: 2px;
   white-space: nowrap;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -2012,6 +2012,42 @@ body.znd-shoplazza-body {
   background: rgba(201, 185, 138, 0.14);
   border-color: #c9b98a;
   color: #ffffff;
+}
+
+/* ===== DESKTOP 100% FIRST-FOLD PROPORTION TUNING (FITS FULL HERO + DEVICES IN 1 VIEWPORT) ===== */
+@media (min-width: 821px) {
+  .znd-sec-hero .hero {
+    padding-top: 96px !important;
+    padding-bottom: 20px !important;
+  }
+  .znd-sec-hero .brand {
+    font-size: clamp(38px, 3.6vw, 54px) !important;
+    margin-bottom: 14px !important;
+  }
+  .znd-sec-hero .desc {
+    font-size: 15px !important;
+    max-width: 780px !important;
+    margin-bottom: 26px !important;
+  }
+  .znd-sec-hero .cta-wrap {
+    margin-bottom: 16px !important;
+  }
+  .znd-sec-hero .btn-learn,
+  .znd-sec-hero .sub-cta {
+    width: 196px !important;
+    padding: 13px 18px !important;
+    font-size: 11.5px !important;
+  }
+  .znd-sec-hero .devices-wrap {
+    transform: translateY(-4px) scale(0.96) !important;
+    transform-origin: center top !important;
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+    padding-bottom: 24px !important;
+  }
+  .znd-sec-hero .zendiac-divider.zd-below {
+    margin-top: 28px !important;
+  }
 }
 @media (max-width: 960px) {
   .znd-hub-bar-inner {
