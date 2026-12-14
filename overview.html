@@ -2027,6 +2027,36 @@ body.znd-shoplazza-body {
 @media (min-width: 1601px) and (max-width: 1840px) {
   html { zoom: 0.88; }
 }
+/* Fix Blink/Chromium 100vw-vs-zoom shrinkage & right-edge overflow across all 7 sections on desktop */
+@media (min-width: 821px) {
+  .znd-sec-hero .devices-wrap {
+    margin-bottom: 136px !important;
+  }
+  .pis {
+    width: 100% !important;
+    margin-left: 0 !important;
+    transform: none !important;
+  }
+  .pih .frame {
+    width: min(1760px, calc(100% - 80px)) !important;
+    left: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+  .transit .frame {
+    width: min(1720px, calc(100% - 80px)) !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+  .transit .story {
+    transform: translate(60px, -135px) !important;
+  }
+  #znd-footer {
+    width: 100% !important;
+    margin-left: 0 !important;
+    transform: none !important;
+  }
+}
 @media (max-width: 960px) {
   .znd-hub-bar-inner {
     padding: 0 18px;
