@@ -5141,7 +5141,7 @@ function zndComputeBigThreeEdit(){
   }
   if(risingSign){
     const rNames = cmLookupSign("Sun", risingSign).map(x=>x.en);
-    const s3 = pickFrom(rNames, ["ring","earrings","bracelet","necklace","pendant"], risingSign.toUpperCase() + " RISING · AURA", "RISING");
+    const s3 = pickFrom(rNames, ["ring","earrings","bracelet","necklace","pendant"], risingSign.toUpperCase() + " RISING · SIGNATURE", "RISING");
     if(s3) picks.push(s3);
   }
   window.ZND_BIG3_PICKS = picks;
