@@ -2016,28 +2016,26 @@ body.znd-shoplazza-body {
   color: #ffffff;
 }
 
-/* ===== UNIFIED DESKTOP 1900PX CANVAS SCALING (ALL 7 SECTIONS MATCH 67% DESIGN RATIO AT TRUE 100%) ===== */
-@media (min-width: 821px) and (max-width: 1080px) {
-  html { zoom: 0.56; }
+/* ===== UNIFIED DESKTOP 2220PX CANVAS SCALING (1:1 MATCH WITH WWW.ZENDIAC.US @ 67% AT TRUE 100%) ===== */
+@media (min-width: 821px) and (max-width: 1180px) {
+  html { zoom: 0.52; }
 }
-@media (min-width: 1081px) and (max-width: 1360px) {
-  html { zoom: 0.67; }
+@media (min-width: 1181px) and (max-width: 1360px) {
+  html { zoom: 0.58; }
 }
 @media (min-width: 1361px) and (max-width: 1600px) {
-  html { zoom: 0.76; }
+  html { zoom: 0.67; }
 }
 @media (min-width: 1601px) and (max-width: 1840px) {
-  html { zoom: 0.88; }
+  html { zoom: 0.76; }
+}
+@media (min-width: 1841px) and (max-width: 2100px) {
+  html { zoom: 0.86; }
 }
 /* Fix Blink/Chromium 100vw-vs-zoom shrinkage & exact 7-section alignment on desktop */
 @media (min-width: 821px) {
-  .znd-sec-hero .hero {
-    padding-top: 112px !important;
-    padding-bottom: 24px !important;
-  }
   .znd-sec-hero .devices-wrap {
-    transform: translateY(-16px) scale(1.18) !important;
-    margin-bottom: 104px !important;
+    margin-bottom: 120px !important;
   }
   .pis {
     width: 100% !important;
@@ -2045,21 +2043,21 @@ body.znd-shoplazza-body {
     transform: none !important;
   }
   .pih .frame {
-    width: min(1840px, calc(100% - 64px)) !important;
+    width: min(1880px, calc(100% - 80px)) !important;
     left: auto !important;
     margin: 0 auto !important;
     transform: none !important;
   }
   .transit .frame {
-    width: min(1760px, calc(100% - 64px)) !important;
+    width: min(1760px, calc(100% - 80px)) !important;
     margin: 0 auto !important;
     transform: none !important;
   }
   .transit .orbit-side {
-    transform: translateX(260px) !important;
+    transform: translateX(135px) !important;
   }
   .transit .story {
-    transform: translate(180px, -135px) !important;
+    transform: translate(160px, -135px) !important;
   }
   #znd-footer {
     width: 100% !important;
