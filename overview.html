@@ -1920,19 +1920,21 @@ body.znd-shoplazza-body {
   background: transparent;
 }
 
-/* ===== TRANSPARENT OVERLAY HEADER (1:1 MATCH WITH WWW.ZENDIAC.US) ===== */
+/* ===== FIXED OVERLAY HEADER (1:1 MATCH WITH WWW.ZENDIAC.US) ===== */
 .znd-hub-bar {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 30;
+  z-index: 50;
   width: 100%;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.16) 3.98%, rgba(0, 0, 0, 0.60) 100%);
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.72) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .znd-hub-bar-inner {
-  max-width: 1680px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 44px;
   height: 64px;
