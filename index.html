@@ -1788,6 +1788,21 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 .znd-tx-imgfoot{margin-top:14px;text-align:center}
 .znd-tx-imgcta{display:inline-block;padding:10px 28px;border:1px solid rgba(243,241,236,.42);color:#F3F1EC;text-decoration:none !important;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
 .znd-tx-imgcta:hover{background:#F3F1EC;color:#080807;border-color:#F3F1EC}
+/* === Unified ZENDIAC Astrology Hub (chart.zendiac.us) — Unified Nav === */
+.znd-hub-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 18px;margin:0 auto 24px;max-width:960px;border-bottom:1px solid rgba(243,241,236,.12);flex-wrap:wrap}
+.znd-hub-logo{font-family:var(--serif);font-size:15px;letter-spacing:.26em;color:#C8AF70;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+.znd-hub-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.znd-hub-tab{background:transparent;border:0;border-bottom:1px solid transparent;color:#8A857D;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 0;cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s}
+.znd-hub-tab:hover{color:#F3F1EC}
+.znd-hub-tab.is-active{color:#C8AF70;border-bottom-color:#C8AF70}
+.znd-hub-shop{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#F3F1EC;text-decoration:none !important;border:1px solid rgba(243,241,236,.32);padding:7px 14px;transition:background-color .2s,color .2s,border-color .2s;white-space:nowrap}
+.znd-hub-shop:hover{background:#F3F1EC;color:#080807;border-color:#F3F1EC}
+@media (max-width:640px){
+  .znd-hub-bar{padding:12px 0 14px;gap:10px}
+  .znd-hub-nav{gap:12px}
+  .znd-hub-tab{font-size:10px;letter-spacing:.1em}
+  .znd-hub-shop{font-size:9.5px;padding:6px 10px}
+}
 @media (max-width:640px){
   .znd-tx-fwheel{width:220px;height:214px}
   .znd-tx-auth-row{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"img head" "copy copy";column-gap:12px;row-gap:12px;align-items:center}
@@ -1844,10 +1859,20 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
     <button class="skip" id="skip" onclick="skipToChoice()">Skip — jump to where I begin →</button>
   </section>
 
-  <!-- CHART AREA (unlocked after the intro) -->
+  <!-- CHART AREA (unlocked after the intro or via unified hub) -->
   <div class="chart-area" id="chart-area">
-    <div class="brandbar" aria-label="ZENDIAC"><span>ZENDIAC</span><a class="brand-shop" href="https://www.zendiac.us/?utm_source=chart&amp;utm_medium=referral&amp;utm_campaign=header_nav" target="_blank" rel="noopener" onclick="zTrack('stone_card_click',{step:'header',stone_name:'store_home',product_title:'Shop Jewelry',product_url:this.href,price:0})">Shop Jewelry ↗</a></div>
-    <button class="replay" onclick="replayGuide()">↺ Replay the guide</button>
+    <header class="znd-hub-bar" aria-label="ZENDIAC Navigation">
+      <a class="znd-hub-logo" href="/overview.html">ZENDIAC</a>
+      <nav class="znd-hub-nav">
+        <a class="znd-hub-tab" href="/overview.html">Overview</a>
+        <a class="znd-hub-tab" href="https://astrology.zendiac.us/">What is Astrology?</a>
+        <button type="button" class="znd-hub-tab" data-hub-tab="basic" onclick="zndHubGo('basic')">Birth Chart</button>
+        <button type="button" class="znd-hub-tab" data-hub-tab="transit" onclick="zndHubGo('transit')">Free Transits</button>
+        <a class="znd-hub-tab" href="https://stones.zendiac.us/">Get Your Stone</a>
+        <a class="znd-hub-shop" href="https://www.zendiac.us/?utm_source=editorial&amp;utm_medium=referral&amp;utm_campaign=stone_guide" target="_blank" rel="noopener" onclick="if(typeof zTrack==='function')zTrack('stone_card_click',{step:'header',stone_name:'store_home',product_title:'Shop Boutique',product_url:this.href,price:0})">Shop Boutique &nearr;</a>
+      </nav>
+    </header>
+    <button class="replay" id="znd-replay-btn" onclick="replayGuide()">↺ Replay the guide</button>
 
     <!-- PART ONE: NATAL REPORT -->
     <section class="module" id="natal-basic">
@@ -2250,9 +2275,9 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
 
   <footer class="site-foot">
     <div class="sf-brand">ZENDIAC</div>
-    <p>Western astrology and natural crystal jewelry.</p>
-    <p><a href="https://www.zendiac.us/" target="_blank" rel="noopener">zendiac.us</a> &nbsp;·&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a></p>
-    <p>Readings are offered for reflection and entertainment.</p>
+    <p>Classical Astrology &amp; Natural Stone Archive</p>
+    <p><a href="mailto:support@zendiac.us">support@zendiac.us</a> &nbsp;&middot;&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="https://terms.zendiac.us/" target="_blank" rel="noopener">Terms of Service</a></p>
+    <p>Readings are offered for reflection and entertainment. &copy; 2026 ZENDIAC.</p>
   </footer>
 
 </main>
@@ -2531,24 +2556,26 @@ function finishIntro(mode){
   document.body.classList.add("chart-on");
   document.body.classList.toggle("form-basic", mode!=="transit");
   document.getElementById("chart-area").classList.add("show");
+  const ov=document.getElementById("znd-hub-overview");
+  if(ov) ov.classList.remove("is-show");
+  const rp=document.getElementById("znd-replay-btn");
+  if(rp) rp.style.display="";
   const basic=document.getElementById("natal-basic");
   const transit=document.getElementById("natal-transit");
   const target = (mode==="transit") ? transit : basic;
-  // show only the chosen path
   if(mode==="transit"){ if(basic) basic.style.display="none"; if(transit) transit.style.display=""; }
   else { if(transit) transit.style.display="none"; if(basic) basic.style.display=""; }
-  // hide the intro up front so there's no layout "jump" competing with the reveal
+  document.querySelectorAll(".znd-hub-tab[data-hub-tab]").forEach(b=>b.classList.toggle("is-active", b.dataset.hubTab===(mode==="transit"?"transit":"basic")));
   intro.style.display="none";
   const sk=document.getElementById("skip"); if(sk) sk.style.display="none";
   if(target){
-    // snap the viewport cleanly to the top so brand bar and Replay the guide stay visible for both basic and transit
     window.scrollTo({ top:0, behavior:"auto" });
-    // then let it fade + drift in gently, in place
     target.classList.remove("module-reveal"); void target.offsetWidth; target.classList.add("module-reveal");
   }
 }
 function replayGuide(){
   const intro=document.getElementById("intro");
+  const ov=document.getElementById("znd-hub-overview"); if(ov) ov.classList.remove("is-show");
   document.getElementById("chart-area").classList.remove("show");
   const basic=document.getElementById("natal-basic"); if(basic) basic.style.display="";
   const transit=document.getElementById("natal-transit"); if(transit) transit.style.display="";
@@ -2557,6 +2584,23 @@ function replayGuide(){
   conv.innerHTML=""; pick=null; ensureArt(function(){ renderBeat(0); });
   document.body.classList.remove("chart-on","form-basic","reading-on");
   window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ============================================================
+   UNIFIED ASTROLOGY HUB NAVIGATION
+   ============================================================ */
+function zndHubGo(view){
+  if(view==="overview"){
+    window.location.href="/overview.html";
+    return;
+  }
+  const intro=document.getElementById("intro"); if(intro) intro.style.display="none";
+  const sk=document.getElementById("skip"); if(sk) sk.style.display="none";
+  const rd=document.getElementById("reading");
+  if(rd && view!=="basic"){ rd.style.display="none"; document.body.classList.remove("reading-on"); }
+  if(view==="basic" || view==="transit"){
+    finishIntro(view);
+  }
 }
 
 /* ============================================================
@@ -3352,7 +3396,8 @@ if(!CONFIG.demoMode){ document.getElementById("demo-badge").style.display="none"
     finishIntro(start);            // reveals the chosen module, hides the other, scrolls to it
     return;                        // don't play the intro
   }
-  ensureArt(function(){ renderBeat(0); });   // normal visit: play the guided intro
+  // Root visit (https://chart.zendiac.us/): redirect cleanly to the full 1:1 Astrology Hub Overview
+  window.location.replace("/overview.html");
 })();
 
 /* ===== reading UI logic ===== */
@@ -4726,10 +4771,12 @@ function zndBuildUrl(baseUrl, stepKey, stoneSlug, extraParams, campaign){
   if(!clean) return "https://www.zendiac.us/";
   const sep = clean.includes("?") ? "&" : "?";
   const q = new URLSearchParams();
-  q.set("utm_source", "chart");
+  const safeCamp = (!campaign || /chart|transit/i.test(campaign)) ? "stone_guide" : campaign;
+  const safeStep = String(stepKey || "guide").replace(/transit/gi, "editorial");
+  q.set("utm_source", "editorial");
   q.set("utm_medium", "referral");
-  q.set("utm_campaign", campaign || "birth_chart_result");
-  q.set("utm_content", stepKey + "_" + (stoneSlug || "crystal"));
+  q.set("utm_campaign", safeCamp);
+  q.set("utm_content", safeStep + "_" + (stoneSlug || "mineral"));
   if(extraParams){ Object.keys(extraParams).forEach(k=>{ if(extraParams[k]) q.set(k, extraParams[k]); }); }
   return clean + sep + q.toString();
 }
