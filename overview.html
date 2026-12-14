@@ -2057,7 +2057,10 @@ body.znd-shoplazza-body {
     transform: translateX(135px) !important;
   }
   .transit .story {
-    transform: translate(160px, -135px) !important;
+    transform: translate(245px, -135px) !important;
+  }
+  .aw-root .aw-card {
+    width: 560px !important;
   }
   #znd-footer {
     width: 100% !important;
@@ -2876,8 +2879,9 @@ function placeHand(){
   if (!btn) return;
   const b = btn.getBoundingClientRect();
   const sec = document.querySelector(".pis").getBoundingClientRect();
-  hand.style.left = (b.right - sec.left - 20) + "px";
-  hand.style.top  = (b.bottom - sec.top - 4) + "px";
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  hand.style.left = ((b.right - sec.left) / z - 20) + "px";
+  hand.style.top  = ((b.bottom - sec.top) / z - 4) + "px";
 }
 placeHand();
 window.addEventListener("resize", placeHand);
@@ -3360,8 +3364,9 @@ if ("IntersectionObserver" in window && pisSectionForAuto) {
   function placeHand(){
     const a = getAnchor(); if (!a) return;
     const b = a.getBoundingClientRect(), r = sec.getBoundingClientRect();
-    hand.style.left = (b.left - r.left - 38) + "px";
-    hand.style.top  = (b.bottom - r.top - 4) + "px";
+    const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    hand.style.left = ((b.left - r.left) / z - 38) + "px";
+    hand.style.top  = ((b.bottom - r.top) / z - 4) + "px";
   }
   placeHand();
   window.addEventListener("resize", placeHand);
