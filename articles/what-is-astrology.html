@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is Astrology?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
+body{background:#000;color:#fff;font-family:'Inter',-apple-system,sans-serif;font-weight:300;overflow-x:hidden;width:100%;max-width:100%;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 48px;border-bottom:1px solid #1c1c1c;background:rgba(0,0,0,.9);backdrop-filter:blur(18px)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:#fff;text-decoration:none}
+.nav-list{display:flex;gap:28px;list-style:none;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase}
+.nav-list a{color:#555;text-decoration:none;transition:color .2s}
+.nav-list a:hover,.nav-list a.on{color:#fff}
+.nav-right{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#666}
+#prog{position:fixed;top:56px;left:0;width:0;height:1px;background:rgba(255,255,255,.2);z-index:998}
+
+/* SECTIONS */
+section{min-height:100vh;display:flex;align-items:flex-start;padding:88px 8vw 60px;border-bottom:1px solid #111;position:relative}
+.inner{max-width:1140px;margin:0 auto;width:100%}
+
+/* LABEL */
+.lbl{display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#bbb;margin-bottom:22px}
+.lbl::before{content:'';width:22px;height:1px;background:#888;flex-shrink:0}
+
+/* TYPOGRAPHY */
+h1{font-family:'Spectral',serif;font-size:clamp(22px,2.5vw,36px);font-weight:300;line-height:1;letter-spacing:-.018em;white-space:nowrap}
+h2{font-family:'Spectral',serif;font-size:clamp(24px,3vw,42px);font-weight:300;line-height:1.05;letter-spacing:-.015em;margin-bottom:26px}
+/* Remove italic from all heading emphasis — match "Ten celestial" style */
+h1 i,h2 i{font-style:normal}
+.hero-sub{font-family:'Spectral',serif;font-weight:300;font-size:clamp(14px,1.4vw,18px);line-height:1.65;color:#ccc;max-width:720px;margin:28px auto 0}
+.body-text{font-size:15px;line-height:1.75;color:#bbb}
+.body-text p+p{margin-top:1.6em}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:flex-start}
+.grid2.flip{grid-template-areas:'img txt'}
+.grid2.flip .g-img{grid-area:img}
+.grid2.flip .g-txt{grid-area:txt}
+
+/* ILLUSTRATION */
+.illus{width:100%;max-width:420px;margin:0 auto}
+.sky-band{width:100%;max-width:1500px;height:min(66vh,640px);margin:24px auto 0;position:relative}
+.sky-ov{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.sky-band::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 84%, #000 100%)}
+.sky-photo{width:100%;height:min(66vh,640px);background-repeat:no-repeat;background-size:cover;background-position:center center}
+.hero-carousel{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+.hero-slide.on{opacity:1}
+.hero-ph{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:center;animation:heroBreathe 13s ease-in-out infinite}
+@keyframes heroBreathe{0%,100%{filter:brightness(.8) contrast(1.02)}50%{filter:brightness(1.12) contrast(1.06)}}
+.hero-ov{position:absolute;inset:0;width:100%;height:100%}
+.hero-slide .cline{transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.hero-slide.draw .cline{stroke-dashoffset:0}
+.hero-slide .cdot{transition:opacity .8s ease}
+.hero-slide.draw .cdot{opacity:.55}
+
+50%{filter:brightness(1.14) contrast(1.06)}}
+
+.illus svg{width:100%;height:auto;display:block}
+
+/* HERO */
+#hero{flex-direction:column;text-align:center;justify-content:center;align-items:center;overflow:hidden;min-height:100vh}
+#hero .inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+#star-canvas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scroll-hint{margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:#777;animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* PLANET ROW */
+.planet-row{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:100%;max-width:1040px;margin:48px auto 0}
+.p-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 8px;border:1px solid #222;transition:border-color .25s,background .25s;cursor:default}
+.p-card:hover{border-color:#444;background:#080808}
+.p-glyph{font-size:32px;line-height:1;color:#dcd8ce;font-variant-emoji:text;transition:color .5s ease}
+.p-name{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#777;text-align:center}
+
+/* SIGN GRID */
+.sign-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.s-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid #e4e4e4;background:#fff;transition:background .2s}
+.s-card:hover{background:#f8f8f8}
+.s-glyph{font-size:18px;line-height:1;color:#000;font-variant-emoji:text;-webkit-text-fill-color:#000}
+.s-name{font-size:6.5px;letter-spacing:.16em;text-transform:uppercase;color:#666}
+
+/* DATA TABLE */
+.data-table{width:100%;border-collapse:collapse;margin-top:28px}
+.data-table th{font:300 12px 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9c79f;border-bottom:1px solid #2a2a2a;padding:12px 14px;text-align:left}
+.data-table td{font-size:13.5px;color:#aaa;border-bottom:1px solid #181818;padding:13px 14px;line-height:1.7;vertical-align:top}
+.data-table td:first-child{color:#ddd;white-space:nowrap;font-size:14px}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,.025)}
+.tbl-glyph{font-size:14px;margin-right:4px;font-variant-emoji:text;vertical-align:middle}
+/* Birth chart header: make label + person info clearly visible */
+.chart-doc-label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c9b78f}
+.chart-doc-person{font-family:'Cormorant Garamond',serif;font-size:16px;color:#fff;font-weight:300}
+/* Birth chart table: larger cell text */
+.chart-doc .data-table td{font-size:15px}
+.chart-doc .data-table td:first-child{font-size:16px}
+
+/* CHART DOC */
+.chart-doc{margin-top:44px;border:1px solid #1a1a1a}
+.chart-doc .data-table td:nth-child(2){color:#e2ddd3}
+.chart-doc .data-table td:nth-child(3) .core{color:#c9b78f}
+/* 表头信息栏：画出暖金发丝线 + 淡入 */
+.chart-doc-header{background-image:linear-gradient(rgba(217,199,159,.5),rgba(217,199,159,.5));background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;border-bottom:none}
+.chart-reveal .chart-doc-header{opacity:0;transform:translateY(8px);
+  transition:background-size 1.6s cubic-bezier(.4,0,.2,1) .2s,opacity 1s ease,transform 1s ease}
+.chart-reveal.on .chart-doc-header{opacity:1;transform:none;background-size:100% 1px}
+/* 列头淡入 */
+.chart-reveal thead tr{opacity:0;transform:translateY(8px);transition:opacity 1s ease .4s,transform 1s ease .4s}
+.chart-reveal.on thead tr{opacity:1;transform:none}
+/* 内容逐行揭示（放慢）*/
+.chart-reveal tbody tr{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.chart-reveal.on tbody tr{opacity:1;transform:none}
+.chart-reveal.on tbody tr:nth-child(1){transition-delay:.75s}
+.chart-reveal.on tbody tr:nth-child(2){transition-delay:.95s}
+.chart-reveal.on tbody tr:nth-child(3){transition-delay:1.15s}
+.chart-reveal.on tbody tr:nth-child(4){transition-delay:1.35s}
+.chart-reveal.on tbody tr:nth-child(5){transition-delay:1.55s}
+.chart-reveal.on tbody tr:nth-child(6){transition-delay:1.75s}
+
+.chart-doc-header{padding:14px 18px;border-bottom:1px solid #1a1a1a;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+
+/* INTERPRET BOX */
+.interpret-box{margin:44px 0;padding:28px 32px;border-left:2px solid #2a2a2a;background:#050505}
+.interpret-box .ex-label{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#888;margin-bottom:12px}
+.interpret-box p{font-size:15px;color:#aaa;line-height:1.92;max-width:720px}
+.interpret-box strong{color:#d9c79f;font-weight:400}
+
+/* DIVIDER */
+.divider{width:40px;height:1px;background:#222;margin:32px 0}
+
+/* FOOTNOTE */
+.footnote-band{padding:44px 8vw;border-top:1px solid #111;border-bottom:1px solid #111}
+.footnote-band p{font-size:12px;letter-spacing:.06em;color:#666;line-height:1.7}
+.divider-v{width:1px;height:36px;background:#2a2a2a;flex-shrink:0}
+
+/* FADE */
+.fi{opacity:0;transform:translateY(24px);transition:opacity .88s ease,transform .88s ease}
+.fi.in{opacity:1;transform:translateY(0)}
+.fi[data-delay="1"]{transition-delay:.15s}
+.fi[data-delay="2"]{transition-delay:.3s}
+.fi[data-delay="3"]{transition-delay:.45s}
+
+/* CENTER SECTION */
+.sec-center{flex-direction:column;align-items:flex-start}
+.sec-center .inner{display:flex;flex-direction:column}
+.sec-center h2,.sec-center .body-text,.sec-center .data-table{max-width:900px}
+
+/* TRADITION — 2-column side-by-side, vertically centered */
+#tradition{min-height:auto;padding-top:56px;padding-bottom:22px}
+#tradition .grid2{grid-template-columns:1fr 1fr;gap:48px;align-items:center}@media(max-width:940px){#tradition .grid2{grid-template-columns:1fr;gap:34px;align-items:stretch}#tradition .astro-stage-wrap{height:clamp(340px,52vh,460px)}}
+#tradition .illus-lg{max-width:100%;margin:0}
+#tradition h2{white-space:nowrap;font-size:clamp(18px,2.35vw,31px);letter-spacing:-.01em}
+#chart h2{font-size:clamp(18px,2.35vw,31px);letter-spacing:-.01em}
+#planets h2{font-size:clamp(18px,2.35vw,31px);letter-spacing:-.01em}
+#signs h2{font-size:clamp(18px,2.35vw,31px);letter-spacing:-.01em}
+#houses h2{font-size:clamp(18px,2.35vw,31px);letter-spacing:-.01em}
+#chart{padding-top:64px}
+.illus-lg{max-width:500px}
+
+/* HOUSES — reduce padding, tighten internal gaps, add house icon grid */
+#signs .grid2{align-items:center}
+#houses{min-height:auto;padding-top:80px;padding-bottom:40px}
+#chart,#planets,#signs{min-height:auto}
+#planets{padding-top:72px}
+#signs{padding-top:72px}
+#houses .grid2{align-items:stretch;margin-top:28px}
+.interpret-box{margin:12px 0!important}
+.houses-wheel-wrap{margin:10px auto 6px;max-width:220px}
+.houses-table-wrap{margin-top:0}
+.houses-table-wrap .data-table{margin-top:4px}
+.house-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.h-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #222;background:transparent;transition:border-color .25s,background .25s,transform 1.4s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.h-card:hover{border-color:#444;background:#080808}
+.h-num{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1;color:#dcd8ce;font-weight:300}
+.h-name{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#777}
+
+/* SIGN CARDS — match planet card style (dark bg, white glyph) */
+.sign-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.s-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border:1px solid #222;background:transparent;transition:border-color .25s,background .25s,transform 1.4s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.s-card:hover{border-color:#444;background:#080808}
+.s-glyph{font-size:26px;line-height:1;color:#dcd8ce;font-variant-emoji:text;-webkit-text-fill-color:#dcd8ce;transition:color .5s ease,-webkit-text-fill-color .5s ease}
+.s-name{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#777}
+
+/* RESPONSIVE */
+@media(max-width:940px){
+  nav{padding:0 24px}
+  .nav-list,.nav-right{display:none}
+  section{padding:88px 5vw 52px;min-height:auto}
+  .grid2,.grid2.flip{grid-template-columns:1fr;grid-template-areas:none;gap:40px}
+  .grid2.flip .g-img,.grid2.flip .g-txt{grid-area:unset}
+  .planet-row{grid-template-columns:repeat(5,1fr);gap:6px}
+  h1{white-space:normal;font-size:clamp(20px,5vw,32px)}
+  h2{font-size:clamp(30px,6vw,54px)}
+  #tradition h2{white-space:normal;font-size:clamp(24px,6vw,34px)}
+  #chart h2{font-size:clamp(24px,6vw,34px)}
+  #planets h2{font-size:clamp(24px,6vw,34px)}
+  #signs h2{font-size:clamp(24px,6vw,34px)}
+  #houses h2{font-size:clamp(24px,6vw,34px)}
+  .interpret-box{padding:20px 18px}
+  .body-text{font-size:14px}
+  .data-table td{font-size:12.5px;padding:10px 11px}
+  .data-table th{padding:10px 11px}
+  .data-table td:first-child{font-size:13px}
+  .data-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-doc-header{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(max-width:600px){
+  section{padding:80px 4vw 44px}
+  .planet-row{grid-template-columns:repeat(5,1fr);gap:5px}
+  .p-card{padding:14px 4px}
+  .p-glyph{font-size:20px}
+  .p-name{font-size:7px}
+  .sign-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .s-card{padding:12px 4px}
+  .s-glyph{font-size:16px}
+  .house-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .h-card{padding:12px 4px}
+  .h-num{font-size:20px}
+  .hero-sub{font-size:clamp(13px,3.6vw,16px)}
+  .data-table td{font-size:12px;padding:9px 10px}
+  .interpret-box p{font-size:14px}
+  .body-text{font-size:13.5px}
+  h2{font-size:clamp(28px,7vw,44px)}
+  #tradition h2{white-space:normal;font-size:clamp(22px,7vw,32px)}
+  #chart h2{font-size:clamp(22px,7vw,32px)}
+  #planets h2{font-size:clamp(22px,7vw,32px)}
+  #signs h2{font-size:clamp(22px,7vw,32px)}
+  #houses h2{font-size:clamp(22px,7vw,32px)}
+  .chart-doc-person{font-size:12px}
+  .illus{max-width:320px}
+}
+@media(max-width:400px){
+  .planet-row{grid-template-columns:repeat(5,1fr);gap:4px}
+  .p-card{padding:12px 3px}
+  .sign-grid{grid-template-columns:repeat(4,1fr);gap:4px}
+  .house-grid{grid-template-columns:repeat(4,1fr);gap:4px}
+  section{padding:76px 4vw 36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fi{opacity:1;transform:none;transition:none}
+  .scroll-hint{animation:none}
+}
+
+.astro-stage-wrap{position:relative;width:100%;max-width:880px;height:clamp(420px,60vh,620px);overflow:hidden;margin:0 auto}
+.astro-stage{position:absolute;inset:0}
+.astro-stage-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(125% 125% at 50% 50%, transparent 58%, #0a0a0a 100%)}
+.astro-fig{position:absolute;left:0;top:0;width:var(--fig,200px);height:var(--fig,200px);will-change:transform,opacity;pointer-events:none}
+.astro-fig .fr{width:var(--fig,200px);height:var(--fig,200px);overflow:hidden;background:#0c0c0c;border:1px solid rgba(232,230,224,.14)}
+.astro-fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.06) brightness(1.02);display:block}
+
+/* Historical astrologers rotating gallery (pure CSS animation) */
+.astro-stage-wrap{position:relative;width:100%;max-width:880px;height:clamp(420px,60vh,620px);overflow:hidden;margin:0 auto}
+.astro-stage{position:absolute;inset:0}
+.astro-stage-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 125% at 50% 50%,transparent 60%,#0a0a0a 100%)}
+.astro-fig{position:absolute;left:0;top:0;width:200px;height:200px;pointer-events:none;
+  --sx:0px;--sy:0px;--px:0px;--py:0px;--mx:0px;--my:0px;--ex:0px;--ey:0px;
+  transform:translate(var(--sx),var(--sy)) scale(.35);opacity:0;
+  animation:astroEnter var(--enter) cubic-bezier(.4,0,.2,1) forwards, astroExit var(--exit) linear var(--exitDelay) forwards}
+.astro-fig .fr{width:var(--fig,200px);height:var(--fig,200px);overflow:hidden;background:#0c0c0c;border:1px solid rgba(232,230,224,.14)}
+.astro-fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.06) brightness(1.02);display:block}
+@keyframes astroEnter{to{transform:translate(var(--px),var(--py)) scale(1);opacity:1}}
+@keyframes astroExit{
+  0%{transform:translate(var(--px),var(--py)) scale(1);opacity:1}
+  28%{transform:translate(var(--mx),var(--my)) scale(.72);opacity:.5}
+  72%{transform:translate(calc(var(--mx) + (var(--ex) - var(--mx))*.35),calc(var(--my) + (var(--ey) - var(--my))*.35)) scale(.6);opacity:.32}
+  100%{transform:translate(var(--ex),var(--ey)) scale(.42);opacity:0}}
+
+/* ===== Scroll reveal system ===== */
+.reveal-title{opacity:0;transform:translateY(18px);filter:blur(4px);
+  transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.7,.2,1),filter 1.5s ease}
+.reveal-title.on{opacity:1;transform:none;filter:blur(0)}
+.reveal-chars .rc{opacity:0;transition:opacity .6s ease}
+.reveal-chars.on .rc{opacity:1}
+.reveal-chars .kw{color:#fff;
+  background-image:linear-gradient(rgba(232,230,224,.55),rgba(232,230,224,.55));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;
+  padding-bottom:2px;
+  transition:background-size 1.1s cubic-bezier(.4,0,.2,1);transition-delay:var(--udelay,0ms)}
+.reveal-chars.on .kw{background-size:100% 1px}
+.reveal-block{opacity:0}
+.reveal-block.split{opacity:1}
+.reveal-block .w{opacity:0;transition:opacity 0.8s ease}
+.reveal-block .w.vis{opacity:1}
+
+
+.reveal-block .kw{color:#fff;
+  background-image:linear-gradient(rgba(232,230,224,.55),rgba(232,230,224,.55));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;
+  transition:background-size 1.1s cubic-bezier(.4,0,.2,1)}
+.reveal-block .kw.drawn{background-size:100% 1px}
+.reveal-block .kw2{color:#efece5}
+
+.reveal-chars .kw2{color:#efece5}
+
+/* Rise-up per-line reveal (Planets: words drift up as they appear) */
+.reveal-lines .w{display:inline-block;opacity:0;transform:translateY(16px);
+  transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity,transform}
+.reveal-lines .w.vis{opacity:1;transform:none}
+.reveal-lines .kw{color:#fff;
+  background-image:linear-gradient(rgba(232,230,224,.55),rgba(232,230,224,.55));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;
+  transition:background-size 1.15s cubic-bezier(.4,0,.2,1)}
+.reveal-lines .kw.drawn{background-size:100% 1px}
+.reveal-lines .kw2{color:#efece5}
+.reveal-lines .lead{color:#d6d2c8}
+
+/* SIGNS body — words fade in while sliding a little from alternating sides (echoes the zodiac cycle) */
+.reveal-slide{opacity:1}
+.reveal-slide.lead{color:#d6d2c8}
+.reveal-slide .w{display:inline-block;opacity:0;transform:translateX(var(--dx,0));
+  transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.reveal-slide .w.vis{opacity:1;transform:translateX(0)}
+.reveal-slide .kw{color:#fff;background-image:linear-gradient(rgba(232,230,224,.55),rgba(232,230,224,.55));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;
+  transition:background-size 1.15s cubic-bezier(.4,0,.2,1)}
+.reveal-slide .kw.drawn{background-size:100% 1px}
+.reveal-slide .kw2{color:#efece5}
+
+/* PLANETS lineup — two-column intro (left body / right cut-out planets) */
+#planets .planets-intro{display:grid;grid-template-columns:0.95fr 1.22fr;gap:66px;align-items:center;margin-top:30px}
+#planets .planets-intro .body-text{max-width:450px}
+.pl-lineup{position:relative;width:100%;margin-right:-8px;transform:translateX(80px);aspect-ratio:2.9977}
+.pl-slot{position:absolute;top:0;height:100%;pointer-events:none;transform-origin:center;animation:spreadMove 8s ease-in-out infinite}
+.pl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform-origin:center;
+    transition:opacity 2.1s cubic-bezier(.3,.6,.25,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.pl.show{opacity:1;animation:lightBreathe 8s ease-in-out infinite}
+/* the row widens rightward & contracts in sync (slot); the light breathe sits on the planet */
+@keyframes spreadMove{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--dx,0px))}}
+@keyframes lightBreathe{0%,100%{filter:brightness(.93) contrast(1.02)}50%{filter:brightness(1.1) contrast(1.04)}}
+@media(prefers-reduced-motion:reduce){ .pl.show{animation:none} }
+@media(max-width:820px){
+  #planets .planets-intro{grid-template-columns:1fr;gap:26px}
+  #planets .planets-intro .body-text{max-width:none}
+  .pl-lineup{transform:none;margin-right:0}
+}
+
+/* PLANETS linkage — synced glyph reveal, silver-white hover breathing, click row flash */
+.planet-row .p-card{opacity:0;transform:translateY(10px);cursor:pointer;
+  transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.2,1),border-color .25s,background .25s}
+.planet-row .p-card.show{opacity:1;transform:none}
+.pl{cursor:default;pointer-events:none}
+.pl-hit{position:absolute;pointer-events:auto;cursor:pointer;z-index:3;transform-origin:center;animation:spreadMove 8s ease-in-out infinite}
+/* gentle scale-up + clear low-frequency highlight (silver-white brighten, no glow) */
+@keyframes plHl{0%,100%{filter:brightness(1.18) contrast(1.03)}50%{filter:brightness(1.5) contrast(1.05)}}
+.pl.hl{transform:scale(1.09);animation:plHl 7s ease-in-out infinite}
+/* the small planets need a bigger pop to read at all */
+.pl[data-planet="mercury"].hl,.pl[data-planet="venus"].hl,.pl[data-planet="earth"].hl,.pl[data-planet="mars"].hl{transform:scale(1.32)}
+@keyframes glyphHl{0%,100%{color:#cdc9be;transform:scale(1)}50%{color:#ffffff;transform:scale(1.15)}}
+@keyframes cardHl{0%,100%{border-color:#3d3d3d;background:#0a0a0a}50%{border-color:#6a6a6a;background:#131313}}
+.planet-row .p-card.hl{transform:scale(1.05);animation:cardHl 7s ease-in-out infinite}
+.p-card.hl .p-glyph{animation:glyphHl 7s ease-in-out infinite}
+.p-card.hl .p-name{color:#cdc9be}
+/* SIGNS symbols — same silver-white hover breathing + scale as the planet symbols */
+.sign-grid .s-card{cursor:pointer;position:relative;isolation:isolate}
+/* the element colour rises from the base of the card and fades upward, like light rising */
+.s-card::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg, rgba(var(--sr),var(--sg),var(--sb),.6), rgba(var(--sr),var(--sg),var(--sb),0) 60%);
+  opacity:0;transition:opacity .9s ease}
+.s-card.hl{transform:scale(1.05);animation:cardHl 5s ease-in-out infinite}
+.s-card.hl::before{animation:sBloom 5s ease-in-out infinite}
+@keyframes sBloom{0%,100%{opacity:.16}50%{opacity:.42}}
+@keyframes sGlyphHl{0%,100%{color:#cdc9be;-webkit-text-fill-color:#cdc9be;transform:scale(1)}50%{color:#ffffff;-webkit-text-fill-color:#ffffff;transform:scale(1.15)}}
+.s-card.hl .s-glyph{animation:sGlyphHl 5s ease-in-out infinite}
+.s-card.hl .s-name{color:#cdc9be}
+/* prompt above the sign grid — reveals left-to-right char by char after the icons, then breathes faintly */
+.sign-guess{opacity:1;text-align:center;margin:-72px 0 40px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:25px;letter-spacing:.015em;color:#c9b78f}
+.sign-guess .gc{opacity:0;transition:opacity .55s ease}
+.sign-guess .gc.vis{opacity:1}
+.sign-guess.glow{animation:guessGlow 5.5s ease-in-out infinite}
+@keyframes guessGlow{0%,100%{opacity:1;color:#e6d3a3}50%{opacity:.42;color:#8f8b80}}
+.sign-guess.gone{animation:none;opacity:0;transition:opacity 1.1s ease}
+
+/* ===== HOUSES ===== */
+/* body — each block wipes in left-to-right behind a soft mask (echoes space being divided) */
+.reveal-wipe{-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent);mask-image:linear-gradient(90deg,#000 76%,transparent);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0% 100%;mask-size:0% 100%;
+  transition:-webkit-mask-size 1.5s cubic-bezier(.4,0,.2,1),mask-size 1.5s cubic-bezier(.4,0,.2,1)}
+.reveal-wipe.on{-webkit-mask-size:135% 100%;mask-size:135% 100%}
+.reveal-wipe.lead{color:#d6d2c8}
+.reveal-wipe .kw{color:#fff;background-image:linear-gradient(rgba(232,230,224,.55),rgba(232,230,224,.55));
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;
+  transition:background-size 1.15s cubic-bezier(.4,0,.2,1)}
+.reveal-wipe .kw.drawn{background-size:100% 1px}
+.reveal-wipe .kw2{color:#efece5}
+/* house cards — same silver-white hover breathing + scale as the other symbols */
+.house-grid .h-card{cursor:pointer;opacity:0;transform:translateY(10px);
+  transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),border-color .25s,background .25s}
+.house-grid .h-card.show{opacity:1;transform:none}
+.h-card.hl{transform:scale(1.05);animation:cardHl 7s ease-in-out infinite}
+.h-card.hl .h-num{animation:glyphHl 7s ease-in-out infinite}
+.h-card.hl .h-name{color:#cdc9be}
+/* house table — full width, reveals top-to-bottom in sync with the house cards */
+#houses .data-table{max-width:none}
+#houses .data-table thead tr{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+#houses .data-table thead tr.show{opacity:1;transform:none}
+#houses .data-table tbody tr{opacity:0;transform:translateY(10px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#houses .data-table tbody tr.show{opacity:1;transform:none}
+/* sign card hover lifts above its neighbours */
+#signs .grid2{position:relative;z-index:3}
+.s-card.hl{z-index:5}
+/* NICK's sign (Capricorn): hover reveals a small baby photo below the icon with an arrow pointing up to it */
+.baby-pop{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%) translateY(6px);
+  display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;pointer-events:none;z-index:7;
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.s-card.hl .baby-pop{opacity:1;transform:translateX(-50%) translateY(0)}
+.baby-arrow{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid rgba(214,210,200,.55)}
+.baby-pop-img{width:84px;aspect-ratio:631/543;height:auto;object-fit:cover;filter:grayscale(100%) contrast(1.02) brightness(.98);
+  -webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 46%, #000 24%, rgba(0,0,0,.34) 60%, transparent 100%);
+  mask-image:radial-gradient(ellipse 92% 88% at 50% 46%, #000 24%, rgba(0,0,0,.34) 60%, transparent 100%)}
+.baby-cap{margin-top:4px;font-family:'Spectral',serif;font-size:11px;letter-spacing:.02em;color:#d6d2c8;white-space:nowrap}
+/* once Baby Nick's sign row is selected, a gold note fades in after the flash */
+.baby-note{opacity:0;float:right;color:#e6d3a3;white-space:nowrap;transition:opacity 1s ease}
+#signs .data-table tr.locked .baby-note{opacity:1;transition-delay:1.8s}
+/* Baby Nick easter egg: desktop only */
+@media(max-width:700px){.sign-guess,.baby-pop,.baby-note{display:none}}
+/* after the click flash fades, the locked row settles into the sign's own colour */
+#signs .data-table tr.locked td{background:rgba(var(--sr),var(--sg),var(--sb),.07)}
+#signs .data-table tr.locked td:first-child{box-shadow:inset 3px 0 0 rgba(var(--sr),var(--sg),var(--sb),.9);color:#f4f1ea}
+/* click target: one slow silver-white pulse on the row */
+@keyframes rowFlash{0%{background:rgba(232,234,238,0)}24%{background:rgba(232,234,238,.16)}100%{background:rgba(232,234,238,0)}}
+.data-table tr.rowflash td{animation:rowFlash 3.4s ease-in-out}
+.data-table tr[id]{scroll-margin-top:90px}
+/* persistent "selected" lock left after the click flash fades — clears when another is picked */
+.data-table tr[id] td{transition:background .8s ease,box-shadow .8s ease,color .8s ease}
+.data-table tr.locked td{background:rgba(232,234,238,.045)}
+.data-table tr.locked td:first-child{box-shadow:inset 3px 0 0 #c9b78f;color:#f2ede0}
+/* PLANETS table reveals top-to-bottom, in the same planet order as the glyphs & lineup */
+#planets .data-table thead tr{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+#planets .data-table thead tr.show{opacity:1;transform:none}
+#planets .data-table{max-width:none}
+/* numeric column (Orbital Cycle) right-aligned; text columns stay left */
+#planets .data-table th:nth-child(4),#planets .data-table td:nth-child(4){text-align:right}
+#planets .data-table tbody tr{opacity:0;transform:translateY(10px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#planets .data-table tbody tr.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.pl.hl,.p-card.hl .p-glyph{animation:none} .data-table tr.rowflash td{animation:none}}
+
+/* ===== Chart interstitial scene ===== */
+.chart-scene{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.chart-grid{align-items:stretch}
+.chart-grid>div:first-child{max-width:none}
+.cs-stage{position:relative;width:100%;max-width:340px;margin:0 auto}
+.cs-lead{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,42vw);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2em;pointer-events:none;z-index:3}
+.cs-lead{opacity:0}
+.cs-lead.on{opacity:1}
+.cs-lead.hide{opacity:0;transition:opacity 1.3s ease}
+.cs-lead .cs-line{font-family:'Spectral',serif;font-weight:300;font-size:clamp(14px,1.5vw,18px);line-height:1.8;color:#d6d2c8;max-width:100%;margin:0 auto}
+.cs-lead .cs-line+.cs-line{margin-top:1em}
+.cs-lead .rc{opacity:0;transition:opacity .45s ease}
+.cs-lead.go .rc{opacity:1}
+.cs-photo{opacity:0;transition:opacity 1.6s ease;text-align:center;width:100%;position:relative}
+.cs-cap{position:absolute;left:0;right:0;top:100%;margin-top:18px;text-align:center;font-family:'Spectral',serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#b8b3a8;opacity:0;transition:opacity 1.4s ease}
+.cs-cap.show{opacity:1}
+.cs-photo.show{opacity:1}
+.cs-photo.show .cs-baby img{filter:grayscale(100%) contrast(1.06) brightness(.86)}
+.cs-baby{display:block;width:100%;max-width:216px;aspect-ratio:2255/2849;margin-left:auto;margin-right:auto;overflow:hidden;background:#0c0c0c;border-radius:16px;box-shadow:0 12px 46px rgba(0,0,0,.55);-webkit-mask-image:radial-gradient(ellipse 98% 100% at 50% 46%, #000 40%, rgba(0,0,0,.38) 72%, transparent 100%);mask-image:radial-gradient(ellipse 98% 100% at 50% 46%, #000 40%, rgba(0,0,0,.38) 72%, transparent 100%)}
+.cs-baby img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.06) brightness(.42);transition:filter 3s ease}
+
+.cs-info{position:absolute;left:0;right:0;top:100%;margin-top:18px;height:54px;opacity:0;transition:opacity .9s ease}
+.cs-info.show{opacity:1}
+
+.cs-fly{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;transition:transform 1.4s cubic-bezier(.5,0,.2,1),opacity 1s ease;will-change:transform,opacity}
+.cs-name{top:0;font-family:'Spectral',serif;font-size:16px;letter-spacing:.28em;text-transform:uppercase;color:#d9c79f}
+.cs-person2{top:28px;font-family:'Spectral',serif;font-size:13px;color:#b8b3a8}
+.cs-fly.gone{opacity:0}
+.cs-tablewrap{margin-top:44px;text-align:left;opacity:0;transition:opacity 1s ease}
+.cs-tablewrap.show{opacity:1}
+.cs-doc{border:1px solid #1a1a1a;background:#050505}
+.cs-header{padding:14px 18px;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center}
+.cs-label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c9b78f}
+.cs-person{font-family:'Spectral',serif;font-size:16px;color:#cfcabf;font-weight:300}
+.cs-tgt,.cs-suffix,.cs-dot{opacity:0}
+.cs-datatable{width:100%;border-collapse:collapse}
+.cs-datatable th{font:300 12px 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9c79f;text-align:left;padding:12px 14px;border-bottom:1px solid #2a2a2a}
+.cs-datatable td{padding:13px 14px;border-bottom:1px solid #181818;font-size:15px;line-height:1.7;color:#aaa;vertical-align:top}
+.cs-datatable td:nth-child(1){color:#f0ede6;white-space:nowrap}
+.cs-datatable td:nth-child(2){color:#e2ddd3;white-space:nowrap}
+.cs-datatable td .core{color:#c9b78f}
+.cs-datatable .tbl-glyph{color:#fff;margin-right:8px}
+.cs-datatable thead tr,.cs-datatable tbody tr{opacity:0;transform:translateY(12px);transition:opacity 2.4s ease,transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.cs-datatable.reveal-rows thead tr,.cs-datatable.reveal-rows tbody tr{opacity:1;transform:none}
+.cs-datatable.reveal-rows tbody tr:nth-child(1){transition-delay:.5s}
+.cs-datatable.reveal-rows tbody tr:nth-child(2){transition-delay:1.1s}
+.cs-datatable.reveal-rows tbody tr:nth-child(3){transition-delay:1.7s}
+.cs-datatable.reveal-rows tbody tr:nth-child(4){transition-delay:2.3s}
+.cs-datatable.reveal-rows tbody tr:nth-child(5){transition-delay:2.9s}
+.cs-datatable.reveal-rows tbody tr:nth-child(6){transition-delay:3.5s}
+.cs-datatable.reveal-rows tbody tr:nth-child(7){transition-delay:4.1s}
+.cs-datatable.reveal-rows tbody tr:nth-child(8){transition-delay:4.7s}
+.cs-datatable.reveal-rows tbody tr:nth-child(9){transition-delay:5.3s}
+.cs-datatable.reveal-rows tbody tr:nth-child(10){transition-delay:5.9s}
+.cs-datatable.reveal-rows tbody tr:nth-child(11){transition-delay:6.5s}
+
+.cs-btn{position:absolute;left:50%;top:50%;z-index:4;
+  font-family:'Spectral',serif;font-size:18px;letter-spacing:.1em;color:#c8ccd2;
+  background:none;border:none;padding:6px 2px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:10px;
+  transform:translate(-50%,-50%);transition:color .4s ease}
+.cs-btn-txt .cbc{opacity:0;transition:opacity .55s ease}
+.cs-btn-txt .cbc.on{opacity:1}
+.cs-btn:hover{color:#fff}
+.cs-btn.avail{animation:csBtnPulse 9s ease-in-out infinite 2.6s}
+.cs-btn.gone{opacity:0;pointer-events:none;animation:none;transition:opacity .6s ease}
+@keyframes csBtnPulse{0%{color:#a9aeb6}20%{color:#bcbca8}35%{color:#d3c79c}50%{color:#e6d3a3}65%{color:#d3c79c}80%{color:#bcbca8}100%{color:#a9aeb6}}50%{color:#e6d3a3}}
+.cs-hand{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.8s ease;filter:grayscale(100%)}
+.cs-hand.in{opacity:.9}
+.cs-hand img{display:block;width:100%;filter:grayscale(100%)}
+.cs-btn.avail .cs-hand img{animation:csHandGlow 9s ease-in-out infinite 2.6s}
+@keyframes csHandGlow{0%{filter:grayscale(100%) brightness(.9)}20%{filter:grayscale(88%) sepia(14%) saturate(150%) hue-rotate(-8deg) brightness(.93)}35%{filter:grayscale(70%) sepia(30%) saturate(180%) hue-rotate(-9deg) brightness(.98)}50%{filter:grayscale(52%) sepia(48%) saturate(220%) hue-rotate(-10deg) brightness(1.03)}65%{filter:grayscale(70%) sepia(30%) saturate(180%) hue-rotate(-9deg) brightness(.98)}80%{filter:grayscale(88%) sepia(14%) saturate(150%) hue-rotate(-8deg) brightness(.93)}100%{filter:grayscale(100%) brightness(.9)}}
+.cs-hand-l{width:88px;left:-104px;bottom:-40px}   /* 文案首字母左下 */
+.cs-hand-r{width:92px;right:-106px;top:-44px}      /* 文案末字右上 */
+.cs-btn.avail .cs-hand{opacity:.9}
+.cs-btn.avail .cs-hand-l{animation:csHandL 7s ease-in-out infinite 2.6s}
+.cs-btn.avail .cs-hand-r{animation:csHandR 7s ease-in-out infinite 2.6s}
+@keyframes csHandL{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+@keyframes csHandR{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.cs-btn.gone .cs-hand{opacity:0}
+
+@media (max-width:760px){.chart-grid{grid-template-columns:1fr;gap:36px}.cs-lead .cs-line{font-size:clamp(16px,4vw,20px);max-width:640px}.cs-baby{width:min(260px,72vw)}.cs-tablewrap{margin-top:40px}}
+
+/* bottom jump-nav */
+.jumpnav{position:relative;width:-moz-fit-content;width:fit-content;margin:12px auto 34px;display:flex;justify-content:center;z-index:200}
+#houses{padding-bottom:12px}.jump-backdrop{position:fixed;inset:0;z-index:150;opacity:0;pointer-events:none;background:rgba(5,5,6,.38);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);transition:opacity .5s ease}.jump-backdrop.open{opacity:1;pointer-events:auto}.sidenav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:200;opacity:0;pointer-events:none;transition:opacity .8s ease}.sidenav.shown{opacity:1;pointer-events:auto}.sidenav-btn{width:40px;height:40px;padding:0;color:#cbc7bd;border-radius:9px;border:1px solid rgba(201,183,143,.26);background:rgba(9,9,10,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease,color .3s ease;animation:sideGlow 4.6s ease-in-out infinite}.sidenav-btn svg{display:block;width:16px;height:16px}.sidenav-btn:hover{background:rgba(26,24,20,.92);border-color:rgba(201,183,143,.5);color:#e6d3a3;animation:none}.sidenav.open .sidenav-btn{animation:none}@keyframes sideGlow{0%,100%{border-color:rgba(201,183,143,.26);box-shadow:0 0 0 0 rgba(201,183,143,0);color:#cbc7bd}50%{border-color:rgba(201,183,143,.78);box-shadow:0 0 17px rgba(201,183,143,.32);color:#e6d3a3}}.sidenav-menu{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(12px);display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}.sidenav-menu.open{opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)}.sidenav-menu .jump-item{min-width:0;padding:9px 14px;font-size:9.5px;letter-spacing:.14em;white-space:nowrap}@media(max-width:720px){.sidenav{right:8px}.sidenav-btn{width:30px;height:30px;border-radius:8px}.sidenav-btn svg{width:12px;height:12px}}
+
+.jump-menu{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%) translateY(12px);z-index:200;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+.jump-menu.open{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.jump-item{font-family:'Inter',sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#dcd8ce;background:rgba(9,9,10,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(201,183,143,.2);border-radius:9px;padding:11px 22px;cursor:pointer;text-align:center;min-width:190px;transition:background .3s ease,border-color .3s ease,color .3s ease}
+.jump-item:hover{background:rgba(26,24,20,.92);border-color:rgba(201,183,143,.46);color:#f0ede6}
+.jump-item.active{color:#e6d3a3;border-color:rgba(201,183,143,.6);background:rgba(201,183,143,.1)}
+
+.jump-btn{font-family:'Inter',sans-serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#cbc7bd;background:rgba(9,9,10,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(201,183,143,.26);border-radius:9px;padding:12px 28px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease,color .3s ease}
+.jump-btn:hover{background:rgba(26,24,20,.92);border-color:rgba(201,183,143,.5);color:#e6d3a3}
+@media(max-width:640px){.jump-item,.jump-btn{min-width:150px;font-size:10.5px;padding:10px 16px}}
+
+
+/* astrologer gallery */
+.astro-stage-wrap{position:relative;cursor:pointer}.astro-col{display:flex;flex-direction:column;align-items:center}.view-all{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:14px;padding:8px 12px;animation:vaFloat 3s ease-in-out infinite}.va-tri{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid #8b877d;transition:border-bottom-color .3s ease;animation:vaTriGlow 4.5s ease-in-out infinite}.va-txt{font-family:'Spectral',serif;font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8b877d;transition:color .3s ease;animation:vaTxtGlow 4.5s ease-in-out infinite}.view-all:hover .va-txt{color:#fff;animation:none}.view-all:hover .va-tri{border-bottom-color:#fff;animation:none}@keyframes vaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes vaTxtGlow{0%,100%{color:#847f75}50%{color:#d4d0c6}}@keyframes vaTriGlow{0%,100%{border-bottom-color:#847f75}50%{border-bottom-color:#d4d0c6}}
+
+
+.gallery{position:fixed;inset:0;z-index:2000;background:rgba(4,4,6,.975);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity 1.2s ease;overflow-y:auto;overflow-x:hidden}
+.gallery.open{opacity:1;pointer-events:auto}
+.gal-inner{max-width:1180px;margin:0 auto;padding:60px 6vw 120px}
+.gal-head{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:normal;font-size:clamp(24px,3.2vw,36px);color:#ece9e2;text-align:center;margin-bottom:16px;letter-spacing:.02em}.gal-sub{font-family:'Spectral',serif;font-weight:300;font-size:clamp(14px,1.6vw,16.5px);line-height:1.6;color:#cbc7bd;text-align:center;white-space:nowrap;margin:0 auto 46px}@media(max-width:640px){.gal-sub{white-space:normal;max-width:88vw;font-size:12.5px}}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:38px 30px}
+@media(max-width:1000px){.gal-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.gal-grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}.gal-card{text-align:center}.gal-name{font-size:14px}.gal-years{font-size:10.5px;letter-spacing:.1em}.gal-desc{font-size:12px;line-height:1.55}}
+.gal-card{opacity:0;transform:translateY(16px);transition:opacity 3s ease,transform 3s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.gal-card.in{opacity:1;transform:none}
+.gal-img{width:100%;aspect-ratio:1/1;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0c0c0c;transition:border-color .4s ease}.gal-card:hover .gal-img{border-color:rgba(201,183,143,.5);animation:galGlow 3.2s ease-in-out infinite}.gal-card:hover .gal-img img{filter:grayscale(70%) contrast(1.04)}@keyframes galGlow{0%,100%{box-shadow:0 0 0 0 rgba(201,183,143,0)}50%{box-shadow:0 0 22px rgba(201,183,143,.24)}}.gal-card:hover .gal-name{color:#f0ede6}
+.gal-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.02);display:block}
+.gal-name{font-family:'Spectral',serif;font-size:16px;color:#e8e6e0;margin-top:14px}
+.gal-years{font-family:'Inter',sans-serif;font-size:11.5px;letter-spacing:.13em;color:#b0a585;margin-top:6px}
+.gal-desc{font-family:'Spectral',serif;font-weight:300;font-size:14px;line-height:1.66;color:#ccc8be;margin-top:10px}
+.gal-close{position:fixed;right:34px;bottom:34px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#cbc7bd;border-radius:9px;border:1px solid rgba(201,183,143,.26);background:rgba(9,9,10,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;z-index:2001;opacity:0;pointer-events:none;transition:opacity .6s ease,background .3s ease,border-color .3s ease,color .3s ease;animation:sideGlow 4.6s ease-in-out infinite}.gal-close.show{opacity:1;pointer-events:auto}
+.gal-close:hover{background:rgba(26,24,20,.95);border-color:rgba(201,183,143,.62);color:#e6d3a3;animation:none}
+
+#houses{border-bottom:none}
+@media(max-width:760px){#hero{padding-left:16px;padding-right:16px}.sky-band{width:100%;max-width:100%;margin:20px auto 0;height:auto;aspect-ratio:7/5}.sky-band::after{background:linear-gradient(to bottom,#000 0%,rgba(0,0,0,0) 13%,rgba(0,0,0,0) 87%,#000 100%),linear-gradient(to right,#000 0%,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 92%,#000 100%)}}
+@media(max-width:760px){.pl-lineup{transform:none;margin-right:0}}
+@media(max-width:760px){.astro-stage{--fig:140px}}
+@media(max-width:760px){#chart .cs-btn{position:relative;left:auto;top:auto;transform:none;margin-top:14px}#chart .cs-hand-l{width:70px;left:-60px;bottom:-28px}#chart .cs-hand-r{width:72px;right:-62px;top:-32px}}
+@media(max-width:760px){#chart .cs-lead{position:relative;top:auto;bottom:auto;left:auto;transform:none;width:100%;margin-top:16px;min-height:0}#chart .cs-photo{margin-top:8px}#chart .cs-cap{position:relative;top:auto;left:auto;right:auto;margin-top:12px}
+.cs-cap .cap-m{display:none}
+@media(max-width:760px){.cs-cap .cap-d{display:none}.cs-cap .cap-m{display:inline}}#chart .cs-info{position:relative;top:auto;left:auto;right:auto;height:auto;margin-top:16px}#chart .cs-fly{position:relative;left:auto;transform:none;display:block;text-align:center}#chart .cs-name{top:auto}#chart .cs-person2{position:relative;top:auto;margin-top:6px}}
+@media(max-width:760px){#chart .cs-lead{display:none}#chart .cs-info{display:none}#chart .cs-baby{width:min(180px,52vw)}#chart .cs-datatable{display:block;width:100%}#chart .cs-datatable thead,#chart .cs-datatable tbody{display:block;width:100%}#chart .cs-datatable thead tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#chart .cs-datatable thead th{border-bottom:none;padding:10px 14px 6px}#chart .cs-datatable thead th:nth-child(3){display:none}#chart .cs-datatable tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:14px;border-bottom:1px solid #181818}#chart .cs-datatable tbody td{display:block;border:none;padding:1px 0;font-size:14px}#chart .cs-datatable tbody td:nth-child(3){grid-column:1/-1;margin-top:9px;line-height:1.6;color:#a8a49a}}
+@media(max-width:760px){#chart .cs-baby{width:min(150px,44vw)}#chart .cs-btn{font-size:14.5px}#chart .cs-hand-l{width:54px;left:-40px;bottom:-14px}#chart .cs-hand-r{width:56px;right:-42px;top:-18px}#chart .cs-datatable thead th{text-align:center}#chart .cs-datatable tbody td:nth-child(1),#chart .cs-datatable tbody td:nth-child(2){text-align:center;white-space:normal}}
+@media(max-width:760px){#chart .cs-datatable thead{display:none}#chart .cs-datatable tbody tr{display:block;text-align:center;padding:16px 14px;border-bottom:1px solid #181818}#chart .cs-datatable tbody td{display:inline;border:none;padding:0;white-space:normal}#chart .cs-datatable tbody td:nth-child(1),#chart .cs-datatable tbody td:nth-child(2){color:#c9b78f;font-size:15px}#chart .cs-datatable tbody td:nth-child(1)::after{content:" in ";color:#c9b78f;font-style:italic}#chart .cs-datatable tbody td .tbl-glyph{color:#c9b78f}#chart .cs-datatable tbody td:nth-child(3){display:block;color:#e8e6e0;margin-top:9px;font-size:13.5px;line-height:1.62}#chart .cs-datatable tbody td:nth-child(3) .core{color:#e8e6e0}}
+@media(max-width:760px){#chart .cs-datatable tbody td:nth-child(1),#chart .cs-datatable tbody td:nth-child(2){display:inline-block;width:auto;vertical-align:bottom;text-align:center;color:#c9b78f;font-size:15px;line-height:1.25}#chart .cs-datatable tbody td .tbl-glyph{display:block;width:100%;text-align:center;margin:0 0 5px;font-size:14px;font-weight:normal}#chart .cs-datatable tbody td:nth-child(1)::after{content:"in";display:inline-block;vertical-align:bottom;margin:0 10px;color:#c9b78f;font-style:normal;font-size:13px}#chart .cs-header{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;background:rgba(201,183,143,.06);border-bottom:1px solid rgba(201,183,143,.42)}#chart .cs-header .cs-label{font-weight:600}#chart .cs-baby{width:min(128px,38vw)}#chart .cs-tablewrap{margin-top:28px}}
+@media(max-width:760px){#chart .cs-datatable tbody tr{display:block;text-align:center}#chart .cs-datatable tbody td:nth-child(1),#chart .cs-datatable tbody td:nth-child(2){display:inline-block;width:auto;vertical-align:bottom;text-align:center;color:#c9b78f;font-size:15px;line-height:1.3}#chart .cs-datatable tbody td:nth-child(1) .tbl-glyph,#chart .cs-datatable tbody td:nth-child(2) .tbl-glyph{display:block;width:auto;text-align:center;margin:0 0 4px;font-size:14px;font-weight:normal}#chart .cs-datatable tbody td:nth-child(1)::after{content:"in";display:inline-block;vertical-align:bottom;margin:0 9px;color:#c9b78f;font-style:normal;font-size:13px}#chart .cs-datatable tbody td:nth-child(3){display:block;color:#e8e6e0;margin-top:10px;font-size:13.5px;line-height:1.62}#chart .cs-datatable tbody td:nth-child(3) .core{color:#e8e6e0}}
+@media(max-width:760px){#chart .cs-lead .cs-line{font-size:14px;line-height:1.66}}
+@media(max-width:760px){#chart .cs-cap{display:none;text-transform:none;letter-spacing:.02em;font-style:normal;font-size:13.5px;color:#c9c5bb;margin-top:14px;transition:opacity 2.2s ease}}
+/* ===== PLANETS mobile: narrower lineup + card-style table ===== */
+@media(max-width:700px){
+  /* planet lineup: pull in from the edges */
+  #planets .pl-lineup{width:90%;margin-left:auto;margin-right:auto;display:block}
+  /* table -> stacked cards (scoped to #planets so signs/houses stay untouched) */
+  #planets .data-table{display:block;overflow-x:visible;max-width:none;margin-top:10px}
+  #planets .data-table thead{display:none}
+  #planets .data-table tbody{display:block}
+  #planets .data-table tbody tr{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:9px;row-gap:0;padding:15px 13px;border:1px solid #222;border-radius:3px;margin-bottom:10px;text-align:center;transition:border-color .25s,background .25s,opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  #planets .data-table tbody tr:last-child{margin-bottom:0}
+  #planets .data-table tbody tr:hover{border-color:#3a3a3a}
+  #planets .data-table tbody tr:hover td{background:none}
+  #planets .data-table tbody td{display:inline;border:none;padding:0;line-height:1.5;white-space:normal;font-size:13px}
+  /* row 1: Planet (glyph + name, gold) */
+  #planets .data-table tbody td:nth-child(1){order:1;color:#c9b78f;font-size:15px;white-space:nowrap}
+  /* row 1: Governs (sign) */
+  #planets .data-table tbody td:nth-child(2){order:2;color:#a8a49a}
+  #planets .data-table tbody td:nth-child(2)::before{content:"· ";color:#5f5a50}
+  /* row 1: Orbital cycle */
+  #planets .data-table tbody td:nth-child(4){order:3;color:#a8a49a;white-space:nowrap;font-size:13px;text-align:center}
+  #planets .data-table tbody td:nth-child(4)::before{content:"· ";color:#5f5a50}
+  #planets .data-table tbody td:nth-child(4)::after{content:" / orbit";color:#a8a49a}
+  /* row 2: Represents (full width) with inline gold label */
+  #planets .data-table tbody td:nth-child(3){order:4;flex-basis:100%;color:#dcd8ce;font-size:13px;line-height:1.56;margin-top:7px}
+  #planets .data-table tbody td:nth-child(3)::before{content:"Represents: ";color:#dcd8ce}
+  /* selected/locked: tint the WHOLE card + brighten text (not per-cell patches) */
+  #planets .data-table tbody tr.locked{background:rgba(232,234,238,.05);border-color:#3d3a34}
+  #planets .data-table tbody tr.locked td{background:none;box-shadow:none}
+  #planets .data-table tbody tr.locked td:nth-child(1){color:#f4f1ea}
+  #planets .data-table tbody tr.locked td:nth-child(2),
+  #planets .data-table tbody tr.locked td:nth-child(4){color:#c8c4ba}
+  #planets .data-table tbody tr.locked td:nth-child(3),
+  #planets .data-table tbody tr.locked td:nth-child(3)::before{color:#f4f1ea}
+  /* click flash: flash the whole card, not each cell */
+  #planets .data-table tbody tr.rowflash{animation:rowFlash 3.4s ease-in-out}
+  #planets .data-table tbody tr.rowflash td{animation:none;background:none}
+}
+/* Mode gloss (Cardinal/Fixed/Mutable meaning): hidden on desktop, shown in mobile cards */
+.mode-gloss{display:none}
+/* ===== SIGNS mobile: card-style table (mirrors PLANETS) ===== */
+@media(max-width:700px){
+  #signs .data-table{display:block;overflow-x:visible;max-width:none;margin-top:10px}
+  #signs .data-table thead{display:none}
+  #signs .data-table tbody{display:block}
+  #signs .data-table tbody tr{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:9px;padding:15px 13px;border:1px solid #222;border-radius:3px;margin-bottom:10px;text-align:center;transition:border-color .25s,background .25s,box-shadow .25s,opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  #signs .data-table tbody tr:last-child{margin-bottom:0}
+  #signs .data-table tbody tr:hover{border-color:#3a3a3a}
+  #signs .data-table tbody tr:hover td{background:none}
+  #signs .data-table tbody td{display:inline;border:none;padding:0;line-height:1.5;white-space:normal;font-size:13px}
+  /* row 1: Sign (glyph + name) */
+  #signs .data-table tbody td:nth-child(1){color:#c9b78f;font-size:15px;white-space:nowrap}
+  /* row 1: Element */
+  #signs .data-table tbody td:nth-child(2){color:#a8a49a}
+  #signs .data-table tbody td:nth-child(2)::before{content:"· ";color:#5f5a50}
+  /* row 1: Mode */
+  #signs .data-table tbody td:nth-child(3){color:#a8a49a;white-space:nowrap}
+  #signs .data-table tbody td:nth-child(3) .mode-gloss{display:inline;color:#7c776d;text-transform:capitalize}
+  #signs .data-table tbody td:nth-child(3) .mode-gloss::before{content:" ("}
+  #signs .data-table tbody td:nth-child(3) .mode-gloss::after{content:")"}
+  #signs .data-table tbody td:nth-child(3)::before{content:"· ";color:#5f5a50}
+  /* row 2: Key Traits (full width) with inline label */
+  #signs .data-table tbody td:nth-child(4){flex-basis:100%;color:#dcd8ce;font-size:13px;line-height:1.56;margin-top:7px;text-align:center}
+  #signs .data-table tbody td:nth-child(4)::before{content:"Key traits: ";color:#dcd8ce}
+  /* selected/locked: tint whole card + brighten text */
+  #signs .data-table tbody tr.locked{background:rgba(var(--sr),var(--sg),var(--sb),.08);border-color:rgba(var(--sr),var(--sg),var(--sb),.4);box-shadow:inset 3px 0 0 rgba(var(--sr),var(--sg),var(--sb),.85)}
+  #signs .data-table tbody tr.locked td{background:none}
+  #signs .data-table tbody tr.locked td:first-child{box-shadow:none}
+  #signs .data-table tbody tr.locked td:nth-child(1){color:#f4f1ea}
+  #signs .data-table tbody tr.locked td:nth-child(2),
+  #signs .data-table tbody tr.locked td:nth-child(3){color:#c8c4ba}
+  #signs .data-table tbody tr.locked td:nth-child(4),
+  #signs .data-table tbody tr.locked td:nth-child(4)::before{color:#f4f1ea}
+  #signs .data-table tbody tr.rowflash{animation:rowFlash 3.4s ease-in-out}
+  #signs .data-table tbody tr.rowflash td{animation:none;background:none}
+}
+/* ===== HOUSES mobile: card-style table (numeral + domain / themes) ===== */
+@media(max-width:700px){
+  #houses .data-table{display:block;overflow-x:visible;max-width:none;margin-top:10px}
+  #houses .data-table thead{display:none}
+  #houses .data-table tbody{display:block}
+  #houses .data-table tbody tr{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:9px;padding:15px 13px;border:1px solid #222;border-radius:3px;margin-bottom:10px;text-align:center;transition:border-color .25s,background .25s,box-shadow .25s,opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  #houses .data-table tbody tr:last-child{margin-bottom:0}
+  #houses .data-table tbody tr:hover{border-color:#3a3a3a}
+  #houses .data-table tbody tr:hover td{background:none}
+  #houses .data-table tbody td{display:inline;border:none;padding:0;line-height:1.5;white-space:normal;font-size:13px}
+  /* row 1: House numeral */
+  #houses .data-table tbody td:nth-child(1){color:#c9b78f;font-size:16px;white-space:nowrap;font-family:'Cormorant Garamond',serif}
+  /* row 1: Domain */
+  #houses .data-table tbody td:nth-child(2){color:#c9b78f}
+  #houses .data-table tbody td:nth-child(2)::before{content:"· ";color:#5f5a50;font-family:'Inter',sans-serif}
+  /* row 2: Themes (full width) with inline label */
+  #houses .data-table tbody td:nth-child(3){flex-basis:100%;color:#dcd8ce;font-size:13px;line-height:1.56;margin-top:7px;text-align:center}
+  #houses .data-table tbody td:nth-child(3)::before{content:"Themes: ";color:#dcd8ce}
+  /* selected/locked: tint whole card + brighten text */
+  #houses .data-table tbody tr.locked{background:rgba(232,234,238,.05);border-color:#3d3a34}
+  #houses .data-table tbody tr.locked td{background:none;box-shadow:none}
+  #houses .data-table tbody tr.locked td:nth-child(1),
+  #houses .data-table tbody tr.locked td:nth-child(2){color:#f4f1ea}
+  #houses .data-table tbody tr.locked td:nth-child(3),
+  #houses .data-table tbody tr.locked td:nth-child(3)::before{color:#f4f1ea}
+  #houses .data-table tbody tr.rowflash{animation:rowFlash 3.4s ease-in-out}
+  #houses .data-table tbody tr.rowflash td{animation:none;background:none}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav>
+  <a class="brand" href="#">Astralis</a>
+  <ul class="nav-list">
+    <li><a href="#hero" class="on">What is astrology</a></li>
+    <li><a href="#tradition">Origins</a></li>
+    <li><a href="#chart">Birth chart</a></li>
+    <li><a href="#planets">Planets</a></li>
+    <li><a href="#signs">Signs</a></li>
+    <li><a href="#houses">Houses</a></li>
+  </ul>
+  <span class="nav-right">How does astrology work</span>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <canvas id="star-canvas"></canvas>
+  <div class="inner">
+    <h1 class="fi" data-delay="1">What is astrology?</h1>
+    <p class="hero-sub fi" data-delay="2">A language written in starlight — one of humanity's oldest systems for self-understanding, connection, and finding meaning in the vast silence of the cosmos.</p>
+    <!-- Milky Way band -->
+    <div class="sky-band fi" data-delay="3"><div class="hero-carousel" id="heroCarousel"><div class="hero-slide"><div class="hero-ph" style="background-image:url(images/milkyway.jpg)"></div><svg class="hero-ov" viewBox="0 0 2400 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="45%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="mix-blend-mode:screen"><circle class="cdot" cx="446" cy="472" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="712" cy="380" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="908" cy="577" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1184" cy="365" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1490" cy="604" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1652" cy="376" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1940" cy="408" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1973" cy="751" r="20" fill="url(#cg)" opacity="0"/><path class="cline" style="transition-delay:0.00s" d="M 446 472 L 712 380" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:0.65s" d="M 712 380 L 908 577" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.30s" d="M 908 577 L 1184 365" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.95s" d="M 1184 365 L 1490 604" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:2.60s" d="M 1490 604 L 1652 376" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:3.25s" d="M 1652 376 L 1940 408" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:3.90s" d="M 1940 408 L 1973 751" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle class="cdot" style="transition-delay:0.00s" cx="446" cy="472" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:0.50s" cx="712" cy="380" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.00s" cx="908" cy="577" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.50s" cx="1184" cy="365" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.00s" cx="1490" cy="604" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.50s" cx="1652" cy="376" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:3.00s" cx="1940" cy="408" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:3.50s" cx="1973" cy="751" r="3.2" fill="#fff" opacity="0"/></g></svg></div><div class="hero-slide"><div class="hero-ph" style="background-image:url(images/sky1.jpg)"></div><svg class="hero-ov" viewBox="0 0 2400 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="45%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="mix-blend-mode:screen"><circle class="cdot" cx="467" cy="420" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="602" cy="600" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1026" cy="481" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1126" cy="696" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1358" cy="540" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1965" cy="744" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1966" cy="600" r="20" fill="url(#cg)" opacity="0"/><path class="cline" style="transition-delay:0.00s" d="M 467 420 L 602 600" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:0.65s" d="M 602 600 L 1026 481" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.30s" d="M 1026 481 L 1126 696" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.95s" d="M 1126 696 L 1358 540" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:2.60s" d="M 1358 540 L 1965 744" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:3.25s" d="M 1965 744 L 1966 600" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle class="cdot" style="transition-delay:0.00s" cx="467" cy="420" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:0.50s" cx="602" cy="600" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.00s" cx="1026" cy="481" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.50s" cx="1126" cy="696" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.00s" cx="1358" cy="540" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.50s" cx="1965" cy="744" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:3.00s" cx="1966" cy="600" r="3.2" fill="#fff" opacity="0"/></g></svg></div><div class="hero-slide"><div class="hero-ph" style="background-image:url(images/sky2.jpg)"></div><svg class="hero-ov" viewBox="0 0 2400 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="45%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="mix-blend-mode:screen"><circle class="cdot" cx="462" cy="665" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="532" cy="504" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="948" cy="722" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1225" cy="576" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1462" cy="455" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1694" cy="660" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1915" cy="720" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1976" cy="539" r="20" fill="url(#cg)" opacity="0"/><path class="cline" style="transition-delay:0.00s" d="M 462 665 L 532 504" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:0.65s" d="M 532 504 L 948 722" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.30s" d="M 948 722 L 1225 576" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.95s" d="M 1225 576 L 1462 455" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:2.60s" d="M 1462 455 L 1694 660" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:3.25s" d="M 1694 660 L 1915 720" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:3.90s" d="M 1915 720 L 1976 539" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle class="cdot" style="transition-delay:0.00s" cx="462" cy="665" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:0.50s" cx="532" cy="504" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.00s" cx="948" cy="722" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.50s" cx="1225" cy="576" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.00s" cx="1462" cy="455" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.50s" cx="1694" cy="660" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:3.00s" cx="1915" cy="720" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:3.50s" cx="1976" cy="539" r="3.2" fill="#fff" opacity="0"/></g></svg></div><div class="hero-slide"><div class="hero-ph" style="background-image:url(images/sky3.jpg)"></div><svg class="hero-ov" viewBox="0 0 2400 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="45%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g style="mix-blend-mode:screen"><circle class="cdot" cx="433" cy="720" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="491" cy="541" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1009" cy="599" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1386" cy="456" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1635" cy="659" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="1883" cy="504" r="20" fill="url(#cg)" opacity="0"/><circle class="cdot" cx="2011" cy="605" r="20" fill="url(#cg)" opacity="0"/><path class="cline" style="transition-delay:0.00s" d="M 433 720 L 491 541" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:0.65s" d="M 491 541 L 1009 599" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.30s" d="M 1009 599 L 1386 456" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:1.95s" d="M 1386 456 L 1635 659" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:2.60s" d="M 1635 659 L 1883 504" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path class="cline" style="transition-delay:3.25s" d="M 1883 504 L 2011 605" fill="none" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.34" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle class="cdot" style="transition-delay:0.00s" cx="433" cy="720" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:0.50s" cx="491" cy="541" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.00s" cx="1009" cy="599" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:1.50s" cx="1386" cy="456" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.00s" cx="1635" cy="659" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:2.50s" cx="1883" cy="504" r="3.2" fill="#fff" opacity="0"/><circle class="cdot" style="transition-delay:3.00s" cx="2011" cy="605" r="3.2" fill="#fff" opacity="0"/></g></svg></div></div></div>
+    <div class="scroll-hint fi" data-delay="3" style="margin-top:44px">
+      <span>Scroll</span>
+      <svg width="13" height="19" viewBox="0 0 13 19" fill="none" opacity=".4">
+        <rect x="1" y="1" width="11" height="17" rx="5.5" stroke="white" stroke-width="1.1"/>
+        <circle cx="6.5" cy="5.5" r="1.3" fill="white">
+          <animate attributeName="cy" values="4.5;9;4.5" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0;1" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRADITION / SOLAR SYSTEM ========== -->
+<section id="tradition">
+  <div class="inner">
+    <div class="grid2">
+      <div class="g-txt fi">
+        <div class="lbl">A Living Tradition</div>
+        <h2 class="reveal-title">As old as civilization itself</h2>
+        <div class="body-text" style="max-width:460px">
+          <p class="reveal-chars">Long before the alphabet, people charted the sky and felt its motions echo earthly life. In <span class="kw2">Mesopotamia, Egypt, Greece, and China</span> alike, one conviction took hold: <span class="kw">the shape of the heavens carries meaning</span>.</p>
+          <p class="reveal-chars">Astrology is not a prediction machine but <span class="kw">one of humanity's oldest symbolic languages</span> — and its long endurance points to a real human need.</p>
+          
+        </div>
+      </div>
+
+      <!-- Historical astrologers · rotating portraits -->
+      <div class="astro-col"><div class="astro-stage-wrap illus-lg fi" data-delay="1"><div class="astro-stage" id="astroStage"></div></div><button class="view-all" id="viewAllBtn" aria-label="View all astrologers"><span class="va-tri"></span><span class="va-txt">View All</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BIRTH CHART ========== -->
+<section id="chart">
+  <div class="inner">
+    <div class="grid2 chart-grid">
+      <div>
+      <div class="lbl fi">Your Birth Chart</div>
+      <h2 class="reveal-title">The sky at the moment you arrived</h2>
+      <div class="body-text" style="max-width:640px">
+        <p class="reveal-block">At your birth, every planet held a precise position. Astrology captures that moment as a circular diagram — <span class="kw">your natal chart, divided into twelve sections</span>. Unlike a magazine sun-sign, it records <span class="kw2">all ten planets across all twelve signs</span> of the zodiac.</p>
+        <p class="reveal-block"><span class="kw">It is a uniquely personal document — no two charts are alike</span>. Yours is the cosmos exactly as it appeared at your place and moment — and every reading begins here.</p>
+      </div>
+    </div>
+      <div class="chart-scene" id="chartScene">
+        <div class="cs-stage">
+          <button class="cs-btn" id="csBtn" type="button"><span class="cs-hand cs-hand-l"><img src="images/hand-left.png" alt=""></span><span class="cs-btn-txt">Now, see how it all works</span><span class="cs-hand cs-hand-r"><img src="images/hand-right.png" alt=""></span></button>
+        <div class="cs-lead" id="csLead">
+          <p class="cs-line">&ldquo;Planets, signs, the geometry of a moment — all abstract, until they belong to someone.</p>
+          <p class="cs-line">So let us follow a single life, from its very first breath.&rdquo;</p>
+        </div>
+        <div class="cs-photo" id="csPhoto" style="display:none"><div class="cs-baby"><img src="images/baby.jpg" alt="A newborn, moments into life"></div><div class="cs-cap" id="csCap"><span class="cap-d">Baby Nick</span><span class="cap-m">&ldquo;This is Nick, moments into life.&rdquo;</span></div></div>
+        <div class="cs-info" id="csInfo">
+          <div class="cs-fly cs-name" id="cs-name">Nick</div>
+          <div class="cs-fly cs-person2" id="cs-person">New York, NY &#183; January 15, 1990 &#183; 3:42 PM EST</div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="cs-tablewrap" id="csTable" style="display:none">
+        <div class="cs-doc">
+          <div class="cs-header">
+            <span class="cs-label"><span class="cs-tgt" id="tg-name">Nick</span><span class="cs-suffix">&#39;s Birth Chart</span></span>
+            <span class="cs-person"><span class="cs-tgt" id="tg-person">New York, NY &#183; January 15, 1990 &#183; 3:42 PM EST</span></span>
+          </div>
+          <table class="cs-datatable"><thead><tr><th>Planet</th><th>Sign</th><th>Key Theme</th></tr></thead>
+          <tbody><tr>
+            <td><span class="tbl-glyph">&#9737;&#xFE0E;</span> Sun</td>
+            <td><span class="tbl-glyph">&#9809;&#xFE0E;</span> Capricorn</td>
+            <td><span class="core">Core identity</span> &mdash; ambitious, disciplined, patient. Defined by long-term goals and quiet determination over impulsive action.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9789;&#xFE0E;</span> Moon</td>
+            <td><span class="tbl-glyph">&#9806;&#xFE0E;</span> Libra</td>
+            <td><span class="core">Emotional interior</span> &mdash; seeks balance, harmony, and fairness. Processes feelings through relationship and conversation rather than solitude.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#8593;</span> Rising</td>
+            <td><span class="tbl-glyph">&#9807;&#xFE0E;</span> Scorpio</td>
+            <td><span class="core">Outer persona</span> &mdash; projects intensity, magnetism, and quiet perceptiveness. First impressions are deep and rarely forgotten.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9791;&#xFE0E;</span> Mercury</td>
+            <td><span class="tbl-glyph">&#9809;&#xFE0E;</span> Capricorn</td>
+            <td><span class="core">Mind &amp; speech</span> &mdash; structured thinker, economical with words. Values precision and substance over eloquence or speed.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9792;&#xFE0E;</span> Venus</td>
+            <td><span class="tbl-glyph">&#9810;&#xFE0E;</span> Aquarius</td>
+            <td><span class="core">Love &amp; aesthetics</span> &mdash; attracted to the unconventional and the intellectual. Values friendship and freedom within romance.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9794;&#xFE0E;</span> Mars</td>
+            <td><span class="tbl-glyph">&#9800;&#xFE0E;</span> Aries</td>
+            <td><span class="core">Drive &amp; action</span> &mdash; acts first, reflects later. Energy is direct and bold; most alive when channeled into immediate, concrete challenge.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9795;&#xFE0E;</span> Jupiter</td>
+            <td><span class="tbl-glyph">&#9800;&#xFE0E;</span> Aries</td>
+            <td><span class="core">Growth &amp; belief</span> &mdash; expands through courage and initiative. Finds meaning in bold action, independence, and new frontiers.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9796;&#xFE0E;</span> Saturn</td>
+            <td><span class="tbl-glyph">&#9809;&#xFE0E;</span> Capricorn</td>
+            <td><span class="core">Structure &amp; discipline</span> &mdash; builds mastery through patience and responsibility. Ambition matures slowly into lasting authority.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9797;&#xFE0E;</span> Uranus</td>
+            <td><span class="tbl-glyph">&#9809;&#xFE0E;</span> Capricorn</td>
+            <td><span class="core">Change &amp; invention</span> &mdash; reforms tradition from within. Breakthroughs come by rebuilding structures rather than discarding them.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9798;&#xFE0E;</span> Neptune</td>
+            <td><span class="tbl-glyph">&#9809;&#xFE0E;</span> Capricorn</td>
+            <td><span class="core">Dream &amp; ideal</span> &mdash; grounds imagination in the practical. Seeks to give form to vision and turn ideals into something real.</td>
+          </tr>
+          <tr>
+            <td><span class="tbl-glyph">&#9799;&#xFE0E;</span> Pluto</td>
+            <td><span class="tbl-glyph">&#9807;&#xFE0E;</span> Scorpio</td>
+            <td><span class="core">Depth &amp; transformation</span> &mdash; drawn to what lies beneath the surface. Power comes through intensity, honesty, and renewal.</td>
+          </tr></tbody></table>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ========== PLANETS ========== -->
+<section id="planets" class="sec-center">
+  <div class="inner">
+    <div class="fi">
+      <div class="lbl">The Planets</div>
+      <h2 class="reveal-title">Ten celestial bodies, ten dimensions of self</h2>
+    </div>
+    <div class="planets-intro">
+      <div class="body-text">
+        <p class="reveal-lines lead"><span class="kw">Each planet marks a different dimension of experience.</span></p>
+        <p class="reveal-lines">The Sun holds your core identity; the Moon, your emotional life. Mercury governs thought and language; Venus, longing and aesthetics; Mars, will and drive.</p>
+        <p class="reveal-lines">Jupiter expands; Saturn disciplines. The outer three &mdash; Uranus, Neptune, Pluto &mdash; carry <span class="kw2">the generational forces of the era you were born into</span>.</p>
+      </div>
+      <div class="pl-lineup" id="pl-lineup">
+      <div class="pl-slot" style="left:0.000%;width:11.250%;--dx:-19.38px"><img class="pl" data-planet="sun" src="images/planet-lineup-0.png" alt=""></div>
+      <div class="pl-slot" style="left:9.453%;width:4.141%;--dx:-17.2px"><img class="pl" data-planet="mercury" src="images/planet-lineup-1.png" alt=""></div>
+      <div class="pl-slot" style="left:13.828%;width:6.172%;--dx:-15.2px"><img class="pl" data-planet="venus" src="images/planet-lineup-2.png" alt=""></div>
+      <div class="pl-slot" style="left:21.016%;width:6.719%;--dx:-12.44px"><img class="pl" data-planet="earth" src="images/planet-lineup-3.png" alt=""></div>
+      <div class="pl-slot" style="left:28.828%;width:5.391%;--dx:-9.8px"><img class="pl" data-planet="mars" src="images/planet-lineup-4.png" alt=""></div>
+      <div class="pl-slot" style="left:35.469%;width:16.562%;--dx:-5.27px"><img class="pl" data-planet="jupiter" src="images/planet-lineup-5.png" alt=""></div>
+      <div class="pl-slot" style="left:53.047%;width:19.375%;--dx:1.75px"><img class="pl" data-planet="saturn" src="images/planet-lineup-6.png" alt=""></div>
+      <div class="pl-slot" style="left:72.500%;width:11.016%;--dx:7.4px"><img class="pl" data-planet="uranus" src="images/planet-lineup-7.png" alt=""></div>
+      <div class="pl-slot" style="left:84.531%;width:9.922%;--dx:11.65px"><img class="pl" data-planet="neptune" src="images/planet-lineup-8.png" alt=""></div>
+      <div class="pl-hit" data-planet="sun" style="left:0.391%;top:0.000%;width:12.108%;height:100.000%;--dx:-19.38px"></div>
+      <div class="pl-hit" data-planet="mercury" style="left:9.037%;top:15.806%;width:4.036%;height:66.984%;--dx:-17.2px"></div>
+      <div class="pl-hit" data-planet="venus" style="left:14.139%;top:40.735%;width:5.316%;height:18.295%;--dx:-15.2px"></div>
+      <div class="pl-hit" data-planet="earth" style="left:21.245%;top:36.084%;width:6.103%;height:24.787%;--dx:-12.44px"></div>
+      <div class="pl-hit" data-planet="mars" style="left:29.241%;top:41.977%;width:4.331%;height:15.344%;--dx:-9.8px"></div>
+      <div class="pl-hit" data-planet="jupiter" style="left:34.490%;top:7.187%;width:17.817%;height:84.689%;--dx:-5.27px"></div>
+      <div class="pl-hit" data-planet="saturn" style="left:51.631%;top:25.126%;width:22.050%;height:49.279%;--dx:1.75px"></div>
+      <div class="pl-hit" data-planet="uranus" style="left:72.171%;top:31.119%;width:11.517%;height:36.590%;--dx:7.4px"></div>
+      <div class="pl-hit" data-planet="neptune" style="left:84.443%;top:33.419%;width:9.942%;height:32.459%;--dx:11.65px"></div>
+      </div>
+    </div>
+
+    <div class="planet-row">
+      <div class="p-card" data-planet="sun"><span class="p-glyph">&#9737;&#xFE0E;</span><span class="p-name">Sun</span></div>
+      <div class="p-card" data-planet="mercury"><span class="p-glyph">&#9791;&#xFE0E;</span><span class="p-name">Mercury</span></div>
+      <div class="p-card" data-planet="venus"><span class="p-glyph">&#9792;&#xFE0E;</span><span class="p-name">Venus</span></div>
+      <div class="p-card" data-planet="moon"><span class="p-glyph">&#9789;&#xFE0E;</span><span class="p-name">Moon</span></div>
+      <div class="p-card" data-planet="mars"><span class="p-glyph">&#9794;&#xFE0E;</span><span class="p-name">Mars</span></div>
+      <div class="p-card" data-planet="jupiter"><span class="p-glyph">&#9795;&#xFE0E;</span><span class="p-name">Jupiter</span></div>
+      <div class="p-card" data-planet="saturn"><span class="p-glyph">&#9796;&#xFE0E;</span><span class="p-name">Saturn</span></div>
+      <div class="p-card" data-planet="uranus"><span class="p-glyph">&#9797;&#xFE0E;</span><span class="p-name">Uranus</span></div>
+      <div class="p-card" data-planet="neptune"><span class="p-glyph">&#9798;&#xFE0E;</span><span class="p-name">Neptune</span></div>
+      <div class="p-card" data-planet="pluto"><span class="p-glyph">&#9799;&#xFE0E;</span><span class="p-name">Pluto</span></div>
+    </div>
+
+    <!-- Planet meanings table -->
+    <div class="planets-table-wrap" style="margin-top:8px">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Planet</th>
+            <th>Governs</th>
+            <th>Represents</th>
+            <th style="min-width:100px">Orbital Cycle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="row-sun" data-planet="sun">
+            <td><span class="tbl-glyph">&#9737;&#xFE0E;</span> Sun</td>
+            <td>Leo</td>
+            <td>Core identity, ego, vitality, life purpose</td>
+            <td>1 year</td>
+          </tr>
+          <tr id="row-mercury" data-planet="mercury">
+            <td><span class="tbl-glyph">&#9791;&#xFE0E;</span> Mercury</td>
+            <td>Gemini &amp; Virgo</td>
+            <td>Thought, communication, logic, learning</td>
+            <td>88 days</td>
+          </tr>
+          <tr id="row-venus" data-planet="venus">
+            <td><span class="tbl-glyph">&#9792;&#xFE0E;</span> Venus</td>
+            <td>Taurus &amp; Libra</td>
+            <td>Love, beauty, desire, pleasure, values</td>
+            <td>225 days</td>
+          </tr>
+          <tr id="row-moon" data-planet="moon">
+            <td><span class="tbl-glyph">&#9789;&#xFE0E;</span> Moon</td>
+            <td>Cancer</td>
+            <td>Emotions, instincts, memory, inner needs</td>
+            <td>28 days</td>
+          </tr>
+          <tr id="row-mars" data-planet="mars">
+            <td><span class="tbl-glyph">&#9794;&#xFE0E;</span> Mars</td>
+            <td>Aries</td>
+            <td>Drive, ambition, action, conflict, passion</td>
+            <td>~2 years</td>
+          </tr>
+          <tr id="row-jupiter" data-planet="jupiter">
+            <td><span class="tbl-glyph">&#9795;&#xFE0E;</span> Jupiter</td>
+            <td>Sagittarius</td>
+            <td>Growth, fortune, wisdom, expansion, faith</td>
+            <td>12 years</td>
+          </tr>
+          <tr id="row-saturn" data-planet="saturn">
+            <td><span class="tbl-glyph">&#9796;&#xFE0E;</span> Saturn</td>
+            <td>Capricorn</td>
+            <td>Discipline, responsibility, limits, long-term lessons</td>
+            <td>29.5 years</td>
+          </tr>
+          <tr id="row-uranus" data-planet="uranus">
+            <td><span class="tbl-glyph">&#9797;&#xFE0E;</span> Uranus</td>
+            <td>Aquarius</td>
+            <td>Revolution, disruption, innovation, freedom</td>
+            <td>84 years</td>
+          </tr>
+          <tr id="row-neptune" data-planet="neptune">
+            <td><span class="tbl-glyph">&#9798;&#xFE0E;</span> Neptune</td>
+            <td>Pisces</td>
+            <td>Dreams, imagination, illusion, spirituality</td>
+            <td>165 years</td>
+          </tr>
+          <tr id="row-pluto" data-planet="pluto">
+            <td><span class="tbl-glyph">&#9799;&#xFE0E;</span> Pluto</td>
+            <td>Scorpio</td>
+            <td>Transformation, power, death and rebirth, the unconscious</td>
+            <td>248 years</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SIGNS ========== -->
+<section id="signs">
+  <div class="inner">
+    <!-- Full-width heading -->
+    <div class="fi">
+      <div class="lbl">The Signs</div>
+      <h2 class="reveal-title">Twelve archetypes, twelve modes of being</h2>
+    </div>
+    <!-- Two-col below: body text | sign grid -->
+    <div class="grid2" style="margin-top:28px">
+      <div>
+        <div class="body-text" style="max-width:460px">
+          <p class="reveal-slide lead">The twelve signs describe <span class="kw">distinct qualities of energy</span> &mdash; temperaments and ways of moving through the world.</p>
+          <p class="reveal-slide">Each belongs to one of <span class="kw2">four elements (fire, earth, air, water)</span> and one of <span class="kw2">three modes (cardinal, fixed, mutable)</span> that <span class="kw">shape how its energy operates</span>.</p>
+          <p class="reveal-slide">A planet in a sign takes on that sign's character. Mars in Aries is bold and direct; Mars in Libra weighs every option before acting. The sign changes not what a planet governs, but <span class="kw">how its energy is expressed</span>.</p>
+        </div>
+      </div>
+      <div class="fi" data-delay="1">
+        <div class="sign-guess" id="signGuess">&ldquo;Where&rsquo;s Baby Nick?&rdquo;</div>
+        <div class="sign-grid">
+          <div class="s-card" data-sign="aries" style="--sr:200;--sg:98;--sb:80"><span class="s-glyph">&#9800;&#xFE0E;</span><span class="s-name">Aries</span></div>
+          <div class="s-card" data-sign="taurus" style="--sr:134;--sg:160;--sb:114"><span class="s-glyph">&#9801;&#xFE0E;</span><span class="s-name">Taurus</span></div>
+          <div class="s-card" data-sign="gemini" style="--sr:208;--sg:196;--sb:126"><span class="s-glyph">&#9802;&#xFE0E;</span><span class="s-name">Gemini</span></div>
+          <div class="s-card" data-sign="cancer" style="--sr:94;--sg:150;--sb:180"><span class="s-glyph">&#9803;&#xFE0E;</span><span class="s-name">Cancer</span></div>
+          <div class="s-card" data-sign="leo" style="--sr:200;--sg:98;--sb:80"><span class="s-glyph">&#9804;&#xFE0E;</span><span class="s-name">Leo</span></div>
+          <div class="s-card" data-sign="virgo" style="--sr:134;--sg:160;--sb:114"><span class="s-glyph">&#9805;&#xFE0E;</span><span class="s-name">Virgo</span></div>
+          <div class="s-card" data-sign="libra" style="--sr:208;--sg:196;--sb:126"><span class="s-glyph">&#9806;&#xFE0E;</span><span class="s-name">Libra</span></div>
+          <div class="s-card" data-sign="scorpio" style="--sr:94;--sg:150;--sb:180"><span class="s-glyph">&#9807;&#xFE0E;</span><span class="s-name">Scorpio</span></div>
+          <div class="s-card" data-sign="sagittarius" style="--sr:200;--sg:98;--sb:80"><span class="s-glyph">&#9808;&#xFE0E;</span><span class="s-name">Sagittarius</span></div>
+          <div class="s-card" data-sign="capricorn" style="--sr:134;--sg:160;--sb:114"><span class="s-glyph">&#9809;&#xFE0E;</span><span class="s-name">Capricorn</span><span class="baby-pop"><span class="baby-arrow"></span><img class="baby-pop-img" src="images/baby-pop.jpg" alt=""><span class="baby-cap">It&rsquo;s Nick !</span></span></div>
+          <div class="s-card" data-sign="aquarius" style="--sr:208;--sg:196;--sb:126"><span class="s-glyph">&#9810;&#xFE0E;</span><span class="s-name">Aquarius</span></div>
+          <div class="s-card" data-sign="pisces" style="--sr:94;--sg:150;--sb:180"><span class="s-glyph">&#9811;&#xFE0E;</span><span class="s-name">Pisces</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zodiac signs traits table — full width below -->
+    <div class="fi" data-delay="2" style="margin-top:36px">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sign</th>
+            <th>Element</th>
+            <th>Mode</th>
+            <th>Key Traits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="srow-aries" data-sign="aries" style="--sr:200;--sg:98;--sb:80">
+            <td><span class="tbl-glyph">&#9800;&#xFE0E;</span> Aries</td>
+            <td>Fire</td><td>Cardinal<span class="mode-gloss">initiates</span></td>
+            <td>Bold, direct, impulsive, pioneering, competitive</td>
+          </tr>
+          <tr id="srow-taurus" data-sign="taurus" style="--sr:134;--sg:160;--sb:114">
+            <td><span class="tbl-glyph">&#9801;&#xFE0E;</span> Taurus</td>
+            <td>Earth</td><td>Fixed<span class="mode-gloss">sustains</span></td>
+            <td>Patient, sensual, stubborn, reliable, pleasure-seeking</td>
+          </tr>
+          <tr id="srow-gemini" data-sign="gemini" style="--sr:208;--sg:196;--sb:126">
+            <td><span class="tbl-glyph">&#9802;&#xFE0E;</span> Gemini</td>
+            <td>Air</td><td>Mutable<span class="mode-gloss">adapts</span></td>
+            <td>Curious, witty, adaptable, restless, communicative</td>
+          </tr>
+          <tr id="srow-cancer" data-sign="cancer" style="--sr:94;--sg:150;--sb:180">
+            <td><span class="tbl-glyph">&#9803;&#xFE0E;</span> Cancer</td>
+            <td>Water</td><td>Cardinal<span class="mode-gloss">initiates</span></td>
+            <td>Nurturing, intuitive, protective, moody, memory-driven</td>
+          </tr>
+          <tr id="srow-leo" data-sign="leo" style="--sr:200;--sg:98;--sb:80">
+            <td><span class="tbl-glyph">&#9804;&#xFE0E;</span> Leo</td>
+            <td>Fire</td><td>Fixed<span class="mode-gloss">sustains</span></td>
+            <td>Generous, dramatic, proud, warm, creative, charismatic</td>
+          </tr>
+          <tr id="srow-virgo" data-sign="virgo" style="--sr:134;--sg:160;--sb:114">
+            <td><span class="tbl-glyph">&#9805;&#xFE0E;</span> Virgo</td>
+            <td>Earth</td><td>Mutable<span class="mode-gloss">adapts</span></td>
+            <td>Precise, analytical, modest, discerning, service-oriented</td>
+          </tr>
+          <tr id="srow-libra" data-sign="libra" style="--sr:208;--sg:196;--sb:126">
+            <td><span class="tbl-glyph">&#9806;&#xFE0E;</span> Libra</td>
+            <td>Air</td><td>Cardinal<span class="mode-gloss">initiates</span></td>
+            <td>Diplomatic, charming, indecisive, fair-minded, aesthetic</td>
+          </tr>
+          <tr id="srow-scorpio" data-sign="scorpio" style="--sr:94;--sg:150;--sb:180">
+            <td><span class="tbl-glyph">&#9807;&#xFE0E;</span> Scorpio</td>
+            <td>Water</td><td>Fixed<span class="mode-gloss">sustains</span></td>
+            <td>Intense, perceptive, private, transformative, magnetic</td>
+          </tr>
+          <tr id="srow-sagittarius" data-sign="sagittarius" style="--sr:200;--sg:98;--sb:80">
+            <td><span class="tbl-glyph">&#9808;&#xFE0E;</span> Sagittarius</td>
+            <td>Fire</td><td>Mutable<span class="mode-gloss">adapts</span></td>
+            <td>Adventurous, philosophical, blunt, optimistic, freedom-loving</td>
+          </tr>
+          <tr id="srow-capricorn" data-sign="capricorn" style="--sr:134;--sg:160;--sb:114">
+            <td><span class="tbl-glyph">&#9809;&#xFE0E;</span> Capricorn</td>
+            <td>Earth</td><td>Cardinal<span class="mode-gloss">initiates</span></td>
+            <td>Disciplined, ambitious, patient, reserved, goal-oriented<span class="baby-note">&ldquo;You found Baby Nick&rsquo;s Sun sign!&rdquo;</span></td>
+          </tr>
+          <tr id="srow-aquarius" data-sign="aquarius" style="--sr:208;--sg:196;--sb:126">
+            <td><span class="tbl-glyph">&#9810;&#xFE0E;</span> Aquarius</td>
+            <td>Air</td><td>Fixed<span class="mode-gloss">sustains</span></td>
+            <td>Inventive, independent, detached, idealistic, humanitarian</td>
+          </tr>
+          <tr id="srow-pisces" data-sign="pisces" style="--sr:94;--sg:150;--sb:180">
+            <td><span class="tbl-glyph">&#9811;&#xFE0E;</span> Pisces</td>
+            <td>Water</td><td>Mutable<span class="mode-gloss">adapts</span></td>
+            <td>Compassionate, imaginative, sensitive, escapist, spiritual</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOUSES ========== -->
+<section id="houses">
+  <div class="inner">
+    <!-- Full-width heading -->
+    <div class="fi">
+      <div class="lbl">The Houses</div>
+      <h2 class="reveal-title">Twelve arenas of lived experience</h2>
+    </div>
+    <!-- Two-col: body text | house icon grid (vertically centered) -->
+    <div class="grid2" data-delay="1" style="margin-top:28px;align-items:stretch">
+      <div>
+        <div class="body-text" style="max-width:460px">
+          <p class="reveal-wipe lead">From the sign rising on your eastern horizon at birth, <span class="kw">the sky divides into twelve houses</span>.</p>
+          <p class="reveal-wipe">Each governs a domain of life &mdash; from <span class="kw2">self, resources, and communication, through home, creativity, partnership, and career</span>, to the unconscious interior.</p>
+          <p class="reveal-wipe">Think of the houses as a stage: <span class="kw">planets are the actors, signs describe how they move, and houses name the domain</span> where the scene unfolds.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="house-gridwrap">
+        <div class="house-grid">
+          <div class="h-card" data-house="1"><span class="h-num">I</span><span class="h-name">Self</span></div>
+          <div class="h-card" data-house="2"><span class="h-num">II</span><span class="h-name">Wealth</span></div>
+          <div class="h-card" data-house="3"><span class="h-num">III</span><span class="h-name">Mind</span></div>
+          <div class="h-card" data-house="4"><span class="h-num">IV</span><span class="h-name">Home</span></div>
+          <div class="h-card" data-house="5"><span class="h-num">V</span><span class="h-name">Pleasure</span></div>
+          <div class="h-card" data-house="6"><span class="h-num">VI</span><span class="h-name">Service</span></div>
+          <div class="h-card" data-house="7"><span class="h-num">VII</span><span class="h-name">Union</span></div>
+          <div class="h-card" data-house="8"><span class="h-num">VIII</span><span class="h-name">Rebirth</span></div>
+          <div class="h-card" data-house="9"><span class="h-num">IX</span><span class="h-name">Quest</span></div>
+          <div class="h-card" data-house="10"><span class="h-num">X</span><span class="h-name">Status</span></div>
+          <div class="h-card" data-house="11"><span class="h-num">XI</span><span class="h-name">Society</span></div>
+          <div class="h-card" data-house="12"><span class="h-num">XII</span><span class="h-name">Soul</span></div>
+        </div>
+        </div>
+        <div style="margin-top:auto;margin-bottom:14px;text-align:center;padding-top:20px">
+          <button class="house-cta" id="houseCta">Explore how a house comes alive <span class="cta-arr">&darr;</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA button + gated transit + table -->
+    <style>
+    .house-cta{opacity:0;font-family:'Spectral',serif;font-weight:400;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#c9b78f;background:none;border:none;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:rgba(217,199,143,.45);transition:opacity 1s ease,color .4s ease;animation:ctaGlow 4.6s ease-in-out infinite}.house-cta.cta-in{opacity:1}.house-cta .cta-arr{display:block;margin:5px auto 0;text-decoration:none;transition:transform .32s ease}.house-cta:hover .cta-arr{transform:translateY(4px)}
+    .house-cta:hover{color:#fff;animation:none;text-shadow:0 0 10px rgba(255,255,255,.28)}
+    .house-cta.gone{opacity:0;pointer-events:none;transition:opacity .5s ease;animation:none}
+    @keyframes ctaGlow{0%,100%{color:#948a6d;text-shadow:0 0 0 rgba(217,199,143,0)}50%{color:#e6d3a3;text-shadow:0 0 11px rgba(217,199,143,.5)}}
+    .tw-embed{margin:0;width:100%;max-width:none}
+    .tw-frame{width:100%;height:460px;border:0;display:block;background:#000;opacity:0;transition:height .4s ease,opacity .8s ease}
+    @media(max-width:700px){.tw-frame{height:640px}}
+    .house-gated{opacity:0;transition:opacity 1.5s ease}
+    .house-gated.in{opacity:1}
+    </style>
+    <!-- House meanings table -->
+    <div class="houses-table-wrap" id="houseTable">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>House</th>
+            <th>Domain</th>
+            <th>Themes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="hrow-1" data-house="1"><td>I</td><td>Self &amp; Identity</td><td>Appearance, first impressions, the body, personal beginnings</td></tr>
+          <tr id="hrow-2" data-house="2"><td>II</td><td>Resources</td><td>Money, possessions, self-worth, material values</td></tr>
+          <tr id="hrow-3" data-house="3"><td>III</td><td>Communication</td><td>Siblings, local travel, thinking, writing, early education</td></tr>
+          <tr id="hrow-4" data-house="4"><td>IV</td><td>Home &amp; Roots</td><td>Family, ancestry, emotional foundation, private life</td></tr>
+          <tr id="hrow-5" data-house="5"><td>V</td><td>Creativity &amp; Pleasure</td><td>Romance, children, artistic expression, play, risk-taking</td></tr>
+          <tr id="hrow-6" data-house="6"><td>VI</td><td>Health &amp; Service</td><td>Daily routines, work habits, health, acts of service</td></tr>
+          <tr id="hrow-7" data-house="7"><td>VII</td><td>Partnerships</td><td>Marriage, business contracts, known adversaries</td></tr>
+          <tr id="hrow-8" data-house="8"><td>VIII</td><td>Transformation</td><td>Shared finances, sexuality, death, rebirth, the occult</td></tr>
+          <tr id="hrow-9" data-house="9"><td>IX</td><td>Philosophy</td><td>Higher education, long-distance travel, beliefs, the law</td></tr>
+          <tr id="hrow-10" data-house="10"><td>X</td><td>Career &amp; Legacy</td><td>Public status, ambition, authority, professional reputation</td></tr>
+          <tr id="hrow-11" data-house="11"><td>XI</td><td>Community</td><td>Friends, social networks, aspirations, collective causes</td></tr>
+          <tr id="hrow-12" data-house="12"><td>XII</td><td>The Unconscious</td><td>Hidden fears, solitude, karma, self-undoing, spiritual retreat</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="house-gated" id="houseTransit" style="display:none;margin:26px 0 8px">
+      <div class="tw-embed" id="twEmbed"></div>
+    </div>
+    <script>
+    (function(){var box=document.getElementById("twEmbed"),made=false,frame=null,firstH=true;
+      window.addEventListener("message",function(e){if(e.data&&e.data.tw==="h"&&frame){var hh=Math.max(320,e.data.height);if(firstH){firstH=false;if(box)box.style.minHeight="";frame.style.transition="none";frame.style.height=hh+"px";void frame.offsetHeight;frame.style.transition="height .4s ease, opacity .8s ease";requestAnimationFrame(function(){frame.style.opacity="1";});}else{frame.style.height=hh+"px";}}});
+      function sendStart(){if(frame&&frame.contentWindow){try{frame.contentWindow.postMessage({tw:"start"},"*");}catch(e){}}}
+      function make(){if(made)return;made=true;var f=document.createElement("iframe");f.className="tw-frame";f.setAttribute("scrolling","no");f.setAttribute("title","House transit");f.src="house-transit.html";f.addEventListener("load",function(){setTimeout(sendStart,80);});frame=f;box.appendChild(f);}
+      window.__houseTransitReveal=function(){make();setTimeout(sendStart,1200);};
+    })();
+    </script>
+    <script>
+    (function(){var cta=document.getElementById("houseCta");if(!cta)return;function scrollToY(y,dur){var s=window.pageYOffset,d=y-s,t0=performance.now();var prev=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior="auto";var rv=false;function go(){if(rv)return;rv=true;if(window.__houseTransitReveal)window.__houseTransitReveal();}(function st(n){var p=Math.min(1,(n-t0)/dur);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;window.scrollTo(0,s+d*e);if(p>=0.6)go();if(p<1)requestAnimationFrame(st);else{document.documentElement.style.scrollBehavior=prev;go();}})(performance.now());}
+      cta.addEventListener("click",function(){
+        cta.classList.add("gone");
+        var wrap=cta.parentNode;if(wrap){wrap.style.height=wrap.offsetHeight+"px";wrap.style.overflow="hidden";void wrap.offsetHeight;wrap.style.transition="height .5s ease,padding .5s ease,margin .5s ease";wrap.style.height="0";wrap.style.paddingTop="0";wrap.style.paddingBottom="0";wrap.style.marginTop="0";wrap.style.marginBottom="0";}
+        var t=document.getElementById("houseTransit");
+        var emb=document.getElementById("twEmbed");if(emb){emb.style.minHeight=(window.innerWidth<=700?640:460)+"px";}
+        if(t){t.style.display="block";requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add("in");});});}
+        setTimeout(function(){if(!t)return;var r=t.getBoundingClientRect();var tgt=window.pageYOffset+r.top-30;scrollToY(Math.max(0,tgt),1500);},520);
+      });
+    })();
+    </script>
+
+  </div>
+</section>
+
+<div class="jumpnav" id="jumpNav">
+  <div class="jump-menu" id="jumpMenu">
+    <button class="jump-item top" data-target="top">I. Back to Top</button>
+    <button class="jump-item" data-target="tradition">II. Origins</button>
+    <button class="jump-item" data-target="chart">III. Birth Chart</button>
+    <button class="jump-item" data-target="planets">IV. Planets</button>
+    <button class="jump-item" data-target="signs">V. Signs</button>
+    <button class="jump-item" data-target="houses">VI. Houses</button>
+  </div>
+  <button class="jump-btn" id="jumpBtn">Jump to Section</button>
+</div>
+
+<!-- FOOTNOTE -->
+<div class="footnote-band">
+  <p>Positions are calculated from precise astronomical data.<br>Western astrology&rsquo;s tropical zodiac is anchored to the spring equinox, and its interpretations to four thousand years of continuous symbolic tradition.</p>
+</div>
+
+<script>
+/* HOUSES — body blocks wipe in; house cards + table rows reveal in sync; symbols link to their row */
+(function(){
+  var scope=document.getElementById('houses'); if(!scope) return;
+
+  // A) body: each paragraph wipes in left-to-right, then its underline draws
+  var paras=[].slice.call(scope.querySelectorAll('.reveal-wipe'));
+  var kwEls=[].slice.call(scope.querySelectorAll('.reveal-wipe .kw'));
+  if(paras.length){
+    var doneB=false;
+    var ioB=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting && !doneB){ doneB=true;
+        paras.forEach(function(p,i){ setTimeout(function(){ p.classList.add('on'); }, 300 + i*780); });
+        kwEls.forEach(function(kw){
+          var pi=paras.indexOf(kw.closest('.reveal-wipe')); if(pi<0) return;
+          setTimeout(function(){ kw.classList.add('drawn'); }, 300 + pi*780 + 1650);
+        });
+        setTimeout(function(){ var cta=document.getElementById('houseCta'); if(cta) cta.classList.add('cta-in'); }, 300 + (paras.length-1)*780 + 1500);
+        ioB.disconnect();
+      }});
+    },{threshold:0.3});
+    ioB.observe(paras[0]);
+  }
+
+  // B) house cards + their table rows reveal together, in order
+  var cards=[].slice.call(scope.querySelectorAll('.house-grid .h-card'));
+  var grid=scope.querySelector('.house-grid');
+  if(cards.length && grid){
+    var doneC=false;
+    var ioC=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting && !doneC){ doneC=true;
+        var thead=scope.querySelector('.data-table thead tr');
+        if(thead) setTimeout(function(){ thead.classList.add('show'); }, 200);
+        cards.forEach(function(c,k){
+          var t=300 + k*190;
+          setTimeout(function(){ c.classList.add('show'); }, t);
+          var key=c.getAttribute('data-house');
+          var row=key && document.getElementById('hrow-'+key);
+          if(row) setTimeout(function(){ row.classList.add('show'); }, t);
+        });
+        ioC.disconnect();
+      }});
+    },{threshold:0.25});
+    ioC.observe(grid);
+  }
+
+  // C) hover highlights the card; click scrolls to its row + flash + lock
+  function setHL(key,on){ scope.querySelectorAll('.h-card[data-house="'+key+'"]').forEach(function(el){ el.classList.toggle('hl',on); }); }
+  var locked=null;
+  function flashRow(row){ row.classList.remove('rowflash'); void row.offsetWidth; row.classList.add('rowflash'); setTimeout(function(){ row.classList.remove('rowflash'); }, 3600); }
+  function lockRow(row){ if(locked && locked!==row) locked.classList.remove('locked'); row.classList.add('locked'); locked=row; }
+  cards.forEach(function(el){
+    var key=el.getAttribute('data-house');
+    el.addEventListener('mouseenter',function(){ setHL(key,true); });
+    el.addEventListener('mouseleave',function(){ setHL(key,false); });
+    var row=document.getElementById('hrow-'+key);
+    if(row){ el.addEventListener('click',function(){ row.scrollIntoView({behavior:'smooth',block:'center'}); flashRow(row); lockRow(row); }); }
+  });
+})();
+</script>
+
+<script>
+/* Starfield */
+(function(){
+  const c=document.getElementById('star-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,stars=[];
+  function resize(){
+    W=c.width=window.innerWidth;H=c.height=window.innerHeight;
+    stars=Array.from({length:220},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+0.1,a:Math.random()*.6+.05,spd:Math.random()*1.8+.4,ph:Math.random()*Math.PI*2}));
+  }
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);t+=.011;
+    stars.forEach(s=>{const al=s.a*(.45+.55*Math.sin(t*s.spd+s.ph));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${al.toFixed(3)})`;ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  resize();draw();window.addEventListener('resize',resize);
+})();
+/* Progress */
+window.addEventListener('scroll',()=>{const mx=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('prog').style.width=(window.scrollY/mx*100).toFixed(1)+'%';},{passive:true});
+/* Fade in */
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.08});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+/* Active nav */
+const secs=document.querySelectorAll('section[id]');
+const lks=document.querySelectorAll('.nav-list a');
+window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)c=s.id;});lks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));},{passive:true});
+</script>
+
+
+<script>
+(function(){
+  var FIG=[
+  {s:"images/ptolemy.jpg",n:"Ptolemy",y:"c. 100 – c. 170",c:"His Tetrabiblos became the foundational textbook of Western astrology.",w:"https://en.wikipedia.org/wiki/Ptolemy"},
+  {s:"images/hypatia.jpg",n:"Hypatia",y:"c. 360 – 415",c:"Alexandrian scholar of astronomy and the astrolabe, the astrologer's essential instrument.",w:"https://en.wikipedia.org/wiki/Hypatia"},
+  {s:"images/copernicus.jpg",n:"Nicolaus Copernicus",y:"1473 – 1543",c:"His heliocentric model reordered the very cosmos astrology reads.",w:"https://en.wikipedia.org/wiki/Nicolaus_Copernicus"},
+  {s:"images/galileo.jpg",n:"Galileo Galilei",y:"1564 – 1642",c:"Cast horoscopes at court while turning the first telescope on the planets.",w:"https://en.wikipedia.org/wiki/Galileo_Galilei"},
+  {s:"images/tycho.jpg",n:"Tycho Brahe",y:"1546 – 1601",c:"Imperial astrologer whose unmatched observations mapped the moving heavens.",w:"https://en.wikipedia.org/wiki/Tycho_Brahe"},
+  {s:"images/newton.jpg",n:"Isaac Newton",y:"1643 – 1727",c:"Studied astrology in his youth; his laws explained the planetary motions charts record.",w:"https://en.wikipedia.org/wiki/Isaac_Newton"},
+  {s:"images/nostradamus.jpg",n:"Nostradamus",y:"1503 – 1566",c:"Physician-astrologer whose star-based prophecies made him a legend.",w:"https://en.wikipedia.org/wiki/Nostradamus"},
+  {s:"images/lilly.jpg",n:"William Lilly",y:"1602 – 1681",c:"England's foremost astrologer; his Christian Astrology codified the craft.",w:"https://en.wikipedia.org/wiki/William_Lilly"},
+  {s:"images/cassini.jpg",n:"Giovanni Cassini",y:"1625 – 1712",c:"Began as an astrologer before charting the planets he once read for omens.",w:"https://en.wikipedia.org/wiki/Giovanni_Domenico_Cassini"},
+  {s:"images/halley.jpg",n:"Edmond Halley",y:"1656 – 1742",c:"Traced the comets that sky-watchers had long read as signs.",w:"https://en.wikipedia.org/wiki/Edmond_Halley"},
+  {s:"images/huygens.jpg",n:"Christiaan Huygens",y:"1629 – 1695",c:"Advanced the study of planetary motion that underlies every chart.",w:"https://en.wikipedia.org/wiki/Christiaan_Huygens"},
+  {s:"images/hevelius.jpg",n:"Johannes Hevelius",y:"1611 – 1687",c:"Mapped the constellations that give the zodiac its shape.",w:"https://en.wikipedia.org/wiki/Johannes_Hevelius"},
+  {s:"images/mercator.jpg",n:"Gerardus Mercator",y:"1512 – 1594",c:"Charted both the earth and the celestial sphere astrologers work within.",w:"https://en.wikipedia.org/wiki/Gerardus_Mercator"},
+  {s:"images/cardano.jpg",n:"Girolamo Cardano",y:"1501 – 1576",c:"Physician-astrologer famed for the horoscopes and techniques he published.",w:"https://en.wikipedia.org/wiki/Gerolamo_Cardano"},
+  {s:"images/dee.jpg",n:"John Dee",y:"1527 – 1609",c:"Astrologer to Elizabeth I; he chose her coronation day by the stars.",w:"https://en.wikipedia.org/wiki/John_Dee"},
+  {s:"images/kircher.jpg",n:"Athanasius Kircher",y:"1602 – 1680",c:"Polymath who wrote on the zodiac and the cosmos's hidden correspondences.",w:"https://en.wikipedia.org/wiki/Athanasius_Kircher"}
+];
+  var stage=document.getElementById('astroStage'); if(!stage) return;
+  window.addEventListener('load',function(){
+    var gallery=document.getElementById('gallery'),galGrid=document.getElementById('galGrid'),galClose=document.getElementById('galClose');
+    if(!gallery||!galGrid) return; var built=false;
+    function build(){ if(built) return; FIG.forEach(function(f){ var card=document.createElement('div'); card.className='gal-card'; card.innerHTML='<div class="gal-img"><img loading="lazy" src="'+f.s+'" alt="'+f.n+'"></div><div class="gal-name">'+f.n+'</div><div class="gal-years">'+(f.y||'')+'</div><div class="gal-desc">'+(f.c||'')+'</div>'; if(f.w){card.addEventListener('click',function(ev){ev.stopPropagation();window.open(f.w,'_blank','noopener');});} galGrid.appendChild(card); }); built=true; }
+    function open(){ build(); gallery.classList.add('open'); if(galClose)galClose.classList.add('show'); gallery.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; var cards=galGrid.querySelectorAll('.gal-card'); cards.forEach(function(c){c.classList.remove('in');}); requestAnimationFrame(function(){ cards.forEach(function(c,i){ setTimeout(function(){c.classList.add('in');},450+i*400); }); }); }
+    function close(){ gallery.classList.remove('open'); if(galClose)galClose.classList.remove('show'); gallery.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    stage.addEventListener('click',open); var vab=document.getElementById('viewAllBtn'); if(vab) vab.addEventListener('click',function(e){e.stopPropagation();open();});
+    if(galClose) galClose.addEventListener('click',function(e){e.stopPropagation();close();});
+    gallery.addEventListener('click',function(e){ if(!e.target.closest('.gal-card')) close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&gallery.classList.contains('open')) close(); });
+  });
+  var HALF=(window.innerWidth<=760?70:100),ENTER=3600,CYCLE=2200,EXIT=8000,ready=0,bank=[];
+  FIG.forEach(function(f,i){var im=new Image();im.onload=function(){bank[i]=f;if(++ready===FIG.length)start();};im.onerror=function(){if(++ready===FIG.length)start();};im.src=f.s;});
+  setTimeout(function(){if(!started)start();},4000);
+  var started=false,pending=false,canStart=false;
+  function start(){
+    if(started||!canStart)return;
+    if(stage.clientWidth<120||stage.clientHeight<120){ if(!pending){pending=true;requestAnimationFrame(function(){pending=false;start();});} return; }
+    started=true;spawn(true);setTimeout(loop,ENTER+CYCLE);
+  }
+  // 与第一部分正文同步：进入视口(正文开始展示)时才启动轮播
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){canStart=true;vio.disconnect();start();}});},{threshold:0.2});
+  vio.observe(stage);
+  var onScreen={};
+  function nextFig(){var pool=bank.filter(Boolean);if(!pool.length)pool=FIG;var a=pool.filter(function(f){return !onScreen[f.s];});if(!a.length)a=pool.slice();var f=a[Math.floor(Math.random()*a.length)];onScreen[f.s]=1;return f;}
+  function geom(c){var W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H/2;var kx=c>=4?0.20:(c===3?0.16:0.18),ky=c>=4?0.26:(c===3?0.21:0.23);if(W<600){kx*=1.02;}var rx=Math.min(W*kx,c>=4?360:300),ry=Math.min(H*ky,c>=4?250:210);return{cx:cx,cy:cy,rx:rx,ry:ry};}
+  function spawn(first){var c=first?4:(3+Math.floor(Math.random()*3));var g=geom(c);
+  // 固定象限锚位（左上/右上/右下/左下），保证均匀铺开、不聚集
+  var ANCH=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  var order=ANCH.slice();
+  // 3张：去掉一个角，取三角；5张：四角+中心
+  var slots;
+  if(c>=5){slots=ANCH.concat([[0,0]]);}
+  else if(c===4){slots=ANCH.slice();}
+  else{ // 3张：随机去掉一个角，剩三角分布
+    var drop=Math.floor(Math.random()*4); slots=ANCH.filter(function(_,k){return k!==drop;});
+  }
+  // 轻打乱，让每批人物落位不同，但仍是这些稳定锚位
+  slots=slots.sort(function(){return Math.random()-0.5;});var _cc=[],_oo=[];for(var _k=0;_k<slots.length;_k++){(slots[_k][0]===0&&slots[_k][1]===0?_cc:_oo).push(slots[_k]);}slots=_oo.concat(_cc);
+  var spread=1.0;var _batch=[];
+  for(var i=0;i<c;i++){
+    var a=slots[i%slots.length];var isCtr=(a[0]===0&&a[1]===0);
+    var jx=(Math.random()-0.5)*0.28, jy=(Math.random()-0.5)*0.28;   // 锚位内小抖动
+    var ux=a[0]*(0.9+Math.abs(jx))+jx, uy=(a[1]*(0.9+Math.abs(jy))+jy)*0.9;
+    var px=g.cx+ux*g.rx-HALF, py=g.cy+uy*g.ry-HALF;
+    var ex=g.cx+ux*g.rx*2.4-HALF, ey=g.cy+uy*g.ry*2.4-HALF;
+    var sx=g.cx+ux*g.rx*0.45+(Math.random()-0.5)*24-HALF, sy=g.cy+uy*g.ry*0.45+(Math.random()-0.5)*24-HALF;
+    var mx=px+(ex-px)*0.35, my=py+(ey-py)*0.35;
+    var f=nextFig();var el=document.createElement("div");el.className="astro-fig";el._s=f.s;el._acx=px+HALF;el._acy=py+HALF;el._hs=(isCtr?HALF*0.76:HALF);el.style.setProperty("--enter",ENTER+"ms");el.style.setProperty("--exit",EXIT+"ms");el.style.setProperty("--exitDelay",(ENTER+CYCLE)+"ms");el.style.setProperty("--sx",sx+"px");el.style.setProperty("--sy",sy+"px");el.style.setProperty("--px",px+"px");el.style.setProperty("--py",py+"px");el.style.setProperty("--mx",mx+"px");el.style.setProperty("--my",my+"px");el.style.setProperty("--ex",ex+"px");el.style.setProperty("--ey",ey+"px");var img=document.createElement("img");img.src=f.s;img.alt=f.n;var fr=document.createElement("div");fr.className="fr";if(isCtr){fr.style.transform="scale(0.76)";}fr.appendChild(img);el.appendChild(fr);stage.appendChild(el);_batch.push(el);(function(el){setTimeout(function(){delete onScreen[el._s];el.remove();},ENTER+CYCLE+EXIT+100);})(el);
+  }
+  (function(){function _ov(ax0,ay0,ax1,ay1,bx0,by0,bx1,by1){var w=Math.min(ax1,bx1)-Math.max(ax0,bx0),h=Math.min(ay1,by1)-Math.max(ay0,by0);return (w>0&&h>0)?w*h:0;}for(var i=0;i<_batch.length;i++){var it=_batch[i];it._cover=0;it._cd=0;var hs=it._hs,bx0=it._acx-hs,by0=it._acy-hs,bx1=it._acx+hs,by1=it._acy+hs,f=hs*0.5,fx0=it._acx-f,fy0=it._acy-f,fx1=it._acx+f,fy1=it._acy+f;for(var j=0;j<_batch.length;j++){if(j===i)continue;var jt=_batch[j],jh=jt._hs,jf=jh*0.5,jfx0=jt._acx-jf,jfy0=jt._acy-jf,jfx1=jt._acx+jf,jfy1=jt._acy+jf;it._cover+=_ov(bx0,by0,bx1,by1,jfx0,jfy0,jfx1,jfy1);var kx0=jt._acx-jh,ky0=jt._acy-jh,kx1=jt._acx+jh,ky1=jt._acy+jh;it._cd+=_ov(kx0,ky0,kx1,ky1,fx0,fy0,fx1,fy1);}it._score=it._cd-it._cover;}_batch.sort(function(A,B){return A._score-B._score;}).forEach(function(el){stage.appendChild(el);});})();
+}
+  function loop(){spawn(false);setTimeout(loop,ENTER+CYCLE);}
+})();
+</script>
+
+<script>
+(function(){
+  var STAGGER=15; // 每字延时(ms)，越大越慢
+  function walk(node,counter){
+    var kids=Array.prototype.slice.call(node.childNodes);
+    kids.forEach(function(ch){
+      if(ch.nodeType===3){
+        var frag=document.createDocumentFragment();
+        ch.nodeValue.split('').forEach(function(c){
+          var s=document.createElement('span'); s.className='rc'; s.textContent=c;
+          s.style.transitionDelay=(counter.i*STAGGER)+'ms'; counter.i++;
+          frag.appendChild(s);
+        });
+        node.replaceChild(frag,ch);
+      } else if(ch.nodeType===1){
+        walk(ch,counter);
+        if(ch.classList && ch.classList.contains('kw')){
+          ch.style.setProperty('--udelay',(counter.i*STAGGER+140)+'ms'); // 该句显完后再画线
+        }
+      }
+    });
+  }
+  var counter={i:0};
+  document.querySelectorAll('.reveal-chars').forEach(function(el){ walk(el,counter); });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  },{threshold:0.18});
+  document.querySelectorAll('.reveal-title,.reveal-chars,.reveal-block,.chart-reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+/* PLANETS — rise-up line reveal (scoped to #planets only) */
+(function(){
+  var scope=document.getElementById('planets'); if(!scope) return;
+  var paras=[].slice.call(scope.querySelectorAll('.reveal-lines')); if(!paras.length) return;
+  var kwEls=[].slice.call(scope.querySelectorAll('.kw'));
+  var PERLINE=780;     // ms between lines — slower than normal reading
+  var BODY_START=430;   // ms after the block enters view before first line rises
+  var sprites=[].slice.call(scope.querySelectorAll('.pl'));
+  var cards=[].slice.call(scope.querySelectorAll('.planet-row .p-card'));
+
+  function wrapWords(root){
+    (function rec(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(ch){
+        if(ch.nodeType===3){
+          var parts=ch.nodeValue.split(/(\s+)/), frag=document.createDocumentFragment();
+          parts.forEach(function(p){
+            if(p==='') return;
+            if(/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(p)); }
+            else { var s=document.createElement('span'); s.className='w'; s.textContent=p; frag.appendChild(s); }
+          });
+          node.replaceChild(frag,ch);
+        } else if(ch.nodeType===1){ rec(ch); }
+      });
+    })(root);
+  }
+  paras.forEach(wrapWords);
+
+  function buildLines(){
+    var flat=[];
+    paras.forEach(function(p){
+      var ws=[].slice.call(p.querySelectorAll('.w')), cur=[], top=null;
+      ws.forEach(function(w){
+        var t=Math.round(w.offsetTop);
+        if(top===null||Math.abs(t-top)>4){ if(cur.length)flat.push(cur); cur=[]; top=t; }
+        cur.push(w);
+      });
+      if(cur.length)flat.push(cur);
+    });
+    return flat;
+  }
+
+  var done=false;
+  function reveal(){
+    if(done) return; done=true;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var lines=buildLines();
+      var kwLast=kwEls.map(function(kw){
+        var last=-1; lines.forEach(function(ln,i){ if(ln.some(function(w){return kw.contains(w);})) last=i; });
+        return {kw:kw,line:last};
+      });
+      lines.forEach(function(ln,i){
+        setTimeout(function(){ ln.forEach(function(w){ w.classList.add('vis'); }); }, BODY_START + i*PERLINE);
+      });
+      kwLast.forEach(function(o){
+        if(o.line<0) return;
+        setTimeout(function(){ o.kw.classList.add('drawn'); }, BODY_START + o.line*PERLINE + 820);
+      });
+      // planets span exactly the same time window as the body
+      var WORD_FADE=1000, PL_FADE=2100;
+      var bodyEnd=BODY_START+(lines.length-1)*PERLINE+WORD_FADE;
+      var P=sprites.length;
+      var pstep=P>1?Math.max(0,(bodyEnd-BODY_START-PL_FADE)/(P-1)):0;
+      sprites.forEach(function(s,k){
+        setTimeout(function(){ s.classList.add('show'); }, BODY_START + k*pstep);
+      });
+      // glyph row reveals over the very same window (same start, duration and end)
+      var CARD_FADE=950, Nc=cards.length;
+      var cstep=Nc>1?Math.max(0,(bodyEnd-BODY_START-CARD_FADE)/(Nc-1)):0;
+      var thead=document.querySelector('#planets .data-table thead tr');
+      if(thead) setTimeout(function(){ thead.classList.add('show'); }, BODY_START);
+      cards.forEach(function(c,k){
+        var t=BODY_START + k*cstep;
+        setTimeout(function(){ c.classList.add('show'); }, t);
+        // the matching table row fades in at the very same instant as its glyph
+        var key=c.getAttribute('data-planet');
+        var row=key && document.getElementById('row-'+key);
+        if(row) setTimeout(function(){ row.classList.add('show'); }, t);
+      });
+    });});
+  }
+
+  var lio=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ reveal(); lio.disconnect(); } });
+  },{threshold:0.2});
+  lio.observe(paras[0]);
+})();
+</script>
+
+<script>
+/* PLANETS linkage — hover cross-highlights glyph <-> lineup; click scrolls to the table row */
+(function(){
+  var scope=document.getElementById('planets'); if(!scope) return;
+  var PARTNER={earth:'moon', moon:'earth'};   // image has Earth (no glyph); glyph has Moon (no image)
+  function keysFor(key){ var a=[key]; if(PARTNER[key]) a.push(PARTNER[key]); return a; }
+  function setHL(key,on){
+    keysFor(key).forEach(function(kk){
+      scope.querySelectorAll('.pl[data-planet="'+kk+'"], .p-card[data-planet="'+kk+'"]')
+        .forEach(function(el){ el.classList.toggle('hl',on); });
+    });
+  }
+  function flashRow(row){
+    row.classList.remove('rowflash'); void row.offsetWidth; row.classList.add('rowflash');
+    setTimeout(function(){ row.classList.remove('rowflash'); }, 3600);
+  }
+  var locked=null;
+  function lockRow(row){
+    if(locked && locked!==row) locked.classList.remove('locked');  // previous fades out
+    row.classList.add('locked');
+    locked=row;
+  }
+  var items=[].slice.call(scope.querySelectorAll('.pl-hit[data-planet], .planet-row .p-card[data-planet]'));
+  items.forEach(function(el){
+    var key=el.getAttribute('data-planet'); if(!key) return;
+    el.addEventListener('mouseenter',function(){ setHL(key,true); });
+    el.addEventListener('mouseleave',function(){ setHL(key,false); });
+    var rowKey=(key==='earth')?'moon':key;             // Earth's content lives in the Moon row
+    var row=document.getElementById('row-'+rowKey);
+    if(row){
+      el.addEventListener('click',function(){
+        row.scrollIntoView({behavior:'smooth',block:'center'});
+        flashRow(row); lockRow(row);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+/* SIGNS — guess prompt reveals char by char, breathes faintly; on finding Capricorn it fades out (char by char) and "Bingo!" plays  (desktop only) */
+(function(){
+  var guess=document.getElementById('signGuess'); if(!guess) return;
+  var grid=document.querySelector('#signs .sign-grid'); if(!grid) return;
+  if(window.innerWidth<=700) return;
+  var STAG=52, CHARFADE=560;
+  function setChars(el, text){
+    el.textContent='';
+    var spans=[];
+    for(var i=0;i<text.length;i++){
+      var s=document.createElement('span'); s.className='gc';
+      s.textContent = text.charAt(i)===' ' ? '\u00a0' : text.charAt(i);
+      el.appendChild(s); spans.push(s);
+    }
+    return spans;
+  }
+  function reveal(spans, cb){
+    spans.forEach(function(s,k){ setTimeout(function(){ s.classList.add('vis'); }, k*STAG); });
+    if(cb) setTimeout(cb, (spans.length-1)*STAG + CHARFADE);
+  }
+  function hide(spans, cb){
+    spans.forEach(function(s,k){ setTimeout(function(){ s.classList.remove('vis'); }, k*STAG); });
+    if(cb) setTimeout(cb, (spans.length-1)*STAG + CHARFADE);
+  }
+  var guessText=guess.textContent;
+  var gSpans=setChars(guess, guessText);
+  var shown=false;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting && !shown){
+        shown=true;
+        setTimeout(function(){ reveal(gSpans, function(){ guess.classList.add('glow'); }); }, 1500);
+        io.disconnect();
+      }
+    });
+  },{threshold:0.35});
+  io.observe(grid);
+  var done=false;
+  var capCard=document.querySelector('#signs .s-card[data-sign="capricorn"]');
+  if(capCard){
+    var onFind=function(){
+      if(done) return; done=true;
+      guess.classList.remove('glow');
+      hide(gSpans, function(){
+        var bSpans=setChars(guess, '\u201cBingo!\u201d');
+        reveal(bSpans, function(){
+          setTimeout(function(){ hide(bSpans); }, 1000);
+        });
+      });
+    };
+    capCard.addEventListener('mouseenter', onFind);
+    capCard.addEventListener('click', onFind);
+  }
+})();
+</script>
+
+<script>
+/* SIGNS linkage — zodiac symbols <-> table row (same hover breathe + click scroll/flash/lock) */
+(function(){
+  var scope=document.getElementById('signs'); if(!scope) return;
+  function setHL(key,on){
+    scope.querySelectorAll('.s-card[data-sign="'+key+'"]').forEach(function(el){ el.classList.toggle('hl',on); });
+  }
+  var locked=null;
+  function flashRow(row){
+    row.classList.remove('rowflash'); void row.offsetWidth; row.classList.add('rowflash');
+    setTimeout(function(){ row.classList.remove('rowflash'); }, 3600);
+  }
+  function lockRow(row){
+    if(locked && locked!==row) locked.classList.remove('locked');
+    row.classList.add('locked'); locked=row;
+  }
+  [].slice.call(scope.querySelectorAll('.s-card[data-sign]')).forEach(function(el){
+    var key=el.getAttribute('data-sign');
+    el.addEventListener('mouseenter',function(){ setHL(key,true); });
+    el.addEventListener('mouseleave',function(){ setHL(key,false); });
+    var row=document.getElementById('srow-'+key);
+    if(row){
+      el.addEventListener('click',function(){
+        row.scrollIntoView({behavior:'smooth',block:'center'});
+        flashRow(row); lockRow(row);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+/* SIGNS body — reveal line by line, each line sliding in from an alternating side */
+(function(){
+  var scope=document.getElementById('signs'); if(!scope) return;
+  var paras=[].slice.call(scope.querySelectorAll('.reveal-slide')); if(!paras.length) return;
+  var kwEls=[].slice.call(scope.querySelectorAll('.reveal-slide .kw'));
+  var PERLINE=550, BODY_START=250, SLIDE=16;
+  function wrapWords(root){
+    (function rec(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(ch){
+        if(ch.nodeType===3){
+          var parts=ch.nodeValue.split(/(\s+)/), frag=document.createDocumentFragment();
+          parts.forEach(function(p){
+            if(p==='') return;
+            if(/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(p)); }
+            else { var s=document.createElement('span'); s.className='w'; s.textContent=p; frag.appendChild(s); }
+          });
+          node.replaceChild(frag,ch);
+        } else if(ch.nodeType===1){ rec(ch); }
+      });
+    })(root);
+  }
+  paras.forEach(wrapWords);
+  function buildLines(){
+    var flat=[];
+    paras.forEach(function(p){
+      var ws=[].slice.call(p.querySelectorAll('.w')), cur=[], top=null;
+      ws.forEach(function(w){
+        var t=Math.round(w.offsetTop);
+        if(top===null||Math.abs(t-top)>4){ if(cur.length)flat.push(cur); cur=[]; top=t; }
+        cur.push(w);
+      });
+      if(cur.length)flat.push(cur);
+    });
+    return flat;
+  }
+  var done=false;
+  function reveal(){
+    if(done) return; done=true;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var lines=buildLines();
+      // set the alternating start offset instantly (no transition), then let the reveal slide it home
+      lines.forEach(function(ln,i){
+        var dx=(i%2===0? -SLIDE : SLIDE)+'px';
+        ln.forEach(function(w){ w.style.transition='none'; w.style.setProperty('--dx',dx); });
+      });
+      void scope.offsetWidth;
+      lines.forEach(function(ln){ ln.forEach(function(w){ w.style.transition=''; }); });
+      var kwLast=kwEls.map(function(kw){ var last=-1; lines.forEach(function(ln,i){ if(ln.some(function(w){return kw.contains(w);})) last=i; }); return {kw:kw,line:last}; });
+      lines.forEach(function(ln,i){
+        setTimeout(function(){ ln.forEach(function(w){ w.classList.add('vis'); }); }, BODY_START + i*PERLINE);
+      });
+      kwLast.forEach(function(o){
+        if(o.line<0) return;
+        setTimeout(function(){ o.kw.classList.add('drawn'); }, BODY_START + o.line*PERLINE + 820);
+      });
+      var doneAt = BODY_START + (lines.length-1)*PERLINE + 700;
+      setTimeout(function(){ try{ window.dispatchEvent(new Event('signsBodyDone')); }catch(e){} }, doneAt);
+    });});
+  }
+  var lio=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ reveal(); lio.disconnect(); } });
+  },{threshold:0.25});
+  lio.observe(paras[0]);
+})();
+</script>
+
+
+
+<script>
+(function(){
+  var scene=document.getElementById('chartScene'); if(!scene) return;
+  var lead=document.getElementById('csLead'),photo=document.getElementById('csPhoto'),
+      info=document.getElementById('csInfo'),tw=document.getElementById('csTable'),
+      btn=document.getElementById('csBtn'),
+      table=document.querySelector('.cs-datatable');
+  var pairs=[['cs-name','tg-name'],['cs-person','tg-person']];
+
+  var LEAD_STAGGER=16;
+  (function splitLead(){
+    var counter={i:0};
+    lead.querySelectorAll('.cs-line').forEach(function(line){
+      var text=line.textContent; line.textContent='';
+      text.split('').forEach(function(c){
+        var s=document.createElement('span'); s.className='rc'; s.textContent=c;
+        s.style.transitionDelay=(counter.i*LEAD_STAGGER)+'ms'; counter.i++;
+        line.appendChild(s);
+      });
+    });
+    lead._chars=counter.i;
+  })();
+  (function(){ var _t=btn&&btn.querySelector('.cs-btn-txt'); if(_t&&!_t._split){ var _s=_t.textContent; _t.textContent=''; _s.split('').forEach(function(c){var sp=document.createElement('span');sp.className='cbc';sp.textContent=(c===' '?'\u00A0':c);_t.appendChild(sp);}); _t._split=true; } })();
+
+  var PERLINE=600, WORDFADE=700;
+  var _blocks=document.querySelectorAll('#chart .reveal-block');
+  // 拆词（结构）
+  _blocks.forEach(function(block){
+    (function wrap(node){
+      var kids=[].slice.call(node.childNodes);
+      kids.forEach(function(ch){
+        if(ch.nodeType===3){
+          var parts=ch.nodeValue.split(/(\s+)/), frag=document.createDocumentFragment();
+          parts.forEach(function(t){
+            if(!t) return;
+            if(/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+            else { var w=document.createElement('span'); w.className='w'; w.textContent=t; frag.appendChild(w); }
+          });
+          node.replaceChild(frag,ch);
+        } else if(ch.nodeType===1){ wrap(ch); }
+      });
+    })(block);
+    block.classList.add('split');
+  });
+  // 测量：把词按真实视觉行分组（每段强制另起新行）
+  var LINES=[];
+  function measureLines(){
+    LINES=[];
+    _blocks.forEach(function(block){
+      var words=[].slice.call(block.querySelectorAll('.w'));
+      var lastTop=null, cur=null;
+      words.forEach(function(w){
+        var top=Math.round(w.offsetTop);
+        if(lastTop===null || top>lastTop+6){ cur=[]; LINES.push(cur); lastTop=top; }
+        cur.push(w);
+      });
+    });
+  }
+  // 逐行显示（单一控制器驱动，时机精确、两段连续）
+  var revealed=false, bodyShown=false;
+  function revealLines(){
+    if(revealed) return; revealed=true; if(window.innerWidth>760){setTimeout(function(){ bodyShown=true; }, 900);}
+    measureLines();
+    // 每个 kw 短语的最后一行索引
+    var kwLast=[];
+    LINES.forEach(function(line,i){
+      line.forEach(function(w){
+        var kw=w.closest?w.closest('.kw'):null;
+        if(kw){ var f=kwLast.filter(function(x){return x.kw===kw;})[0];
+          if(f){ f.i=i; } else { kwLast.push({kw:kw,i:i}); } }
+      });
+    });
+    var N=LINES.length;
+    _blocks.forEach(function(b){ b.classList.add('split'); });
+    if(N===0){
+      _blocks.forEach(function(b){ [].slice.call(b.querySelectorAll('.w')).forEach(function(w){ w.classList.add('vis'); }); });
+    } else {
+      setTimeout(function(){ _blocks.forEach(function(b){ [].slice.call(b.querySelectorAll('.w')).forEach(function(w){ w.classList.add('vis'); }); }); }, N*PERLINE + 1600);
+      LINES.forEach(function(line,i){
+        setTimeout(function(){ line.forEach(function(w){ w.classList.add('vis'); }); }, i*PERLINE);
+      });
+      if(window.innerWidth<=760){ setTimeout(function(){ bodyShown=true; }, LINES.length*PERLINE + WORDFADE + 200); }
+      kwLast.forEach(function(o){
+        setTimeout(function(){ o.kw.classList.add('drawn'); }, o.i*PERLINE + 900);
+      });
+    }
+  }
+  var lio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ setTimeout(revealLines,150); lio.disconnect(); }});},{threshold:0, rootMargin:'0px 0px -22% 0px'});
+  lio.observe(document.querySelector('#chart .body-text'));
+  // 左手/右手/按钮文字:随滚动位置依次出现(requestAnimationFrame 逐帧读取按钮位置,最稳)
+  (function(){
+    var handL=btn.querySelector('.cs-hand-l'), handR=btn.querySelector('.cs-hand-r'), cbcs=[].slice.call(btn.querySelectorAll('.cbc'));
+    var dL=false,dR=false,dT=false;var _m=window.innerWidth<=760;
+    function tick(){
+      var r=btn.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight, y=r.top;
+      if(bodyShown){
+        if(!dL && y < vh*(_m?0.96:0.64)){ dL=true; if(handL) handL.classList.add('in'); }
+        if(!dR && y < vh*(_m?0.92:0.52)){ dR=true; if(handR) handR.classList.add('in'); }
+        if(!dT && y < vh*(_m?0.86:0.44)){ dT=true; cbcs.forEach(function(c,i){ setTimeout(function(){ c.classList.add('on'); }, i*55); }); setTimeout(function(){ if(btn) btn.classList.add('avail'); }, cbcs.length*55+400); }
+      }
+      if(!(dL&&dR&&dT)) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  btn.addEventListener('click', function(){
+    if(btn.classList.contains('gone')) return;
+    if(!btn.classList.contains('avail')) return;
+    btn.classList.add('gone');var _mob=window.innerWidth<=760;var gIn=_mob?800:300;var tOff=_mob?3500:0;if(_mob){setTimeout(function(){btn.style.display='none';},650);}
+    var leadDur = lead._chars*LEAD_STAGGER + 700;
+    setTimeout(function(){ if(_mob){lead.style.display='flex';void lead.offsetHeight;} lead.classList.add('on'); lead.classList.add('go'); },gIn);
+    setTimeout(function(){ lead.classList.remove('go'); lead.classList.add('hide'); }, gIn+leadDur+1000);
+    if(_mob){setTimeout(function(){ lead.style.display='none'; }, gIn+leadDur+1000+1450);}
+    var t0 = gIn+leadDur+1000+(_mob?1600:1300);
+    setTimeout(function(){ photo.style.display='block'; void photo.offsetHeight; photo.classList.add('show'); if(_mob){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ var r=photo.getBoundingClientRect(); var tgt=Math.max(0, window.pageYOffset+r.top-64); var s0=window.pageYOffset, d0=tgt-s0, st0=performance.now(), pv0=document.documentElement.style.scrollBehavior; document.documentElement.style.scrollBehavior='auto'; (function stp(n){var p=Math.min(1,(n-st0)/1500);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;window.scrollTo(0,s0+d0*e);if(p<1)requestAnimationFrame(stp);else{document.documentElement.style.scrollBehavior=pv0;}})(performance.now()); }); }); } }, t0);
+    if(_mob){ var _cap=document.getElementById('csCap'); if(_cap){ setTimeout(function(){ _cap.style.display='block'; void _cap.offsetHeight; _cap.classList.add('show'); }, t0+200); setTimeout(function(){ _cap.classList.remove('show'); }, t0+3400); setTimeout(function(){ _cap.style.display='none'; }, t0+5700); } }
+    setTimeout(function(){ if(!_mob){ info.classList.add('show'); } }, t0+900);
+    setTimeout(function(){
+      tw.style.display='block'; void tw.offsetHeight;
+      tw.classList.add('show');
+      if(_mob){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ var r=tw.getBoundingClientRect(); var tg=Math.max(0,window.pageYOffset+r.top-64); var s2=window.pageYOffset,d2=tg-s2,tt2=performance.now(),pv2=document.documentElement.style.scrollBehavior; if(Math.abs(d2)<4)return; document.documentElement.style.scrollBehavior='auto'; (function sq(n){var p=Math.min(1,(n-tt2)/1600);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;window.scrollTo(0,s2+d2*e);if(p<1)requestAnimationFrame(sq);else{document.documentElement.style.scrollBehavior=pv2;}})(performance.now()); }); }); }
+      requestAnimationFrame(function(){
+        void tw.offsetHeight;
+        if(!_mob)pairs.forEach(function(p){
+          var el=document.getElementById(p[0]), tgt=document.getElementById(p[1]);
+          var cs=getComputedStyle(tgt);
+          el.style.fontFamily=cs.fontFamily; el.style.fontSize=cs.fontSize; el.style.letterSpacing=cs.letterSpacing; el.style.fontWeight=cs.fontWeight;
+          void el.offsetWidth;
+          var s=el.getBoundingClientRect();
+          el.style.transition='none'; el.style.transform='none'; el.style.margin='0';
+          el.style.position='fixed'; el.style.left=s.left+'px'; el.style.top=s.top+'px';
+          void el.offsetWidth;
+          var t=document.getElementById(p[1]).getBoundingClientRect();
+          var dx=t.left-s.left, dy=(t.top+t.height/2)-(s.top+s.height/2);
+          el.style.transition='transform 1.4s cubic-bezier(.5,0,.2,1),opacity 1s ease';
+          (function(el,dx,dy){ requestAnimationFrame(function(){ el.style.transform='translate('+dx+'px,'+dy+'px)'; }); })(el,dx,dy);
+        });
+        info.style.transition='opacity .6s ease'; info.style.opacity='0';
+      });
+    }, t0+2400+tOff);
+    setTimeout(function(){
+      ['cs-name','cs-person'].forEach(function(id){document.getElementById(id).classList.add('gone');});
+      document.querySelectorAll('.cs-tgt,.cs-suffix,.cs-dot').forEach(function(e){e.style.transition='opacity .6s ease';e.style.opacity='1';});
+    }, t0+3850+tOff);
+    setTimeout(function(){ if(!_mob){ var c=document.getElementById('csCap'); if(c) c.classList.add('show'); } }, t0+4600);
+    setTimeout(function(){ table.classList.add('reveal-rows'); }, t0+4550+tOff);
+    // Key Theme(表头)出现后,缓缓下移把表格带到顶部(留一点空)
+    setTimeout(function(){
+      if(_mob) return;
+      var el=document.getElementById('csTable'); if(!el) return;
+      var r=el.getBoundingClientRect(), tgt=Math.max(0, window.pageYOffset+r.top-84);
+      var s=window.pageYOffset, d=tgt-s, st0=performance.now(), pv=document.documentElement.style.scrollBehavior;
+      if(Math.abs(d)<4) return; document.documentElement.style.scrollBehavior='auto';
+      (function stp(n){var p=Math.min(1,(n-st0)/1800);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;window.scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(stp);else{document.documentElement.style.scrollBehavior=pv;}})(performance.now());
+    }, t0+6200);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var wrap=document.getElementById('heroCarousel'); if(!wrap) return;
+  var s=wrap.querySelectorAll('.hero-slide'), n=s.length, c=0;
+  var DISSOLVE=2400, HOLD=10000;
+  s[0].classList.add('on');
+  setTimeout(function(){ s[0].classList.add('draw'); }, DISSOLVE);
+  setInterval(function(){
+    var prev=c; c=(c+1)%n;
+    s[c].classList.remove('draw'); s[c].classList.add('on');
+    s[prev].classList.remove('on');
+    setTimeout(function(){ s[prev].classList.remove('draw'); }, DISSOLVE);
+    setTimeout(function(){ s[c].classList.add('draw'); }, DISSOLVE);
+  }, HOLD);
+})();
+</script>
+
+<div class="jump-backdrop" id="jumpBackdrop"></div>
+<div class="sidenav" id="sideNav">
+  <div class="sidenav-menu" id="sideMenu">
+    <button class="jump-item top" data-target="top">I. Back to Top</button>
+    <button class="jump-item" data-target="tradition">II. Origins</button>
+    <button class="jump-item" data-target="chart">III. Birth Chart</button>
+    <button class="jump-item" data-target="planets">IV. Planets</button>
+    <button class="jump-item" data-target="signs">V. Signs</button>
+    <button class="jump-item" data-target="houses">VI. Houses</button>
+  </div>
+  <button class="sidenav-btn" id="sideBtn" aria-label="Jump to section"><svg viewBox="0 0 18 18" width="12" height="12" aria-hidden="true"><g fill="currentColor"><circle cx="2.6" cy="4" r="1"/><circle cx="2.6" cy="9" r="1"/><circle cx="2.6" cy="14" r="1"/></g><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><line x1="6.2" y1="4" x2="15.4" y2="4"/><line x1="6.2" y1="9" x2="15.4" y2="9"/><line x1="6.2" y1="14" x2="15.4" y2="14"/></g></svg></button>
+</div>
+
+<script>
+(function(){
+  var backdrop=document.getElementById('jumpBackdrop');
+  function setBackdrop(o){if(backdrop)backdrop.classList.toggle('open',o);}
+  function sscroll(y,dur){var s=window.pageYOffset,d=y-s,t0=performance.now();var pv=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';(function st(n){var p=Math.min(1,(n-t0)/dur);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;window.scrollTo(0,s+d*e);if(p<1)requestAnimationFrame(st);else{document.documentElement.style.scrollBehavior=pv;}})(performance.now());}
+  var sideNav=document.getElementById('sideNav');
+  function jumpTo(tgt){var y=0;if(tgt!=='top'){var el=document.getElementById(tgt);if(el)y=window.pageYOffset+el.getBoundingClientRect().top-56;}setTimeout(function(){sscroll(Math.max(0,y),1500);},360);}
+  var nav=document.getElementById('jumpNav'),btn=document.getElementById('jumpBtn'),menu=document.getElementById('jumpMenu');
+  if(btn){
+    btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.classList.toggle('open');nav.classList.toggle('open',open);setBackdrop(open);});
+    [].slice.call(menu.querySelectorAll('.jump-item')).forEach(function(it){it.addEventListener('click',function(){menu.classList.remove('open');nav.classList.remove('open');setBackdrop(false);if(sideNav)sideNav.classList.add('shown');jumpTo(it.getAttribute('data-target'));});});
+  }
+  var sBtn=document.getElementById('sideBtn'),sMenu=document.getElementById('sideMenu');
+  if(sBtn){
+    sBtn.addEventListener('click',function(e){e.stopPropagation();var open=sMenu.classList.toggle('open');sideNav.classList.toggle('open',open);setBackdrop(open);});
+    [].slice.call(sMenu.querySelectorAll('.jump-item')).forEach(function(it){it.addEventListener('click',function(){sMenu.classList.remove('open');sideNav.classList.remove('open');setBackdrop(false);jumpTo(it.getAttribute('data-target'));});});
+  }
+  document.addEventListener('click',function(e){
+    if(nav&&!nav.contains(e.target)){menu.classList.remove('open');nav.classList.remove('open');}
+    if(sideNav&&!sideNav.contains(e.target)){sMenu.classList.remove('open');sideNav.classList.remove('open');}
+    setBackdrop(false);
+  });
+  function updateActive(){
+    var c='hero',secs=document.querySelectorAll('section[id]');
+    for(var i=0;i<secs.length;i++){if(window.pageYOffset>=secs[i].offsetTop-140)c=secs[i].id;}
+    var tgt=(c==='hero')?'top':c,items=document.querySelectorAll('.jump-item');
+    for(var j=0;j<items.length;j++){items[j].classList.toggle('active',items[j].getAttribute('data-target')===tgt);}
+  }
+  window.addEventListener('scroll',updateActive,{passive:true});
+  window.addEventListener('resize',updateActive,{passive:true});
+  updateActive();
+})();
+</script>
+<div class="gallery" id="gallery" aria-hidden="true">
+  <div class="gal-inner">
+    <div class="gal-head">Those Who Read the Sky</div>
+    <div class="gal-sub">&ldquo;Figures who shaped the history of Western astrology, each leaving a lasting mark of scholarship on the art.&rdquo;</div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</div>
+<button class="gal-close" id="galClose" aria-label="Return">Return</button>
+</body>
+</html>
