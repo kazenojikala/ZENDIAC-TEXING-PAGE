@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ZENDIAC — Terms of Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Gilda+Display&family=IBM+Plex+Mono:wght@300;400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    #znd-terms-v01{
+      --void:#050505;--ink:#e9e7e1;--muted:rgba(233,231,225,.58);--faint:rgba(233,231,225,.4);--line:rgba(233,231,225,.13);--line-strong:rgba(233,231,225,.34);--gold:#c7a45b;--silver:#d6dade;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif:"EB Garamond",Georgia,serif;--display:"Gilda Display","EB Garamond",Georgia,serif;--sans:"Manrope",Arial,sans-serif;position:relative;overflow:hidden;background:var(--void);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased
+    }
+    #znd-terms-v01 *,#znd-terms-v01 *::before,#znd-terms-v01 *::after{box-sizing:border-box}
+    #znd-terms-v01 a{color:inherit}
+    #znd-terms-v01 .rq-wrap{width:min(1160px,calc(100% - 72px));margin:auto}
+    #znd-terms-v01 .rq-grid{position:absolute;inset:-160px;z-index:0;pointer-events:none;opacity:.5;will-change:transform;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(29deg,transparent 49.94%,rgba(233,231,225,.05) 50%,transparent 50.06%),linear-gradient(-29deg,transparent 49.94%,rgba(233,231,225,.05) 50%,transparent 50.06%);background-size:100% 132px,132px 100%,100% 560px,100% 560px}
+    #znd-terms-v01 .rq-content{position:relative;z-index:1}
+    #znd-terms-v01 .rq-topbar{height:70px;border-bottom:1px solid var(--line)}
+    #znd-terms-v01 .rq-topbar-inner{width:min(1160px,calc(100% - 72px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    #znd-terms-v01 .rq-topbar a{text-decoration:none}
+    #znd-terms-v01 .rq-topbar-brand{font-family:var(--display);font-size:18px;letter-spacing:.08em;color:var(--ink)}
+    #znd-terms-v01 .rq-topbar-back{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.12em;color:var(--gold);transition:color .2s}
+    #znd-terms-v01 .rq-topbar-back:hover{color:#fff}
+    #znd-terms-v01 .rq-micro{margin:0;font-family:var(--mono);font-size:9px;font-weight:300;line-height:1.6;letter-spacing:.16em;text-transform:uppercase}
+
+    /* ---- masthead ---- */
+    #znd-terms-v01 .rq-head{padding:72px 0 44px}
+    #znd-terms-v01 .rq-eyebrow{margin:0 0 22px;font-family:var(--mono);font-size:11px;font-weight:300;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+    #znd-terms-v01 .rq-head h1{margin:0;font-family:var(--display);font-size:clamp(34px,4.4vw,58px);font-weight:400;line-height:1.02;letter-spacing:-.006em}
+    #znd-terms-v01 .rq-head .rq-dates{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 30px}
+    #znd-terms-v01 .rq-head .rq-dates span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+    #znd-terms-v01 .rq-head .rq-dates strong{color:rgba(233,231,225,.8);font-weight:400}
+    #znd-terms-v01 .rq-lede{margin:34px 0 0;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,96px);align-items:start}
+    #znd-terms-v01 .rq-lede p{margin:0;font-family:var(--sans);font-size:16px;font-weight:300;line-height:1.85;color:var(--muted)}
+    #znd-terms-v01 .rq-lede p+p{margin-top:0}
+    #znd-terms-v01 .rq-lede strong{color:var(--ink);font-weight:400}
+
+    /* ---- table of contents ---- */
+    #znd-terms-v01 .rq-toc{padding:48px 0 10px;text-align:center}
+    #znd-terms-v01 .rq-toc h2{margin:0 0 30px;font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.24em;color:rgba(233,231,225,.86);text-transform:uppercase}
+    #znd-terms-v01 .rq-toc ol{list-style:none;margin:0 auto;padding:0;max-width:940px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px 56px}
+    #znd-terms-v01 .rq-toc li{border-top:1px solid var(--line)}
+    #znd-terms-v01 .rq-toc a{display:flex;gap:14px;align-items:baseline;justify-content:flex-start;text-align:left;padding:14px 2px;text-decoration:none;transition:.25s}
+    #znd-terms-v01 .rq-toc a:hover .rq-toc-label{color:#fff}
+    #znd-terms-v01 .rq-toc a:hover .rq-toc-num{color:var(--gold)}
+    #znd-terms-v01 .rq-toc-num{flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--faint);transition:color .25s}
+    #znd-terms-v01 .rq-toc-label{font-family:var(--sans);font-size:13.5px;font-weight:300;line-height:1.4;color:rgba(233,231,225,.74);transition:color .25s}
+
+    /* ---- body sections : heading on top / two-column copy ---- */
+    #znd-terms-v01 .rq-body{padding:30px 0 40px}
+    #znd-terms-v01 .rq-sec{padding:46px 0;border-top:1px solid var(--line)}
+    #znd-terms-v01 .rq-sec:first-child{border-top:0}
+    #znd-terms-v01 .rq-sec-grid{display:block}
+    #znd-terms-v01 .rq-sec-aside{display:flex;align-items:baseline;gap:15px;margin-bottom:26px}
+    #znd-terms-v01 .rq-sec-num{flex:0 0 auto;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gold)}
+    #znd-terms-v01 .rq-sec h2{margin:0;font-family:var(--display);font-size:clamp(22px,2.3vw,31px);font-weight:400;line-height:1.14;color:var(--ink);white-space:nowrap}
+    #znd-terms-v01 .rq-sec-body{columns:2;column-gap:clamp(44px,5vw,88px)}
+    #znd-terms-v01 .rq-sec-body li{break-inside:avoid}
+    #znd-terms-v01 .rq-sec-body>h3,#znd-terms-v01 .rq-sec-body>.rq-rows,#znd-terms-v01 .rq-sec-body>.rq-note{column-span:all;break-inside:avoid}
+    #znd-terms-v01 .rq-sec h3{margin:26px 0 12px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.17em;text-transform:uppercase;color:rgba(233,231,225,.82)}
+    #znd-terms-v01 .rq-sec h3:first-child{margin-top:0}
+    #znd-terms-v01 .rq-sec p{margin:0;font-family:var(--sans);font-size:15px;font-weight:300;line-height:1.86;color:var(--muted);max-width:none}
+    #znd-terms-v01 .rq-sec p+p{margin-top:14px}
+    #znd-terms-v01 .rq-sec ul+p,#znd-terms-v01 .rq-sec .rq-note+p,#znd-terms-v01 .rq-sec .rq-rows+p{margin-top:16px}
+    #znd-terms-v01 .rq-sec strong{color:var(--ink);font-weight:500}
+    #znd-terms-v01 .rq-sec em{color:rgba(233,231,225,.72);font-style:italic}
+    #znd-terms-v01 .rq-sec a.rq-link{color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:.2s}
+    #znd-terms-v01 .rq-sec a.rq-link:hover{color:#fff;border-color:#fff}
+    #znd-terms-v01 .rq-sec ul{margin:14px 0 0;padding:0;list-style:none;max-width:none}
+    #znd-terms-v01 .rq-sec ul li{position:relative;padding:0 0 0 22px;font-family:var(--sans);font-size:15px;font-weight:300;line-height:1.8;color:var(--muted)}
+    #znd-terms-v01 .rq-sec ul li+li{margin-top:12px}
+    #znd-terms-v01 .rq-sec ul li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.85}
+    #znd-terms-v01 .rq-sec ul li strong{color:var(--ink);font-weight:500}
+
+    /* ---- callout / note ---- */
+    #znd-terms-v01 .rq-note{margin:24px 0 0;max-width:none;padding:22px 24px;border:1px solid var(--line-strong);background:#090909}
+    #znd-terms-v01 .rq-note .rq-note-tag{margin:0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+    #znd-terms-v01 .rq-note p{margin:0;font-size:14.5px;line-height:1.8;color:rgba(233,231,225,.68)}
+
+    /* ---- definition rows ---- */
+    #znd-terms-v01 .rq-rows{margin:16px 0 0;max-width:none}
+    #znd-terms-v01 .rq-row{display:grid;grid-template-columns:220px 1fr;gap:4px 40px;padding:16px 0;border-top:1px solid var(--line)}
+    #znd-terms-v01 .rq-row:last-child{border-bottom:1px solid var(--line)}
+    #znd-terms-v01 .rq-row dt{font-family:var(--mono);font-size:10px;letter-spacing:.11em;line-height:1.5;color:rgba(233,231,225,.82);text-transform:uppercase}
+    #znd-terms-v01 .rq-row dd{margin:0;font-family:var(--sans);font-size:14px;font-weight:300;line-height:1.72;color:var(--muted)}
+
+    /* ---- contact block ---- */
+    #znd-terms-v01 .rq-contact{padding:52px 0 96px;border-top:1px solid var(--line)}
+    #znd-terms-v01 .rq-contact .rq-eyebrow{margin-bottom:18px}
+    #znd-terms-v01 .rq-contact h2{margin:0 0 20px;font-family:var(--display);font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.1}
+    #znd-terms-v01 .rq-contact-card{margin-top:4px;max-width:none;padding:8px 0 0;border:0;background:none}
+    #znd-terms-v01 .rq-contact-card dl{margin:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:14px clamp(32px,4vw,64px);align-items:start}
+    #znd-terms-v01 .rq-contact-card dt{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+    #znd-terms-v01 .rq-contact-card dd{margin:0;font-family:var(--sans);font-size:15px;font-weight:300;color:rgba(233,231,225,.86)}
+    #znd-terms-v01 .rq-contact-card dd a{word-break:break-word;color:var(--silver);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:.2s}
+    #znd-terms-v01 .rq-contact-card dd a:hover{color:#fff;border-color:#fff}
+    #znd-terms-v01 .rq-foot{margin-top:40px;color:var(--faint);font-family:var(--mono);font-size:9px;letter-spacing:.16em;line-height:1.8;text-transform:uppercase}
+    #znd-terms-v01 .rq-foot span{display:block}
+
+    @media(max-width:980px){
+      #znd-terms-v01 .rq-lede{grid-template-columns:1fr;gap:15px}
+      #znd-terms-v01 .rq-sec-body{columns:1}
+      #znd-terms-v01 .rq-sec h2{white-space:normal}
+    }
+    @media(max-width:860px){
+      #znd-terms-v01 .rq-toc ol{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      #znd-terms-v01 .rq-wrap{width:min(100% - 40px,560px)}
+      #znd-terms-v01 .rq-topbar{height:58px}
+      #znd-terms-v01 .rq-topbar-inner{width:min(100% - 40px,560px)}
+      #znd-terms-v01 .rq-head{padding:54px 0 32px}
+      #znd-terms-v01 .rq-row{grid-template-columns:1fr;gap:5px}
+      #znd-terms-v01 .rq-contact-card{padding:4px 0 0}
+      #znd-terms-v01 .rq-contact-card dl{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:4px}
+      #znd-terms-v01 .rq-contact-card dt{margin-top:14px}
+      #znd-terms-v01 .rq-contact-card dt:first-child{margin-top:0}
+    }
+    /* ---- phone: smaller type for easier reading (does not affect PC/tablet) ---- */
+    @media(max-width:600px){
+      #znd-terms-v01 .rq-head h1{font-size:30px}
+      #znd-terms-v01 .rq-lede p{font-size:13.5px;line-height:1.72}
+      #znd-terms-v01 .rq-lede{gap:20px}
+      #znd-terms-v01 .rq-sec{padding:38px 0}
+      #znd-terms-v01 .rq-sec h2{font-size:20px}
+      #znd-terms-v01 .rq-sec h3{font-size:10px;margin-top:22px}
+      #znd-terms-v01 .rq-sec p{font-size:13px;line-height:1.72}
+      #znd-terms-v01 .rq-sec p+p{margin-top:19px}
+      #znd-terms-v01 .rq-sec ul+p,#znd-terms-v01 .rq-sec .rq-note+p,#znd-terms-v01 .rq-sec .rq-rows+p{margin-top:20px}
+      #znd-terms-v01 .rq-sec ul{margin-top:17px}
+      #znd-terms-v01 .rq-sec ul li{font-size:13px;line-height:1.66}
+      #znd-terms-v01 .rq-sec ul li+li{margin-top:15px}
+      #znd-terms-v01 .rq-sec ul li::before{top:10px}
+      #znd-terms-v01 .rq-note{padding:18px 18px}
+      #znd-terms-v01 .rq-note p{font-size:12.5px;line-height:1.68}
+      #znd-terms-v01 .rq-row dd{font-size:12.5px;line-height:1.6}
+      #znd-terms-v01 .rq-toc-label{font-size:12.5px}
+      #znd-terms-v01 .rq-toc h2{font-size:12px}
+      #znd-terms-v01 .rq-toc a{padding:12px 2px}
+      #znd-terms-v01 .rq-contact h2{font-size:24px}
+      #znd-terms-v01 .rq-contact-card dd{font-size:13.5px}
+      #znd-terms-v01 .rq-foot{font-size:8.5px}
+    }
+    @media(prefers-reduced-motion:reduce){#znd-terms-v01 .rq-grid{transform:none!important}}
+  </style>
+</head>
+<body style="margin:0;background:#050505">
+  <main id="znd-terms-v01">
+    <div class="rq-grid" aria-hidden="true"></div>
+    <div class="rq-content">
+
+      <nav class="rq-topbar" aria-label="Store navigation">
+        <div class="rq-topbar-inner">
+          <a class="rq-topbar-brand" href="https://www.zendiac.us">ZENDIAC</a>
+          <a class="rq-topbar-back" href="https://www.zendiac.us">← Back to Store</a>
+        </div>
+      </nav>
+
+      <!-- MASTHEAD -->
+      <header class="rq-wrap rq-head">
+        <p class="rq-eyebrow">ZENDIAC · The Terms</p>
+        <h1>Terms of Service</h1>
+        <div class="rq-dates">
+          <span>Effective&nbsp;<strong>October 29, 2026</strong></span>
+          <span>Last updated&nbsp;<strong>November 23, 2026</strong></span>
+        </div>
+        <div class="rq-lede">
+          <p>ZENDIAC offers personal Western-astrology readings — your <strong>Planet in Sign</strong>, <strong>Planet in House</strong>, and <strong>Transit</strong> archives — and sells the natural stones and crystals we match to each reading. These Terms of Service are the agreement between you and ZENDIAC when you visit our site, generate a reading, or place an order.</p>
+          <p>Please read them carefully. They cover who may use ZENDIAC, how orders and the 30-day guarantee work, the nature of natural stones, what our astrology content is and is not, and the legal terms that apply. By using the Site, you agree to these Terms.</p>
+        </div>
+      </header>
+
+      <!-- TOC -->
+      <nav class="rq-wrap rq-toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#s1"><span class="rq-toc-num">01</span><span class="rq-toc-label">Agreement to these Terms</span></a></li>
+          <li><a href="#s2"><span class="rq-toc-num">02</span><span class="rq-toc-label">Who we are &amp; who may use ZENDIAC</span></a></li>
+          <li><a href="#s3"><span class="rq-toc-num">03</span><span class="rq-toc-label">The services we provide</span></a></li>
+          <li><a href="#s4"><span class="rq-toc-num">04</span><span class="rq-toc-label">A note on our astrology content</span></a></li>
+          <li><a href="#s5"><span class="rq-toc-num">05</span><span class="rq-toc-label">Your account &amp; your responsibilities</span></a></li>
+          <li><a href="#s6"><span class="rq-toc-num">06</span><span class="rq-toc-label">Orders, pricing &amp; payment</span></a></li>
+          <li><a href="#s7"><span class="rq-toc-num">07</span><span class="rq-toc-label">Shipping &amp; delivery</span></a></li>
+          <li><a href="#s8"><span class="rq-toc-num">08</span><span class="rq-toc-label">Returns, exchanges &amp; the 30-day guarantee</span></a></li>
+          <li><a href="#s9"><span class="rq-toc-num">09</span><span class="rq-toc-label">The nature of natural stones</span></a></li>
+          <li><a href="#s10"><span class="rq-toc-num">10</span><span class="rq-toc-label">Intellectual property</span></a></li>
+          <li><a href="#s11"><span class="rq-toc-num">11</span><span class="rq-toc-label">Acceptable use</span></a></li>
+          <li><a href="#s12"><span class="rq-toc-num">12</span><span class="rq-toc-label">Your content &amp; feedback</span></a></li>
+          <li><a href="#s13"><span class="rq-toc-num">13</span><span class="rq-toc-label">Third-party links &amp; services</span></a></li>
+          <li><a href="#s14"><span class="rq-toc-num">14</span><span class="rq-toc-label">Disclaimers</span></a></li>
+          <li><a href="#s15"><span class="rq-toc-num">15</span><span class="rq-toc-label">Limitation of liability</span></a></li>
+          <li><a href="#s16"><span class="rq-toc-num">16</span><span class="rq-toc-label">Indemnification</span></a></li>
+          <li><a href="#s17"><span class="rq-toc-num">17</span><span class="rq-toc-label">Governing law &amp; disputes</span></a></li>
+          <li><a href="#s18"><span class="rq-toc-num">18</span><span class="rq-toc-label">Changes, suspension &amp; termination</span></a></li>
+          <li><a href="#s19"><span class="rq-toc-num">19</span><span class="rq-toc-label">How to contact us</span></a></li>
+        </ol>
+      </nav>
+
+      <!-- BODY -->
+      <div class="rq-wrap rq-body">
+
+        <section class="rq-sec" id="s1"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">01</span><h2>Agreement to these Terms</h2></div>
+          <div class="rq-sec-body">
+            <p>These Terms of Service ("Terms") form a binding agreement between you and ZENDIAC ("ZENDIAC, operated by Guangzhou Shunqi Trading Co., Ltd.," "we," "us," or "our") governing your access to and use of the website at <a class="rq-link" href="https://chart.zendiac.us" target="_blank" rel="noopener noreferrer">chart.zendiac.us</a>, our astrology readings, and the products we sell (together, the "Services").</p>
+            <p>By visiting the Site, generating a reading, or placing an order, you confirm that you have read, understood, and agree to be bound by these Terms and by our <a class="rq-link" href="https://chart.zendiac.us/privacy.html">Privacy Policy</a>. If you do not agree, please do not use the Services.</p>
+            <p>If you are using the Services on behalf of a business or other entity, you represent that you are authorized to accept these Terms for that entity.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s2"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">02</span><h2>Who we are &amp; who may use ZENDIAC</h2></div>
+          <div class="rq-sec-body">
+            <p>ZENDIAC is an online store offering Western-astrology readings and natural stones and crystals matched to those readings. The Site is operated for customers in the United States.</p>
+            <p>To use the Services and place an order, you must:</p>
+            <ul>
+              <li>Be at least <strong>18 years old</strong>, or the age of majority where you live;</li>
+              <li>Provide accurate and complete information when you order;</li>
+              <li>Use the Services only for lawful, personal, non-commercial purposes, unless we agree otherwise in writing.</li>
+            </ul>
+            <p>The Services are not directed to children, and we do not knowingly allow anyone under 16 to use them. If you are between 16 and 18, you may use the Services only with the involvement of a parent or guardian.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s3"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">03</span><h2>The services we provide</h2></div>
+          <div class="rq-sec-body">
+            <p>ZENDIAC provides two connected things: astrology readings generated from the birth and transit details you choose to share, and natural-stone products we recommend based on those readings.</p>
+            <h3>Astrology readings</h3>
+            <dl class="rq-rows">
+              <div class="rq-row"><dt>Planet in Sign</dt><dd>How a planet expresses through the zodiac sign it occupies in your chart.</dd></div>
+              <div class="rq-row"><dt>Planet in House</dt><dd>The area of life a planet is placed in, based on your birth time and location.</dd></div>
+              <div class="rq-row"><dt>Transit</dt><dd>How the current movement of the planets relates to your chart at a given time.</dd></div>
+            </dl>
+            <h3>Products</h3>
+            <p>Each reading is paired with natural stones and crystals we believe sit closest to its traditional meaning. Products are described on their individual pages, including sourcing notes and care guidance. We may add, change, or discontinue readings and products at any time.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s4"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">04</span><h2>A note on our astrology content</h2></div>
+          <div class="rq-sec-body">
+            <p>ZENDIAC's readings and stone recommendations are offered for <strong>reflection, interest, and enjoyment</strong>. We lay out, with care, what astrology has traditionally held and what stones have meant across history. We do not promise mystical cures, medical outcomes, or guaranteed results.</p>
+            <div class="rq-note">
+              <p class="rq-note-tag">Please note</p>
+              <p>Nothing on the Site is medical, psychological, legal, financial, or other professional advice, and it is not a substitute for care from a qualified professional. Our readings and products are not intended to diagnose, treat, cure, or prevent any condition. You are responsible for your own decisions, and you should consult an appropriate professional for matters that call for one.</p>
+            </div>
+            <p>You use the astrology content, and act on it, at your own discretion.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s5"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">05</span><h2>Your account &amp; your responsibilities</h2></div>
+          <div class="rq-sec-body">
+            <p>You can browse readings and the Site without an account. Where an account or order profile is created, you are responsible for the information you provide and for keeping any credentials private.</p>
+            <p>You agree to:</p>
+            <ul>
+              <li>Give accurate contact, shipping, and payment information;</li>
+              <li>Keep your login details, if any, confidential and not share them;</li>
+              <li>Tell us promptly if you believe your account or order has been used without your permission.</li>
+            </ul>
+            <p>You are responsible for activity that takes place through your account or orders, except to the extent it results from our own failure to keep the Services secure.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s6"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">06</span><h2>Orders, pricing &amp; payment</h2></div>
+          <div class="rq-sec-body">
+            <p>When you place an order, you make an offer to buy the selected products subject to these Terms. Your order is accepted when we send an order confirmation or ship the product; until then, we may decline or cancel it — for example, if an item is out of stock, a price is shown in error, or we suspect fraud.</p>
+            <p>Prices are shown in U.S. dollars and may change at any time before you order. We offer <strong>Free Standard Shipping ($0.00)</strong> on standard U.S. orders, and displayed prices include applicable taxes with no hidden fees added at checkout. See our <a class="rq-link" href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener noreferrer">Shipping Policy</a> for full details.</p>
+            <p>Payment is handled by our third-party payment processors. By submitting payment, you represent that you are authorized to use the payment method, and you authorize the charge for your order total, including taxes and shipping. ZENDIAC does not store your full card details.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s7"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">07</span><h2>Shipping &amp; delivery</h2></div>
+          <div class="rq-sec-body">
+            <p>We offer <strong>Free Standard Shipping ($0.00)</strong> to the 48 contiguous United States. Orders are processed within <strong>2–3 business days</strong>, with a daily order cutoff of <strong>5:00 PM GMT+8</strong>. Standard transit takes <strong>5–12 business days</strong>, for an estimated total delivery time of <strong>7–15 business days</strong>. Tracking is provided for every shipment. Delivery times are estimates and may be affected by carriers, customs, or events beyond our control.</p>
+            <p>If a package is lost or damaged in transit, please contact us so we can investigate and arrange a free replacement or a full refund. See our <a class="rq-link" href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener noreferrer">Shipping Policy</a> for full details.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s8"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">08</span><h2>Returns, exchanges &amp; the 30-day guarantee</h2></div>
+          <div class="rq-sec-body">
+            <p>If your order arrives <strong>damaged, defective, incomplete, or incorrect</strong>, contact us within <strong>30 days of delivery</strong>. We will arrange a free replacement or a full refund, and we will cover the return shipping cost where a return is needed.</p>
+            <p>For a <strong>change of mind</strong>, you may request a return within <strong>30 days of delivery</strong> for an unworn item in its original, complete packaging. There is <strong>no restocking fee ($0.00)</strong>; return shipping for change-of-mind returns is the buyer's responsibility.</p>
+            <div class="rq-note">
+              <p class="rq-note-tag">Natural stones are not standardized</p>
+              <p>Faint veining, color shifts, and tiny inclusions are part of a natural stone, not defects, and are not grounds for return on their own. Each piece is selected from the same sourcing lot, and some variation between pieces is expected (see Section 9).</p>
+            </div>
+            <p>Once approved, refunds are returned to your original payment method within <strong>1–3 business days</strong>; your bank may take an additional <strong>5–10 business days</strong> to post the funds. See our <a class="rq-link" href="https://refund.zendiac.us/" target="_blank" rel="noopener noreferrer">Refund Policy</a> for full details. This guarantee is in addition to any rights you have under applicable law.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s9"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">09</span><h2>The nature of natural stones</h2></div>
+          <div class="rq-sec-body">
+            <p>Our products are made from natural stones and crystals. Because every piece is cut, sized, and set individually, color depth, clarity, translucency, and texture vary from piece to piece and from the photographs on the Site.</p>
+            <p>Raw and home stones keep more of their original texture and may look less uniform than polished jewelry. These characteristics are part of the material and are what make each piece unique; they are not faults.</p>
+            <p>Product images are illustrative. We take care to represent our products accurately, but we do not warrant that colors shown on your screen exactly match the item you receive.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s10"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">10</span><h2>Intellectual property</h2></div>
+          <div class="rq-sec-body">
+            <p>The Site and its content — including the ZENDIAC name and branding, the reading texts, product descriptions, photographs, graphics, and the design and arrangement of the Site — are owned by ZENDIAC or its licensors and are protected by intellectual-property laws.</p>
+            <p>We grant you a limited, personal, non-exclusive, non-transferable, revocable license to view and use the Site and your readings for your own personal, non-commercial use. You may not copy, reproduce, republish, sell, or create derivative works from our content without our prior written permission, except as the law allows.</p>
+            <p>Historical sources, public-domain references, and third-party marks remain the property of their respective owners and are used for citation and identification only.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s11"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">11</span><h2>Acceptable use</h2></div>
+          <div class="rq-sec-body">
+            <p>When using the Services, you agree not to:</p>
+            <ul>
+              <li>Break any applicable law, or infringe the rights of others;</li>
+              <li>Copy, scrape, or harvest content or data from the Site except as permitted;</li>
+              <li>Interfere with, disrupt, or attempt to gain unauthorized access to the Site, its systems, or other users' accounts;</li>
+              <li>Introduce malware, or use bots or automated means to access the Site in a way that burdens it;</li>
+              <li>Resell our products or readings, or use them commercially, without our written consent;</li>
+              <li>Misrepresent your identity, or use the Services to defraud or harm anyone.</li>
+            </ul>
+            <p>We may investigate and take appropriate action, including suspending or ending your access, if we reasonably believe you have broken these Terms.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s12"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">12</span><h2>Your content &amp; feedback</h2></div>
+          <div class="rq-sec-body">
+            <p>If you submit a review, comment, photo, or other content to us or through the Site, you keep ownership of it, but you grant ZENDIAC a non-exclusive, worldwide, royalty-free license to use, display, reproduce, and adapt that content in connection with the Services and our marketing.</p>
+            <p>You are responsible for the content you submit and confirm that you have the right to share it and that it is not unlawful, misleading, or infringing. We may remove content at our discretion.</p>
+            <p>If you send us feedback or suggestions, we may use them without restriction or obligation to you.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s13"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">13</span><h2>Third-party links &amp; services</h2></div>
+          <div class="rq-sec-body">
+            <p>The Site relies on third-party services — such as our e-commerce platform, payment processors, and shipping carriers — and may link to outside websites, including source references cited in our readings.</p>
+            <p>We do not control third-party services or sites and are not responsible for their content, products, or practices. Your use of them is governed by their own terms and policies, and any dealings you have with them are between you and that third party.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s14"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">14</span><h2>Disclaimers</h2></div>
+          <div class="rq-sec-body">
+            <p>The Services are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis. To the fullest extent permitted by law, ZENDIAC disclaims all warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
+            <p>We do not warrant that the Site will be uninterrupted, error-free, or secure, that readings or recommendations will meet your expectations, or that any particular outcome will result from using the Services. As stated in Section 4, our astrology content is for reflection and enjoyment and is not professional advice.</p>
+            <p>Some jurisdictions do not allow certain warranty exclusions, so some of the above may not apply to you. Nothing in these Terms limits rights you have that cannot be limited under applicable law.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s15"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">15</span><h2>Limitation of liability</h2></div>
+          <div class="rq-sec-body">
+            <p>To the fullest extent permitted by law, ZENDIAC and its owners, employees, and suppliers will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, data, or goodwill, arising out of or related to your use of the Services.</p>
+            <p>To the fullest extent permitted by law, ZENDIAC's total liability for any claim relating to the Services will not exceed the greater of the amount you paid us for the order giving rise to the claim, or USD 100.</p>
+            <p>Some jurisdictions do not allow the exclusion or limitation of certain damages, so some of the above may not apply to you.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s16"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">16</span><h2>Indemnification</h2></div>
+          <div class="rq-sec-body">
+            <p>You agree to indemnify and hold harmless ZENDIAC and its owners, employees, and suppliers from and against any claims, damages, losses, and reasonable costs (including legal fees) arising out of your misuse of the Services, your violation of these Terms, or your infringement of any law or third-party right.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s17"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">17</span><h2>Governing law &amp; disputes</h2></div>
+          <div class="rq-sec-body">
+            <p>These Terms are governed by the laws of the <strong>People's Republic of China</strong>, without regard to conflict-of-law rules, except where mandatory consumer-protection laws of your place of residence apply to you regardless.</p>
+            <h3>Informal resolution first</h3>
+            <p>If you have a concern, please contact us first — most issues can be resolved quickly and informally. You agree to try to resolve any dispute with us directly before starting a formal proceeding.</p>
+            <h3>Where disputes are heard</h3>
+            <p>Unless applicable law provides otherwise, any dispute that is not resolved informally will be submitted to the competent courts located in <strong>Huangpu District, Guangzhou, People's Republic of China</strong>, and you and ZENDIAC consent to their jurisdiction. This does not deprive you of the protection of any mandatory rights you have under the law where you live.</p>
+          </div>
+        </div></section>
+
+        <section class="rq-sec" id="s18"><div class="rq-sec-grid">
+          <div class="rq-sec-aside"><span class="rq-sec-num">18</span><h2>Changes, suspension &amp; termination</h2></div>
+          <div class="rq-sec-body">
+            <p>We may update these Terms from time to time to reflect changes in our Services or the law. When we do, we will revise the "Last updated" date above and, for material changes, provide a more prominent notice. Your continued use of the Services after an update means you accept the revised Terms.</p>
+            <p>We may change, suspend, or discontinue any part of the Services at any time. We may also suspend or end your access if you break these Terms or if we need to for legal or security reasons. Provisions that by their nature should survive — such as intellectual property, disclaimers, limitation of liability, and governing law — will survive termination.</p>
+          </div>
+        </div></section>
+
+      </div>
+
+      <!-- CONTACT -->
+      <section class="rq-wrap rq-contact" id="s19">
+        <p class="rq-eyebrow">Section 19 · We're here</p>
+        <h2>How to contact us</h2>
+        <div class="rq-contact-card">
+          <dl>
+            <dt>Store</dt><dd>ZENDIAC</dd>
+            <dt>Contact Page</dt><dd><a href="https://contact-us.zendiac.us/" target="_blank" rel="noopener noreferrer">contact-us.zendiac.us</a></dd>
+            <dt>Support &amp; Orders</dt><dd><a href="mailto:support@zendiac.us">support@zendiac.us</a></dd>
+            <dt>Support Hours</dt><dd>Mon–Fri, 9:00 AM – 6:00 PM (GMT+8)</dd>
+          </dl>
+        </div>
+        <p class="rq-foot"><span>© 2026 ZENDIAC · Western Astrology &amp; Natural Stones · All rights reserved</span><span>Operated by Guangzhou Shunqi Trading Co., Ltd.</span><span>Room G021 (Unit 909), Room 901, No. 189 Hongming Road, Yunpu Subdistrict, Huangpu District, Guangzhou, Guangdong 510760, China</span></p>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    var root=document.getElementById('znd-terms-v01');if(!root)return;
+    var grid=root.querySelector('.rq-grid');if(!grid)return;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var AUTO_X=46,AUTO_Y=30,TX=54,TY=40,MOUSE_X=40,MOUSE_Y=26,SHRINK=.34;
+    var fine=matchMedia('(pointer:fine)').matches;
+    var mx=0,my=0,infl=0,cx=0,cy=0,lastMove=-1e9,t0=performance.now(),last=0,raf=0;
+    if(fine){addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*-1;my=(e.clientY/innerHeight-.5)*-1;lastMove=performance.now();},{passive:true});}
+    function tick(now){
+      if(now-last>=33){
+        last=now;var t=(now-t0)/1000;
+        var want=(fine&&now-lastMove<1800)?1:0;infl+=(want-infl)*.03;
+        var amp=1-SHRINK*infl;
+        var ax=AUTO_X*Math.sin(t/TX*6.2832)*amp;
+        var ay=AUTO_Y*Math.sin(t/TY*6.2832+1.1)*amp;
+        var tx=ax+mx*MOUSE_X*infl,ty=ay+my*MOUSE_Y*infl;
+        cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+        grid.style.transform='translate3d('+cx.toFixed(2)+'px,'+cy.toFixed(2)+'px,0)';
+      }
+      raf=requestAnimationFrame(tick);
+    }
+    function start(){if(!raf){last=0;raf=requestAnimationFrame(tick);}}
+    function stop(){cancelAnimationFrame(raf);raf=0;}
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+    start();
+  })();
+  (function(){
+    var root=document.getElementById('znd-terms-v01');if(!root)return;
+    root.querySelectorAll('.rq-toc a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var id=a.getAttribute('href').slice(1);
+        var el=document.getElementById(id);
+        if(el){e.preventDefault();el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
+
+
