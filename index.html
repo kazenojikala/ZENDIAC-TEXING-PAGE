@@ -1908,7 +1908,7 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
               <div class="field-err" id="be-email" role="alert"></div></div>
           </div>
           <button class="go" id="basic-go" onclick="runBasic()">Get my free chart →</button>
-          <p class="form-privacy">100% Free &nbsp;·&nbsp; Instant access &nbsp;·&nbsp; <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+          <p class="form-privacy">100% Free &nbsp;·&nbsp; Instant access &nbsp;·&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a></p>
         </div>
         <div class="znd-entry-art" aria-hidden="true">
           <div class="znd-wheel-card">
@@ -2276,7 +2276,7 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,.znd-tx-
   <footer class="site-foot">
     <div class="sf-brand">ZENDIAC</div>
     <p>Classical Astrology &amp; Natural Stone Archive</p>
-    <p><a href="mailto:support@zendiac.us">support@zendiac.us</a> &nbsp;&middot;&nbsp; <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a></p>
+    <p><a href="mailto:support@zendiac.us">support@zendiac.us</a> &nbsp;&middot;&nbsp; <a href="https://privacy.zendiac.us/" target="_blank" rel="noopener">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="https://terms.zendiac.us/" target="_blank" rel="noopener">Terms of Service</a></p>
     <p>Readings are offered for reflection and entertainment. &copy; 2026 ZENDIAC.</p>
   </footer>
 
@@ -4558,28 +4558,36 @@ function cmTransitAllOpen(){
 /* ===== ZENDIAC In-Flow Crystal Cards & Big Three Bundle Engine ===== */
 const ZND_TRUST_LINE = 'Pair &amp; Save 10% (2+ Pieces) · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
 const ZND_PAIR_TRUST_LINE = 'Pair &amp; Save 10% (2+ Pieces) · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
+const ZND_STONES_TRUST_LINE = '15% Off Your First Piece: Code <strong>CHART15</strong> · <a href="https://shipping-policy.zendiac.us/" target="_blank" rel="noopener">Free U.S. Shipping</a> · <a href="https://refund.zendiac.us/" target="_blank" rel="noopener">30-Day Returns</a>';
+function zndActiveTrustLine(isPair){
+  return zndIsStonesMode() ? ZND_STONES_TRUST_LINE : (isPair ? ZND_PAIR_TRUST_LINE : ZND_TRUST_LINE);
+}
 const ZND_VIEW_TRACKED = {};
 const ZND_COLLECTOR_TRACKED = {};
 let ZND_REC_OBS = null;
 window.ZND_BIG3_PICKS = [];
 window.ZND_BIG3_SELECTED = {};
 
-/* ===== ZENDIAC Dual-State Reader Machine (First-Time Cold Visitor vs. Returning Collector) ===== */
+/* ===== ZENDIAC Dual-State Reader Machine (First-Time Cold Visitor vs. Returning Collector vs. Stones-Intent Ad Mode) ===== */
 const ZND_STATE_KEY = "zendiac_reader_state";
 const ZND_SKIP_KEY = "zendiac_gate_skipped";
 const ZND_JUST_SUB_KEY = "zendiac_just_subscribed";
+const ZND_STONES_MODE_KEY = "zendiac_stones_mode";
 let ZND_ENTRY_VIA = "local_storage";
 let ZND_GATE_TRIGGERED = false;
 
+function zndIsStonesMode(){
+  try { return sessionStorage.getItem(ZND_STONES_MODE_KEY) === "1"; } catch(e){ return false; }
+}
 function zndIsSubscribed(){
   try { return localStorage.getItem(ZND_STATE_KEY) === "subscribed"; } catch(e){ return false; }
 }
 function zndIsJustSubscribed(){
   try { return sessionStorage.getItem(ZND_JUST_SUB_KEY) === "1"; } catch(e){ return false; }
 }
-/* Returning Collector: subscribed AND revisiting (2nd+ session or via email ?read=1 link) -> shows 1/5-3/5 product cards */
+/* Returning Collector OR ?mode=stones ad visitor -> shows 1/5-3/5 contextual natural stone cards immediately */
 function zndIsCollector(){
-  return zndIsSubscribed() && !zndIsJustSubscribed();
+  return zndIsStonesMode() || (zndIsSubscribed() && !zndIsJustSubscribed());
 }
 function zndHasSkipped(){
   try { return sessionStorage.getItem(ZND_SKIP_KEY) === "1"; } catch(e){ return false; }
@@ -4587,16 +4595,24 @@ function zndHasSkipped(){
 function zndSyncCollectorBody(){
   document.body.classList.toggle("is-collector", zndIsCollector());
   document.body.classList.toggle("is-subscribed", zndIsSubscribed());
+  document.body.classList.toggle("is-stones-mode", zndIsStonesMode());
 }
 (function zndInitReaderState(){
   try {
     const q = new URLSearchParams(location.search);
+    const modeParam = String(q.get("mode") || "").toLowerCase();
+    const utmCamp = String(q.get("utm_campaign") || "").toLowerCase();
+    const isStonesAd = modeParam === "stones" || q.get("show_stones") === "1" || utmCamp.indexOf("crystal_quiz") !== -1 || utmCamp.indexOf("stones") !== -1;
     const fromEmail = q.get("read") === "1" || q.get("unlocked") === "1" || String(q.get("utm_source") || "").toLowerCase() === "klaviyo";
+    if(isStonesAd){
+      sessionStorage.setItem(ZND_STONES_MODE_KEY, "1");
+      ZND_ENTRY_VIA = "stones_ad";
+    }
     if(fromEmail){
       localStorage.setItem(ZND_STATE_KEY, "subscribed");
       sessionStorage.removeItem(ZND_JUST_SUB_KEY);
       ZND_ENTRY_VIA = "email_link";
-    } else if(zndIsCollector()){
+    } else if(!isStonesAd && zndIsCollector()){
       ZND_ENTRY_VIA = "local_storage";
     }
   } catch(e){}
@@ -5097,7 +5113,7 @@ function zndBuildPlacementRec(kind, p){
     + zndBuildLoreCardHTML(cards[0])
     + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, stepKey, {collectorMode:true})).join("")}</div>`
     + zndBuildCarouselNav(cards, false)
-    + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
+    + `<p class="znd-trust">${zndActiveTrustLine(false)}</p>`
     + `</section>`;
 }
 function zndBuildRisingRec(risingSign){
@@ -5112,7 +5128,7 @@ function zndBuildRisingRec(risingSign){
     + zndBuildLoreCardHTML(cards[0])
     + `<div class="znd-grid ${cols}">${cards.map(c=>zndRenderCardHTML(c, "step2_rising", {collectorMode:true})).join("")}</div>`
     + zndBuildCarouselNav(cards, false)
-    + `<p class="znd-trust">${ZND_TRUST_LINE}</p>`
+    + `<p class="znd-trust">${zndActiveTrustLine(false)}</p>`
     + `</section>`;
 }
 function zndComputeBigThreeEdit(){
@@ -5236,7 +5252,7 @@ function zndPaintBigThreeEdit(){
       + `</div>`
       + `<a class="znd-pair-cta${bar.cnt===0?" is-disabled":""}" data-znd-pair-cta href="${R_esc(bar.pairHref)}"${bar.cnt>0?tgt:""} onclick="zndOnBundleClick(event)">${bar.ctaText}</a>`
     + `</div>`
-    + `<p class="znd-trust">${ZND_PAIR_TRUST_LINE}</p>`
+    + `<p class="znd-trust">${zndActiveTrustLine(true)}</p>`
     + `</section>`;
   zndBindCarousels(host);
 }
