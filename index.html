@@ -32,6 +32,15 @@ gtag('js', new Date());
 })();
 // zTrack(name, params): send one GA4 event; never throws, so tracking can't break the reading
 function zTrack(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+// zTrackAdsLead(email): fire Google Ads Secondary lead conversion + Enhanced Conversions user_data once per session
+function zTrackAdsLead(email){
+  try {
+    if (window.__zndAdsLeadFired || typeof gtag !== 'function') return;
+    window.__zndAdsLeadFired = true;
+    if (email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) gtag('set', 'user_data', { email: email });
+    gtag('event', 'conversion', { send_to: 'AW-18227557775/E4dKCO6k49IdEI_ryfND' });
+  } catch(e){}
+}
 function zVia(){ try { return /[?&]read=1(&|$)/.test(location.search) ? 'email_link' : 'form'; } catch(e){ return 'form'; } }
 </script>
 <!-- Microsoft Clarity (session recordings) -->
@@ -3169,6 +3178,7 @@ async function runTransit(){
       fetch((CONFIG.proxyBase||"")+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:tEmail,link:txLink,name:""})}).catch(()=>{});
     }catch(e){}
     zTrack("email_signup",{method:"transit_form"});
+    zTrackAdsLead(tEmail);
   } else if(savedEmail && typeof zndSyncBirthToKlaviyo==="function"){
     zndSyncBirthToKlaviyo(savedEmail, p, "Viewed Personal Transits");
   }
@@ -4039,6 +4049,7 @@ async function zndSubmitLeadEmail(email, source, ui){
       ok=true;
       zTrack("email_reading_submit",{source:source||"footer_form",sun_sign:sunSign,moon_sign:moonSign,rising_sign:risingSign,primary_stone:payload.primary_stone});
       zTrack("email_signup",{method:source||"footer_form"});
+      zTrackAdsLead(email);
       if(typeof zndActivateCollectorState==="function") zndActivateCollectorState(!quiet);
       if(!quiet && msg){ msg.textContent="Chart saved to your inbox. Your full reading is now unlocked."; msg.className=okCls; }
       if(!quiet && input) input.value="";
